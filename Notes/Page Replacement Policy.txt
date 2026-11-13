@@ -322,8 +322,8 @@ Example:
 Old System
 3 Frames
 Page Faults = 10
-New System
 
+New System
 4 Frames
 Page Faults = 12
 More memory actually created more faults.

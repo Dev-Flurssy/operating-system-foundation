@@ -289,8 +289,7 @@ Referenced Bit becomes:
 1
 
 Later:
-Operating System resets all Referenced Bits to:
-0
+Operating System resets all Referenced Bits to: 0
 
 Immediately after resetting:
 Page may still have:
@@ -405,8 +404,7 @@ These decisions become more difficult in:
 FIGURE 3.12 EXPLANATION
 
 Figure 3.12 demonstrates the cost of page faults.
-Program Execution Time:
-30 ms
+Program Execution Time: 30 ms
 
 Page Wait Time: 300 ms
 
