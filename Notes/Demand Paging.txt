@@ -39,10 +39,8 @@ HOW DEMAND PAGING WORKS
 Step 1: Program pages remain on disk.
 Step 2: Execution begins.
 Step 3: When a page is needed, the operating system checks whether it is already in memory.
-Step 4: If the page is in memory:
-Continue execution.
-Step 5: If the page is not in memory:
-Bring the page from disk into memory.
+Step 4: If the page is in memory: Continue execution.
+Step 5: If the page is not in memory: Bring the page from disk into memory.
 Step 6: Resume execution.
 
 Key Point: Pages are loaded on demand.
@@ -57,8 +55,7 @@ Examples:
 Error Handling Modules
 Error messages and recovery code are executed only when errors occur.
 
-If no error occurs:
-Those pages never need to enter memory.
+If no error occurs: Those pages never need to enter memory.
 
 Input, Processing and Output Modules
 Input Module Active → Processing Module Waiting
@@ -78,10 +75,8 @@ Only the Add Record module must be loaded.
 The other modules remain on disk.
 Large Tables
 
-A symbol table may support:
-100 symbols
-But only:
-10 symbols are used.
+A symbol table may support: 100 symbols
+But only: 10 symbols are used.
 
 The remaining pages never need to be loaded.
 

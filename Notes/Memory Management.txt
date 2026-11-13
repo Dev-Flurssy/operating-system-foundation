@@ -100,7 +100,7 @@ Advantages:
 • Multiple jobs can run concurrently
 
 Disadvantages:
-• Memory can be wasted
+• Memory can be wasted+
 • Large jobs may be rejected
 • Partition sizes cannot adapt dynamically
 
