@@ -395,7 +395,7 @@ then Memory
 
 This takes time.
 
-Solution:Associative Memory
+Solution: Associative Memory
 A special collection of hardware registers that stores recently used segment and page references.
 Purpose: Speed up address translation.
 
