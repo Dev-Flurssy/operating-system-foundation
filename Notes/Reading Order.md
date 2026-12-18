@@ -14,3 +14,4 @@
 - Segmented Memory Allocation
 - Virtual Memory
 - *Processor Management
+- Process Control Block
