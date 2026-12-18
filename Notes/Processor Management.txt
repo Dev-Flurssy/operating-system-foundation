@@ -1,0 +1,589 @@
+------------------------------------------------------------
+OVERVIEW OF PROCESSOR MANAGEMENT
+
+Processor Management is responsible for allocating CPU time to different jobs and processes.
+
+In a single-user system, the CPU mainly executes one user's jobs.
+
+In a multiprogramming system, multiple jobs compete for CPU time.
+
+The operating system must allocate the CPU fairly and efficiently.
+
+The Processor Manager determines:
+• Which job should execute.
+• When a job should execute.
+• How long a job can use the CPU.
+• When a job should be interrupted.
+• When an interrupted job should resume.
+
+------------------------------------------------------------
+PROGRAM, JOB, PROCESS, AND THREAD
+
+PROGRAM
+
+A program is an inactive collection of instructions stored on a disk.
+
+It becomes active when it is executed.
+
+JOB
+
+A job is a unit of work submitted by a user to the operating system.
+
+PROCESS
+
+A process is a program that is currently being executed.
+
+It requires resources such as memory, CPU time, and registers.
+
+A process is also called a task.
+
+THREAD
+
+A thread is a part of a process that can execute independently.
+
+A process may contain one or more threads.
+
+Example:
+• Single-threaded browser: Downloads pictures one at a time.
+• Multithreaded browser: Can download several pictures concurrently.
+
+------------------------------------------------------------
+CENTRAL PROCESSING UNIT (CPU)
+
+The CPU is the part of a computer responsible for executing instructions and performing calculations.
+
+In a multiprogramming system, the CPU is shared among multiple processes.
+
+The operating system must:
+1. Allocate the CPU to a process.
+2. Allow the process to execute.
+3. Interrupt the process when necessary.
+4. Save the process information.
+5. Allocate the CPU to another process.
+6. Resume interrupted processes when appropriate.
+
+------------------------------------------------------------
+INTERRUPTS
+
+An interrupt is a signal that causes the CPU to temporarily stop its current execution and respond to another event.
+
+An interrupt may occur when:
+• A higher-priority process needs attention.
+• An I/O operation requires attention.
+• A process uses its allocated CPU time.
+
+Example:
+
+You are assembling a toy when your neighbor calls for emergency assistance.
+
+You temporarily stop assembling the toy and help your neighbor.
+
+The emergency acts as an interrupt.
+
+------------------------------------------------------------
+CONTEXT SWITCHING
+
+Context Switching is the process of saving the state of a running process and loading the saved state of another process.
+
+It allows the CPU to switch between processes without losing their progress.
+
+Example:
+
+You are assembling a toy.
+
+You finish Step 3 before being interrupted.
+
+You record that Step 3 is complete and leave to help your neighbor.
+
+When you return, you continue from Step 4.
+
+This is similar to context switching.
+
+Steps:
+1. Stop the current process.
+2. Save its execution state.
+3. Load another process's state.
+4. Execute the new process.
+5. Resume the interrupted process later.
+
+------------------------------------------------------------
+PROCESS PRIORITY
+
+Priority determines which process should receive CPU attention first.
+
+A higher-priority process may interrupt a lower-priority process.
+
+Example:
+
+Job A: Assemble a toy.
+
+Job B: Help an injured neighbor.
+
+Job B has higher priority because it is an emergency.
+
+The CPU temporarily stops Job A and executes Job B.
+
+After Job B finishes, Job A resumes.
+
+Priority Scheduling is useful but is not always the best scheduling method.
+
+------------------------------------------------------------
+SCHEDULING POLICY AND SCHEDULING ALGORITHM
+
+A Scheduling Policy defines the rules used to allocate CPU time.
+
+A Scheduling Algorithm determines the order in which processes receive the CPU.
+
+Scheduling is necessary when multiple processes compete for one CPU.
+
+Examples of scheduling algorithms:
+• First Come, First Served (FCFS)
+• Shortest Job Next (SJN)
+• Priority Scheduling
+• Shortest Remaining Time (SRT)
+• Round Robin (RR)
+
+------------------------------------------------------------
+MULTI-CORE TECHNOLOGY
+
+A Multi-Core CPU contains two or more processing cores on a single chip.
+
+Each core can execute instructions.
+
+Types:
+• Dual-Core: 2 cores.
+• Quad-Core: 4 cores.
+• Hexa-Core: 6 cores.
+• Octa-Core: 8 cores.
+
+Advantages:
+• Allows multiple tasks to execute simultaneously.
+• Improves processing performance.
+• Helps distribute workloads.
+• Can improve energy efficiency.
+• Can reduce heat compared with some single-core designs.
+
+Multi-core technology makes processor management more complex because the operating system must manage multiple cores.
+
+------------------------------------------------------------
+PROCESSOR MANAGER
+
+The Processor Manager is responsible for managing CPU allocation and process execution.
+
+It consists of two main schedulers:
+
+1. Job Scheduler
+2. Process Scheduler
+
+Some systems also use a Middle-Level Scheduler.
+
+Each scheduler performs a different function.
+
+------------------------------------------------------------
+JOB SCHEDULER (HIGH-LEVEL SCHEDULER)
+
+The Job Scheduler selects jobs from the incoming job queue and admits them into the system for execution.
+
+It is also called the High-Level Scheduler or Long-Term Scheduler.
+
+Responsibilities:
+• Select jobs waiting for execution.
+• Decide which jobs enter the system.
+• Consider available system resources.
+• Maintain a balanced workload.
+• Control the degree of multiprogramming.
+
+The Job Scheduler tries to balance:
+• CPU-bound jobs.
+• I/O-bound jobs.
+
+Goal:
+
+Keep the CPU and I/O devices efficiently utilized.
+
+------------------------------------------------------------
+PROCESS SCHEDULER (LOW-LEVEL SCHEDULER)
+
+The Process Scheduler selects processes from the READY queue and allocates CPU time to them.
+
+It is also called the Low-Level Scheduler or Short-Term Scheduler.
+
+Responsibilities:
+• Decide which ready process gets the CPU.
+• Determine when a process executes.
+• Determine how long a process executes.
+• Interrupt processes when necessary.
+• Move processes between execution queues.
+• Recognize when processes finish.
+
+Example:
+
+Three processes are waiting:
+
+P1, P2, P3
+
+The Process Scheduler determines which process receives the CPU first.
+
+------------------------------------------------------------
+JOB SCHEDULER VS PROCESS SCHEDULER
+
+JOB SCHEDULER
+
+• Also called the High-Level Scheduler.
+• Selects jobs from the incoming job queue.
+• Controls which jobs are admitted into the system.
+• Focuses on overall resource utilization.
+• Controls the degree of multiprogramming.
+
+PROCESS SCHEDULER
+
+• Also called the Low-Level Scheduler.
+• Selects processes from the READY queue.
+• Allocates CPU time.
+• Determines execution order.
+• Manages process interruptions and transitions.
+
+Main Difference:
+
+Job Scheduler decides which jobs enter the system.
+
+Process Scheduler decides which ready process executes on the CPU.
+
+------------------------------------------------------------
+CPU CYCLES AND I/O CYCLES
+
+Most programs alternate between CPU cycles and I/O cycles.
+
+CPU CYCLE
+
+A CPU cycle, also called a CPU burst, is a period during which a process performs calculations or executes instructions using the CPU.
+
+Examples:
+• Addition and subtraction.
+• Multiplication and division.
+• Mathematical calculations.
+
+I/O CYCLE
+
+An I/O cycle, also called an I/O burst, is a period during which a process performs or waits for input/output operations.
+
+Examples:
+• Reading data.
+• Accepting keyboard input.
+• Printing results.
+• Accessing files.
+
+Example:
+
+1. Enter two numbers: I/O cycle.
+2. Add the numbers: CPU cycle.
+3. Display the result: I/O cycle.
+
+------------------------------------------------------------
+CPU-BOUND JOBS
+
+CPU-Bound Jobs spend most of their execution time performing calculations.
+
+Characteristics:
+• Long CPU bursts.
+• Relatively short I/O bursts.
+• Require significant processing power.
+• Perform many computations.
+
+Examples:
+• Mathematical calculations.
+• Finding prime numbers.
+• Scientific simulations.
+• Complex data processing.
+
+------------------------------------------------------------
+I/O-BOUND JOBS
+
+I/O-Bound Jobs spend much of their time performing or waiting for input/output operations.
+
+Characteristics:
+• Short CPU bursts.
+• Frequent or long I/O operations.
+• Depend heavily on input/output devices.
+• Perform relatively little computation between I/O operations.
+
+Examples:
+• Printing documents.
+• Reading large files.
+• Transferring files.
+• Reading data from storage devices.
+
+------------------------------------------------------------
+CPU-BOUND VS I/O-BOUND JOBS
+
+CPU-BOUND
+
+• Requires more computation.
+• Usually has longer CPU bursts.
+• Performs fewer I/O operations.
+• Example: Finding prime numbers.
+
+I/O-BOUND
+
+• Requires more input/output activity.
+• Usually has shorter CPU bursts.
+• Performs frequent I/O operations.
+• Example: Printing documents.
+
+The Job Scheduler aims to maintain a balanced mixture of both types.
+
+This helps prevent the CPU or I/O devices from remaining idle unnecessarily.
+
+------------------------------------------------------------
+MIDDLE-LEVEL SCHEDULER
+
+The Middle-Level Scheduler temporarily removes processes from main memory and later brings them back.
+
+It is also called the Medium-Term Scheduler.
+
+Responsibilities:
+• Manage swapping.
+• Reduce memory usage.
+• Control the number of active processes in memory.
+• Help reduce system overload.
+• Improve overall resource management.
+
+Example:
+
+When too many processes occupy memory, the Middle-Level Scheduler may temporarily move some processes to secondary storage.
+
+These processes can return to memory later.
+
+------------------------------------------------------------
+SWAPPING
+
+Swapping is the process of temporarily moving a process between main memory and secondary storage.
+
+It helps manage memory when the system has too many active processes.
+
+Two operations:
+
+1. Swap Out: Move a process from RAM to secondary storage.
+2. Swap In: Bring a process from secondary storage back into RAM.
+
+Swapping helps control the degree of multiprogramming.
+
+------------------------------------------------------------
+PROCESS STATES
+
+A process moves through different states during execution.
+
+The five states described in the chapter are:
+
+1. HOLD
+2. READY
+3. RUNNING
+4. WAITING
+5. FINISHED
+
+Each state describes the current condition of a process.
+
+------------------------------------------------------------
+HOLD STATE
+
+HOLD means the job has been submitted to the operating system but has not yet been admitted for execution.
+
+Characteristics:
+• The job waits in a queue.
+• The Job Scheduler manages admission.
+• The system examines the job's requirements.
+• Available memory and required resources are considered.
+
+Example:
+
+A submitted job is waiting for the operating system to admit it into memory.
+
+------------------------------------------------------------
+READY STATE
+
+READY means the process is prepared to execute but is waiting for CPU allocation.
+
+Characteristics:
+• The process is ready to run.
+• It waits in the READY queue.
+• The Process Scheduler selects it for execution.
+
+Example:
+
+P1 is ready to execute, but P2 is currently using the CPU.
+
+P1 remains in the READY state.
+
+------------------------------------------------------------
+RUNNING STATE
+
+RUNNING means the CPU is currently executing the process.
+
+Characteristics:
+• The process has been allocated the CPU.
+• Its instructions are being executed.
+• It may finish, become interrupted, or request I/O.
+
+In a single-core system, only one process executes on that core at a time.
+
+------------------------------------------------------------
+WAITING STATE
+
+WAITING means a process cannot continue until a required event occurs.
+
+Common reasons:
+• Waiting for an I/O operation.
+• Waiting for a resource.
+• Waiting for a page to be loaded into memory.
+• Waiting for a required signal.
+
+Example:
+
+A process requests data from a disk.
+
+While waiting for the data, it enters the WAITING state.
+
+After the data becomes available, it returns to READY.
+
+------------------------------------------------------------
+FINISHED STATE
+
+FINISHED means the process has completed execution or has been terminated.
+
+A process may finish when:
+• Its instructions execute successfully.
+• The operating system terminates it because of an error.
+
+Once finished, the process no longer requires CPU execution.
+
+------------------------------------------------------------
+PROCESS STATE TRANSITIONS
+
+A Process State Transition occurs when a process moves from one execution state to another.
+
+HOLD → READY
+
+• Controlled by the Job Scheduler.
+• The job is admitted into the system.
+• Required resources and memory are checked.
+
+READY → RUNNING
+
+• Controlled by the Process Scheduler.
+• The process is selected for CPU execution.
+
+RUNNING → READY
+
+• Controlled by the Process Scheduler.
+• Occurs when a process is preempted.
+• Example: Its time slice expires or a higher-priority process needs the CPU.
+
+RUNNING → WAITING
+
+• Occurs when a process requests I/O or must wait for an event.
+• The process cannot continue immediately.
+
+WAITING → READY
+
+• Occurs when the required event is completed.
+• Example: An I/O request finishes.
+• The process becomes ready for CPU allocation again.
+
+RUNNING → FINISHED
+
+• Occurs when the process completes execution.
+• May also occur when the operating system terminates the process.
+
+------------------------------------------------------------
+EXAMPLE OF PROCESS STATE TRANSITIONS
+
+Consider a process that reads two numbers, adds them, and displays the result.
+
+Step 1: HOLD
+
+The job is submitted and waits for admission.
+
+Step 2: READY
+
+The job is admitted, and the process waits for CPU time.
+
+Step 3: RUNNING
+
+The CPU executes the process.
+
+Step 4: WAITING
+
+The process requests input from the keyboard.
+
+Step 5: READY
+
+The input becomes available, and the process waits for CPU allocation.
+
+Step 6: RUNNING
+
+The CPU performs the addition.
+
+Step 7: WAITING
+
+The process requests an output operation.
+
+Step 8: READY
+
+The output operation completes, and the process is ready to continue.
+
+Step 9: RUNNING
+
+The process executes its remaining instructions.
+
+Step 10: FINISHED
+
+The process completes execution.
+
+------------------------------------------------------------
+IMPORTANT EXAM POINTS
+
+• A program is inactive, while a process is active.
+
+• A process is a program in execution.
+
+• A thread is an independently executable part of a process.
+
+• The CPU executes instructions and performs calculations.
+
+• Multiprogramming allows multiple processes to share CPU time.
+
+• An interrupt temporarily redirects CPU execution.
+
+• Context switching saves and restores process execution states.
+
+• Priority Scheduling favors higher-priority processes.
+
+• The Job Scheduler selects which jobs enter the system.
+
+• The Process Scheduler selects which ready process receives the CPU.
+
+• The Middle-Level Scheduler manages swapping.
+
+• CPU-bound jobs perform many calculations.
+
+• I/O-bound jobs spend more time performing or waiting for input/output operations.
+
+• HOLD means waiting for admission.
+
+• READY means waiting for the CPU.
+
+• RUNNING means currently executing.
+
+• WAITING means waiting for an event or resource.
+
+• FINISHED means execution has ended.
+
+• The Job Scheduler controls HOLD → READY.
+
+• The Process Scheduler controls READY → RUNNING.
+
+• A waiting process normally returns to READY, not directly to RUNNING.
+
+• A process can move from RUNNING to READY when it is preempted.
+
+• Context switching makes it possible to resume interrupted processes.
