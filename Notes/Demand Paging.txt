@@ -52,9 +52,9 @@ Programs are usually not fully active at one time.
 Many pages are rarely used.
 
 Examples:
+
 Error Handling Modules
 Error messages and recovery code are executed only when errors occur.
-
 If no error occurs: Those pages never need to enter memory.
 
 Input, Processing and Output Modules

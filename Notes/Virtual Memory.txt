@@ -181,7 +181,6 @@ One major advantage of segmentation is:
 Code Sharing: Multiple users can share one copy of program code.
 
 Structure:
-
 Shared Segment
 Contains:
 • Executable Code
@@ -413,7 +412,7 @@ Replace an old block.
 
 Common Policy:
 LRU
-east Recently Used
+Least Recently Used
 
 Reason:
 Blocks not used recently are less likely to be needed.

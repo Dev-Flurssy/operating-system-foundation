@@ -405,7 +405,6 @@ FIGURE 3.12 EXPLANATION
 
 Figure 3.12 demonstrates the cost of page faults.
 Program Execution Time: 30 ms
-
 Page Wait Time: 300 ms
 
 Sequence:
