@@ -20,3 +20,4 @@
 - Process Management
 - Deadlock
 - Safe & Unsafe State
+- Deadlock Detection
