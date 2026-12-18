@@ -18,3 +18,5 @@
 - Process Scheduling Algorithm
 - Multiple Queue & Interrupt
 - Process Management
+- Deadlock
+- Safe & Unsafe State
