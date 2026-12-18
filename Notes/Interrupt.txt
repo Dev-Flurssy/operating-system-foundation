@@ -1,3 +1,145 @@
+MULTIPLE-LEVEL QUEUES
+
+Multiple-Level Queue Scheduling organizes processes into separate READY queues.
+
+Processes are grouped according to specific characteristics.
+
+Examples:
+• Priority level.
+• CPU-bound or I/O-bound behavior.
+• Interactive or batch processing.
+• System or user processes.
+
+Different queues may use different scheduling algorithms.
+
+------------------------------------------------------------
+FOREGROUND AND BACKGROUND QUEUES
+
+FOREGROUND QUEUE: Contains interactive processes.
+
+Characteristics:
+• Requires quick responses.
+• Often receives higher priority.
+• May use Round Robin scheduling.
+
+BACKGROUND QUEUE: Contains batch processes.
+
+Characteristics:
+• Usually less time-sensitive.
+• Often receives lower priority.
+• May use FCFS scheduling.
+
+Example:
+Foreground: User typing in an application.
+Background: A batch calculation.
+
+The operating system may favor the interactive process to improve responsiveness.
+
+------------------------------------------------------------
+MULTIPLE-LEVEL QUEUE SCHEDULING POLICIES
+
+The textbook discusses four approaches:
+1. No Movement Between Queues.
+2. Movement Between Queues.
+3. Variable Time Quantum Per Queue.
+4. Aging.
+
+These policies determine:
+• How processes are served.
+• Whether processes can change queues.
+• How much CPU time each queue receives.
+• How starvation can be prevented.
+
+------------------------------------------------------------
+CASE 1: NO MOVEMENT BETWEEN QUEUES
+
+Processes remain in their assigned queues.
+Higher-priority queues are served before lower-priority queues.
+Lower-priority processes execute when higher-priority queues become empty.
+
+Advantages:
+• Simple to implement.
+• Protects high-priority processes.
+• Suitable when urgent work is relatively limited.
+
+Disadvantages:
+• Lower-priority processes may wait a long time.
+• Can lead to starvation.
+
+------------------------------------------------------------
+CASE 2: MOVEMENT BETWEEN QUEUES
+
+Processes can move between queues based on their behavior.
+A process may move to a lower-priority queue when it repeatedly uses its full time quantum.
+A process may move to a higher-priority queue when its I/O behavior qualifies it for promotion.
+
+Example:
+
+CPU-bound process:
+• Uses the entire time quantum.
+• Moves to a lower-priority queue.
+
+I/O-bound process:
+• Requests I/O before its quantum expires.
+• May move to a higher-priority queue after I/O completion.
+
+This approach can improve responsiveness for I/O-bound processes.
+
+------------------------------------------------------------
+CASE 3: VARIABLE TIME QUANTUM PER QUEUE
+
+Different queues receive different time quantum sizes.
+
+Lower-priority queues may have longer time quantums.
+
+Example:
+Queue 1 = 100 ms
+Queue 2 = 200 ms
+Queue 3 = 400 ms
+Queue 4 = 800 ms
+
+If a process does not finish within its quantum, it may move to the next lower queue.
+The longer quantum gives CPU-bound processes more time to execute before another interruption.
+
+------------------------------------------------------------
+CASE 4: AGING
+
+Aging is a technique used to prevent starvation.
+
+The operating system gradually increases the priority of processes that have waited too long.
+
+Example:
+P1 has low priority.
+P1 waits for a long time.
+The operating system increases P1's priority.
+Eventually, P1 receives CPU time.
+
+Goal: Prevent indefinite postponement.
+
+------------------------------------------------------------
+STARVATION
+
+Starvation occurs when a process waits indefinitely because other processes continually receive priority.
+
+Example:
+P1 has low priority.
+New high-priority processes repeatedly arrive.
+P1 keeps waiting.
+Without a mechanism to improve its priority, P1 may never execute.
+
+Solution: Aging can gradually raise P1's priority.
+
+------------------------------------------------------------
+INDEFINITE POSTPONEMENT
+
+Indefinite Postponement occurs when a process is repeatedly delayed for an unknown amount of time.
+It can happen when the scheduler continually favors other processes.
+
+If the delay continues indefinitely, the process experiences starvation.
+Aging helps prevent this problem.
+
+------------------------------------------------------------
+
 INTERRUPTS
 
 An Interrupt is an event that temporarily changes the normal execution flow of the CPU.
