@@ -16,4 +16,4 @@
 - *Processor Management
 - Process Control Block
 - Process Scheduling Algorithm
-- Interrupt
+- Multiple Queue & Interrupt
