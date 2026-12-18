@@ -1,0 +1,499 @@
+DATABASE CONSISTENCY DURING RECOVERY
+
+Processes modifying databases require special consideration.
+
+Terminating a database transaction during an update may leave information inconsistent if recovery is not handled properly.
+
+Example:
+
+A transaction updates:
+• Student grades.
+• Student records.
+• Account information.
+
+If the transaction stops halfway, some changes may be completed while others are missing.
+
+Database systems use recovery mechanisms to protect data consistency.
+
+Examples:
+• Transaction Rollback.
+• Logging.
+• Checkpoints.
+• Atomic Transactions.
+
+Goal:
+
+Ensure interrupted transactions do not leave the database in an invalid state.
+
+------------------------------------------------------------
+DEADLOCK DETECTION VS DEADLOCK RECOVERY
+
+DEADLOCK DETECTION
+
+• Identifies whether deadlock exists.
+• Examines resource allocation.
+• Uses graph reduction or other detection algorithms.
+• Determines which processes are blocked.
+
+DEADLOCK RECOVERY
+
+• Resolves detected deadlocks.
+• May terminate or roll back processes.
+• May reclaim resources.
+• Restores system progress.
+
+Main Difference:
+
+Detection identifies the problem.
+
+Recovery attempts to solve the problem.
+
+------------------------------------------------------------
+STARVATION
+
+Starvation occurs when a process waits indefinitely because other processes continually receive the resources it needs.
+
+Unlike deadlock, some processes continue making progress.
+
+Example:
+
+P1 requires two resources.
+
+Other processes repeatedly receive those resources before P1 can obtain both.
+
+P1 continues waiting.
+
+This is starvation.
+
+------------------------------------------------------------
+DEADLOCK VS STARVATION
+
+DEADLOCK
+
+• Two or more processes block one another.
+• Resources are held in a circular dependency.
+• The affected processes cannot continue.
+• Overall system performance may be affected.
+
+STARVATION
+
+• A process waits indefinitely.
+• Other processes continue executing.
+• The waiting process repeatedly loses access to required resources.
+• Usually affects individual processes.
+
+Main Difference:
+
+Deadlock involves processes blocking one another.
+
+Starvation involves unfair or continually delayed resource allocation.
+
+------------------------------------------------------------
+DINING PHILOSOPHERS PROBLEM
+
+The Dining Philosophers Problem is a classic synchronization problem introduced by Edsger Dijkstra.
+
+It demonstrates how processes compete for limited resources.
+
+The problem involves:
+
+• Five philosophers.
+• Five forks.
+• One round table.
+• A shared bowl of spaghetti.
+
+Each philosopher alternates between:
+• Thinking.
+• Eating.
+
+To eat, a philosopher needs two forks.
+
+One fork is located on each side of the philosopher.
+
+------------------------------------------------------------
+DINING PHILOSOPHERS: SYSTEM REPRESENTATION
+
+In operating system terms:
+
+Philosophers = Processes
+
+Forks = Resources
+
+Eating = Executing work requiring resources
+
+Thinking = Performing work without those resources
+
+Waiting for Forks = Waiting for resource allocation
+
+The problem demonstrates:
+• Resource competition.
+• Mutual exclusion.
+• Deadlock risk.
+• Starvation risk.
+• Fair resource allocation.
+
+------------------------------------------------------------
+DINING PHILOSOPHERS: INITIAL SETUP
+
+There are five philosophers:
+
+P1, P2, P3, P4, P5
+
+There are five forks:
+
+F1, F2, F3, F4, F5
+
+Each philosopher requires two adjacent forks.
+
+Fork Requirements:
+
+P1 needs F5 and F1.
+
+P2 needs F1 and F2.
+
+P3 needs F2 and F3.
+
+P4 needs F3 and F4.
+
+P5 needs F4 and F5.
+
+Only five forks are available.
+
+Therefore, not all philosophers can eat simultaneously.
+
+------------------------------------------------------------
+DINING PHILOSOPHERS: STARVATION EXAMPLE
+
+Step 1:
+
+P1 takes F5 and F1.
+
+P1 begins eating.
+
+Step 2:
+
+P3 takes F2 and F3.
+
+P3 begins eating.
+
+Step 3:
+
+P2 wants to eat.
+
+However:
+
+F1 is held by P1.
+
+F2 is held by P3.
+
+P2 cannot obtain both forks.
+
+Therefore, P2 must wait.
+
+Step 4:
+
+P3 finishes eating.
+
+P3 releases F2 and F3.
+
+Step 5:
+
+Before P2 can obtain both forks, P3 takes F2 and F3 again.
+
+P3 begins eating.
+
+Step 6:
+
+P1 eventually finishes and releases F1 and F5.
+
+However, P2 still cannot eat because P3 holds F2.
+
+Step 7:
+
+If P1 and P3 continue receiving forks before P2 can obtain both, P2 may wait indefinitely.
+
+Result:
+
+P1 and P3 repeatedly eat.
+
+P2 never eats.
+
+This is starvation.
+
+------------------------------------------------------------
+WHY STARVATION OCCURS IN THE DINING PHILOSOPHERS PROBLEM
+
+Starvation occurs because the resources are not allocated fairly.
+
+P2 requires:
+
+F1 and F2.
+
+However, neighboring philosophers repeatedly obtain these forks.
+
+Although the forks become available at different times, P2 never receives both simultaneously.
+
+Important:
+
+A process may starve even when the required resources are repeatedly released.
+
+The problem is that the process never receives the complete set of resources it needs.
+
+------------------------------------------------------------
+DINING PHILOSOPHERS: DEADLOCK EXAMPLE
+
+The Dining Philosophers Problem can also produce deadlock.
+
+Imagine every philosopher picks up one fork.
+
+P1 holds F1.
+
+P2 holds F2.
+
+P3 holds F3.
+
+P4 holds F4.
+
+P5 holds F5.
+
+Each philosopher then requests the second fork.
+
+However, every second fork is held by another philosopher.
+
+No philosopher can eat.
+
+No philosopher releases the fork already held.
+
+Result:
+
+All philosophers become blocked.
+
+This is deadlock.
+
+------------------------------------------------------------
+DINING PHILOSOPHERS: DEADLOCK VS STARVATION
+
+DEADLOCK
+
+• Every philosopher holds one fork.
+• Every philosopher waits for another fork.
+• No philosopher can eat.
+• Circular waiting exists.
+
+STARVATION
+
+• Some philosophers continue eating.
+• One philosopher repeatedly fails to obtain both forks.
+• The waiting philosopher makes no progress.
+• Resource allocation is unfair.
+
+Main Difference:
+
+Deadlock = Nobody in the deadlocked group can eat.
+
+Starvation = Some philosophers eat while another waits indefinitely.
+
+------------------------------------------------------------
+PREVENTING DEADLOCK IN DINING PHILOSOPHERS
+
+Possible solutions include:
+
+1. Allocate both forks together.
+
+A philosopher receives both forks only when both are available.
+
+This prevents philosophers from holding one fork while waiting for another.
+
+2. Resource Ordering.
+
+Require philosophers to acquire forks according to a fixed order.
+
+This prevents circular waiting.
+
+3. Limit Simultaneous Attempts.
+
+Allow at most four philosophers to compete for forks at the same time using a suitable protocol.
+
+This can prevent deadlock.
+
+Important:
+
+Preventing deadlock does not automatically guarantee freedom from starvation.
+
+------------------------------------------------------------
+PREVENTING STARVATION IN DINING PHILOSOPHERS
+
+Starvation can be reduced or prevented through fair resource allocation.
+
+Possible solutions:
+
+• Use a fair waiting queue.
+• Track how long philosophers have waited.
+• Give priority to processes waiting too long.
+• Ensure resource allocation eventually serves every waiting process.
+• Prevent the same processes from repeatedly monopolizing resources.
+
+Goal:
+
+Ensure every philosopher eventually receives both forks and gets an opportunity to eat.
+
+------------------------------------------------------------
+AGING
+
+Aging is a scheduling technique used to prevent starvation.
+
+It gradually increases the priority of processes that have waited too long.
+
+Example:
+
+P1 has low priority.
+
+P1 waits for several minutes.
+
+The operating system increases P1's priority.
+
+Eventually, P1 receives the resources it needs.
+
+Aging helps prevent indefinite postponement.
+
+------------------------------------------------------------
+STARVATION DETECTION
+
+The operating system can detect possible starvation by monitoring how long processes have been waiting.
+
+One approach is to examine waiting-time information associated with Process Control Blocks (PCBs).
+
+Steps:
+
+1. Track process waiting times.
+2. Identify processes waiting unusually long.
+3. Determine whether they are repeatedly denied resources.
+4. Apply a suitable scheduling or allocation adjustment.
+5. Allow starving processes to make progress.
+
+------------------------------------------------------------
+STARVATION RECOVERY
+
+When starvation is detected, the operating system may temporarily restrict new jobs or adjust resource priorities.
+
+Example:
+
+P1 has waited too long for a resource.
+
+New processes repeatedly receive the resource.
+
+The operating system temporarily favors P1.
+
+P1 finally receives the resource and continues.
+
+Possible solutions:
+• Aging.
+• Fair scheduling.
+• Priority adjustment.
+• Temporary restriction of new jobs.
+• Resource reservation.
+
+------------------------------------------------------------
+CHALLENGES OF STARVATION DETECTION
+
+Starvation detection must be performed carefully.
+
+If monitoring occurs too frequently:
+• Scheduling overhead increases.
+• New jobs may be delayed unnecessarily.
+• Throughput may decrease.
+
+If monitoring occurs too infrequently:
+• Processes may wait too long.
+• Starvation may remain undetected.
+• System responsiveness may suffer.
+
+The operating system must balance fairness and efficiency.
+
+------------------------------------------------------------
+DEADLOCK MANAGEMENT STRATEGIES
+
+Operating systems can manage deadlocks through:
+
+1. PREVENTION
+
+Prevent at least one necessary deadlock condition.
+
+2. AVOIDANCE
+
+Keep the system in a safe resource allocation state.
+
+3. DETECTION
+
+Identify deadlocks after they occur.
+
+4. RECOVERY
+
+Resolve deadlocks by releasing resources, terminating processes, or rolling back execution.
+
+------------------------------------------------------------
+DEADLOCK PREVENTION VS AVOIDANCE VS DETECTION
+
+PREVENTION
+
+• Stops deadlock conditions from occurring together.
+• Uses strict resource allocation rules.
+• Can reduce resource utilization.
+
+AVOIDANCE
+
+• Evaluates resource requests before granting them.
+• Maintains safe states.
+• Requires knowledge of maximum resource needs.
+• May delay processes.
+
+DETECTION
+
+• Identifies deadlock after it occurs.
+• Can run periodically or when problems appear.
+• Does not prevent the initial deadlock.
+• Requires a recovery strategy.
+
+------------------------------------------------------------
+SUMMARY OF CHAPTER 5
+
+Process Management involves coordinating multiple processes that compete for limited resources.
+
+Important resource management problems:
+
+• Deadlock.
+• Livelock.
+• Starvation.
+• Race Conditions.
+
+Deadlock occurs when processes become blocked while waiting for resources held by one another.
+
+Livelock occurs when processes remain active but make no useful progress.
+
+Starvation occurs when a process waits indefinitely while others continue.
+
+Race Conditions occur when concurrent operations produce results that depend on their execution order.
+
+The four necessary deadlock conditions are:
+
+1. Mutual Exclusion.
+2. Hold and Wait.
+3. No Preemption.
+4. Circular Wait.
+
+Deadlocks can be managed using:
+
+• Prevention.
+• Avoidance.
+• Detection.
+• Recovery.
+
+Resource Allocation Graphs help model and detect deadlocks.
+
+Graph Reduction determines whether processes can finish and release their allocated resources.
+
+Recovery methods include process termination, rollback, and resource preemption.
+
+Starvation can be addressed using aging and fair resource allocation.
+
+------------------------------------------------------------
