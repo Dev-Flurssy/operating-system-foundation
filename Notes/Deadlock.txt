@@ -1,11 +1,9 @@
 CONDITIONS FOR DEADLOCK
 
 Deadlock occurs when processes become permanently blocked while waiting for resources held by one another.
-
 Four conditions must exist simultaneously for deadlock to occur.
 
 These are:
-
 1. Mutual Exclusion
 2. Hold and Wait (Resource Holding)
 3. No Preemption
@@ -14,28 +12,20 @@ These are:
 These are called the Four Necessary Conditions for Deadlock.
 
 Important:
-
 All four conditions are necessary for deadlock.
-
 However, their presence does not always mean deadlock will occur.
-
 Deadlock can be prevented by ensuring that at least one condition cannot occur.
 
 ------------------------------------------------------------
 CONDITION 1: MUTUAL EXCLUSION
 
 Mutual Exclusion means that a resource can only be used by one process at a time.
-
 Other processes must wait until the resource becomes available.
 
 Example:
-
 P1 is using a printer.
-
 P2 requests the same printer.
-
 P2 must wait until P1 releases it.
-
 The printer cannot be used exclusively by both processes simultaneously.
 
 ------------------------------------------------------------
@@ -44,13 +34,10 @@ CONDITION 2: HOLD AND WAIT
 Hold and Wait occurs when a process holds one or more resources while waiting for additional resources.
 
 Example:
-
 P1 holds Resource A.
-
 P1 requests Resource B.
 
 Resource B is currently unavailable.
-
 P1 continues holding A while waiting for B.
 
 This satisfies the Hold and Wait condition.
@@ -59,17 +46,13 @@ This satisfies the Hold and Wait condition.
 CONDITION 3: NO PREEMPTION
 
 No Preemption means that a resource cannot be forcibly taken away from a process.
-
 The process must voluntarily release the resource.
 
 Example:
 
 P1 is using a printer.
-
 P2 needs the printer.
-
 The operating system cannot safely take the printer away while P1 is printing.
-
 P2 must wait until P1 releases it.
 
 ------------------------------------------------------------
@@ -78,23 +61,16 @@ CONDITION 4: CIRCULAR WAIT
 Circular Wait occurs when processes form a chain in which each process waits for a resource held by another process.
 
 Example:
-
 P1 holds R1 and requests R2.
-
 P2 holds R2 and requests R3.
-
 P3 holds R3 and requests R1.
 
 Relationship:
-
 P1 waits for P2.
-
 P2 waits for P3.
-
 P3 waits for P1.
 
 This forms a circular chain.
-
 None of the processes can continue.
 
 ------------------------------------------------------------
@@ -102,26 +78,13 @@ FOUR CONDITIONS USING THE STAIRCASE EXAMPLE
 
 Imagine two people meeting on a narrow staircase.
 
-MUTUAL EXCLUSION
-
-Only one person can occupy a narrow step at a time.
-
-HOLD AND WAIT
-
-Each person remains on their step while waiting for the other to move.
-
-NO PREEMPTION
-
-Neither person can be forcibly removed from their step.
-
-CIRCULAR WAIT
-
-Each person waits for the other to release the space needed to continue.
+MUTUAL EXCLUSION: Only one person can occupy a narrow step at a time.
+HOLD AND WAIT: Each person remains on their step while waiting for the other to move.
+NO PREEMPTION: Neither person can be forcibly removed from their step.
+CIRCULAR WAIT: Each person waits for the other to release the space needed to continue.
 
 Result:
-
 Both people become stuck.
-
 This represents deadlock.
 
 ------------------------------------------------------------
@@ -130,23 +93,19 @@ HOW TO BREAK DEADLOCK
 Deadlock can be prevented by eliminating at least one of the four necessary conditions.
 
 Possible approaches:
-
 1. Make some resources sharable.
 2. Prevent processes from holding resources while waiting for others.
 3. Allow safe resource preemption.
 4. Prevent circular waiting through resource ordering.
 
 Important:
-
 These solutions can reduce system efficiency or resource utilization.
-
 Therefore, eliminating deadlock conditions is not always easy.
 
 ------------------------------------------------------------
 MODELING DEADLOCKS
 
 Deadlocks can be modeled using Resource Allocation Graphs.
-
 A Resource Allocation Graph shows the relationship between processes and resources.
 
 It helps identify:
@@ -166,59 +125,36 @@ Resource Allocation Graphs use:
 • Arrows to represent requests and allocations.
 
 Two important arrow directions:
-
-RESOURCE → PROCESS
-
-The resource has been allocated to the process.
-
-PROCESS → RESOURCE
-
-The process is requesting the resource.
+RESOURCE → PROCESS: The resource has been allocated to the process.
+PROCESS → RESOURCE: The process is requesting the resource.
 
 Example:
-
-R1 → P1
-
-Resource R1 is allocated to Process P1.
-
-P1 → R2
-
-Process P1 is requesting Resource R2.
+R1 → P1: Resource R1 is allocated to Process P1.
+P1 → R2: Process P1 is requesting Resource R2.
 
 ------------------------------------------------------------
 DEADLOCK DETECTION USING GRAPHS
 
 A cycle in a Resource Allocation Graph may indicate deadlock.
-
 If every resource type has only one instance:
-
 A cycle means deadlock exists.
-
 If resource types have multiple instances:
-
 A cycle indicates possible deadlock but does not guarantee it.
 
 Example:
-
 R1 is allocated to P1.
-
 P1 requests R2.
-
 R2 is allocated to P2.
-
 P2 requests R1.
 
 Both processes wait for one another.
-
 A cycle exists, and deadlock occurs.
 
 ------------------------------------------------------------
 MODELING DEADLOCKS: SCENARIO 1
 
 The system contains:
-
-Three Processes:
-P1, P2, P3
+Three Processes: P1, P2, P3
 
 Three Resources:
 R1 = Printer
@@ -226,7 +162,6 @@ R2 = Disk Drive
 R3 = Plotter
 
 Sequence:
-
 1. P1 requests and receives R1.
 2. P1 releases R1.
 3. P2 requests and receives R2.
@@ -234,31 +169,21 @@ Sequence:
 5. P3 requests and receives R3.
 6. P3 releases R3.
 
-Result:
-
-No deadlock occurs.
+Result: No deadlock occurs.
 
 Explanation:
-
 Each process releases its resource before another process requests it.
-
 There is no circular waiting.
-
 The Resource Allocation Graph contains no cycle.
 
 ------------------------------------------------------------
 MODELING DEADLOCKS: SCENARIO 2
 
 The system contains:
-
-Processes:
-P1, P2, P3
-
-Resources:
-R1, R2, R3
+Processes: P1, P2, P3
+Resources: R1, R2, R3
 
 Sequence:
-
 1. P1 requests and receives R1.
 2. P2 requests and receives R2.
 3. P3 requests and receives R3.
@@ -267,46 +192,31 @@ Sequence:
 6. P3 requests R1.
 
 Current Situation:
-
 P1 holds R1 and waits for R2.
-
 P2 holds R2 and waits for R3.
-
 P3 holds R3 and waits for R1.
 
 Waiting Relationship:
-
 P1 waits for P2.
-
 P2 waits for P3.
-
 P3 waits for P1.
 
 Result:
-
 Deadlock occurs.
 
 Explanation:
-
 Each process holds a resource required by another process.
-
 None can continue or release its resource.
-
 A circular wait exists.
 
 ------------------------------------------------------------
 MODELING DEADLOCKS: SCENARIO 3
 
 The system contains:
-
-Processes:
-P1, P2, P3
-
-Resources:
-R1, R2, R3
+Processes: P1, P2, P3
+Resources: R1, R2, R3
 
 Sequence:
-
 1. P1 requests and receives R1.
 2. P1 requests and receives R2.
 3. P2 requests R1 but must wait.
@@ -316,25 +226,16 @@ Sequence:
 7. P1 releases R2, which is allocated to P3.
 
 Result:
-
 No deadlock occurs.
 
-Explanation:
-
-P2 temporarily waits for R1.
-
+Explanation: P2 temporarily waits for R1.
 However, P1 eventually releases R1.
-
 P3 temporarily waits for R2.
-
 P1 eventually releases R2.
-
 The waiting processes can continue.
 
 Important:
-
 A blocked process does not automatically mean deadlock.
-
 Temporary waiting is normal in operating systems.
 
 ------------------------------------------------------------
@@ -365,49 +266,33 @@ MULTIPLE INSTANCES OF RESOURCES
 A system may contain several instances of the same resource type.
 
 Example:
-
 Three disk drives:
-
 R1 has three available units.
 
-Processes:
-P1, P2, P3
-
+Processes: P1, P2, P3
 Each process receives one disk drive.
-
 All three disk drives are now allocated.
-
 If every process requests one additional disk drive without releasing its current drive, deadlock occurs.
 
 Explanation:
-
 No free disk drive remains.
-
 Each process waits for another unit.
-
 None can continue or release its allocated drive.
 
 ------------------------------------------------------------
 RESOURCE ALLOCATION GRAPH WITH MULTIPLE INSTANCES
 
 When a resource type has multiple instances, it can be represented by a rectangle containing several dots.
-
 Each dot represents one instance of the resource.
 
 Example:
-
 Resource R1 contains three units.
-
 One unit is allocated to P1.
-
 One unit is allocated to P2.
-
 One unit is allocated to P3.
-
 All units are allocated.
 
 If every process requests another unit, none can receive it.
-
 A deadlock may occur.
 
 ------------------------------------------------------------
@@ -425,19 +310,15 @@ Each strategy approaches deadlock differently.
 DEADLOCK PREVENTION
 
 Deadlock Prevention attempts to stop deadlock before it can occur.
-
 The operating system prevents at least one of the four necessary conditions.
 
 Possible approaches:
-
 1. Eliminate Mutual Exclusion where possible.
 2. Eliminate Hold and Wait.
 3. Allow Resource Preemption where safe.
 4. Eliminate Circular Wait.
 
-Goal:
-
-Guarantee that deadlock cannot occur under the enforced rules.
+Goal: Guarantee that deadlock cannot occur under the enforced rules.
 
 ------------------------------------------------------------
 PREVENTING MUTUAL EXCLUSION
@@ -445,13 +326,10 @@ PREVENTING MUTUAL EXCLUSION
 Mutual Exclusion may be reduced by making certain resources sharable.
 
 Example:
-
 Printers can use spooling.
-
 Instead of allowing every process to access the printer directly, processes submit output to a spooler.
 
 The spooler stores print jobs.
-
 The printer processes them one at a time.
 
 Advantages:
@@ -462,9 +340,7 @@ Disadvantages:
 • Some resources cannot be shared safely.
 • Spooling itself can experience deadlock if poorly managed.
 
-Important:
-
-Mutual Exclusion cannot be eliminated for every resource.
+Important: Mutual Exclusion cannot be eliminated for every resource.
 
 ------------------------------------------------------------
 PREVENTING HOLD AND WAIT
@@ -472,14 +348,12 @@ PREVENTING HOLD AND WAIT
 Hold and Wait can be prevented by requiring processes to request all needed resources before execution.
 
 Example:
-
 P1 requires:
 • Printer
 • Disk Drive
 • Scanner
 
 The system allocates all three resources before P1 begins.
-
 If one resource is unavailable, P1 must wait without holding the others.
 
 Advantages:
@@ -498,21 +372,15 @@ PREVENTING NO PREEMPTION
 No Preemption can be eliminated when the operating system is allowed to reclaim certain resources.
 
 Example:
-
 P1 is using the CPU.
-
 Its time quantum expires.
-
 The operating system saves P1's state.
 
 The CPU is allocated to P2.
-
 This is CPU preemption.
 
 Another example:
-
 A memory page can be moved to secondary storage and restored later.
-
 However, not all resources can be safely preempted.
 
 Examples:
@@ -527,9 +395,7 @@ Preempting these resources may cause errors or require complicated recovery.
 PREVENTING CIRCULAR WAIT
 
 Circular Wait can be prevented by requiring processes to request resources in a fixed order.
-
 This is called Hierarchical Resource Ordering.
-
 Each resource type receives a number.
 
 Example:
@@ -540,26 +406,20 @@ Tape Drive = 3
 Plotter = 4
 
 Processes must request resources in ascending order.
-
-Allowed Order:
-
-Printer → Disk → Tape → Plotter
+Allowed Order: Printer → Disk → Tape → Plotter
 
 A process cannot hold a higher-numbered resource and then request a lower-numbered resource.
-
 This prevents circular waiting.
 
 ------------------------------------------------------------
 HIERARCHICAL RESOURCE ORDERING EXAMPLE
 
 Suppose P1 needs:
-
 Printer = 1
 Disk = 2
 Plotter = 4
 
 P1 must request resources in this order:
-
 1. Printer
 2. Disk
 3. Plotter
@@ -581,434 +441,12 @@ Disadvantages:
 DEADLOCK AVOIDANCE
 
 Deadlock Avoidance allows processes to request resources dynamically.
-
 However, the operating system checks whether granting a request would leave the system in a safe state.
-
 If the request makes the system unsafe, it is delayed.
 
 Goal:
-
 Avoid entering states from which deadlock might become unavoidable.
-
 Deadlock Avoidance requires information about future resource requirements.
-
-------------------------------------------------------------
-SAFE STATE
-
-A Safe State is a system condition in which there is at least one sequence of process execution that allows every process to finish.
-
-The operating system must be able to identify an order in which processes can complete.
-
-Example:
-
-P1 needs 2 more resources.
-
-P2 needs 3 more resources.
-
-The system has 2 resources available.
-
-P1 can receive its remaining resources and finish.
-
-P1 releases its resources.
-
-The released resources can then help P2 finish.
-
-The system is in a safe state.
-
-------------------------------------------------------------
-UNSAFE STATE
-
-An Unsafe State is a system condition in which no safe sequence can be guaranteed.
-
-The system may not have enough available resources to guarantee that all processes can finish.
-
-Important:
-
-Unsafe State does not always mean deadlock.
-
-It means deadlock may occur depending on future resource requests.
-
-------------------------------------------------------------
-SAFE STATE VS UNSAFE STATE
-
-SAFE STATE
-
-• At least one safe execution sequence exists.
-• Every process can eventually finish in that sequence.
-• Deadlock can be avoided.
-
-UNSAFE STATE
-
-• No safe execution sequence exists.
-• Completion of all processes cannot be guaranteed.
-• Deadlock may occur.
-
-Main Difference:
-
-Safe State = Guaranteed completion is possible through a safe sequence.
-
-Unsafe State = Guaranteed completion cannot be established.
-
-------------------------------------------------------------
-BANKER'S ALGORITHM
-
-The Banker's Algorithm is a Deadlock Avoidance Algorithm proposed by Edsger Dijkstra.
-
-It uses information about resource allocation and maximum resource requirements.
-
-Before granting a request, the system checks whether the allocation would leave it in a safe state.
-
-If safe:
-
-Grant the request.
-
-If unsafe:
-
-Delay the request.
-
-------------------------------------------------------------
-BANKER'S ALGORITHM: BANK EXAMPLE
-
-Imagine a bank with:
-
-Total Capital = $10,000
-
-Three Customers:
-
-C1
-C2
-C3
-
-Maximum Credit Limits:
-
-C1 = $4,000
-
-C2 = $5,000
-
-C3 = $8,000
-
-The bank must manage its available money so customers can eventually complete their borrowing and repay their loans.
-
-------------------------------------------------------------
-BANKER'S ALGORITHM: SAFE BANK STATE
-
-Total Capital = $10,000
-
-Customer C1:
-
-Loan = $0
-Maximum Credit = $4,000
-Remaining Need = $4,000
-
-Customer C2:
-
-Loan = $2,000
-Maximum Credit = $5,000
-Remaining Need = $3,000
-
-Customer C3:
-
-Loan = $4,000
-Maximum Credit = $8,000
-Remaining Need = $4,000
-
-Total Loaned:
-
-0 + 2,000 + 4,000 = $6,000
-
-Available Capital:
-
-10,000 - 6,000 = $4,000
-
-The bank has $4,000 available.
-
-C1 needs $4,000.
-
-C2 needs $3,000.
-
-C3 needs $4,000.
-
-Any one of them can receive its remaining maximum credit.
-
-Therefore, the bank is in a safe state.
-
-------------------------------------------------------------
-BANKER'S ALGORITHM: UNSAFE BANK STATE
-
-Total Capital = $10,000
-
-Customer C1:
-
-Loan = $2,000
-Maximum Credit = $4,000
-Remaining Need = $2,000
-
-Customer C2:
-
-Loan = $3,000
-Maximum Credit = $5,000
-Remaining Need = $2,000
-
-Customer C3:
-
-Loan = $4,000
-Maximum Credit = $8,000
-Remaining Need = $4,000
-
-Total Loaned:
-
-2,000 + 3,000 + 4,000 = $9,000
-
-Available Capital:
-
-10,000 - 9,000 = $1,000
-
-Remaining Needs:
-
-C1 = $2,000
-
-C2 = $2,000
-
-C3 = $4,000
-
-Only $1,000 is available.
-
-No customer can be guaranteed to receive enough additional credit to reach the maximum.
-
-Therefore, the bank is in an unsafe state.
-
-------------------------------------------------------------
-BANKER'S ALGORITHM IN OPERATING SYSTEMS
-
-The Banker's Algorithm can be applied to computer resources.
-
-Replace:
-
-Customers → Processes
-
-Money → Resources
-
-Credit Limit → Maximum Resource Requirement
-
-Loans → Allocated Resources
-
-Remaining Credit → Remaining Resource Need
-
-The operating system uses these values to determine whether resource requests are safe.
-
-------------------------------------------------------------
-BANKER'S ALGORITHM: SAFE SYSTEM EXAMPLE
-
-Total Resources = 10 Devices
-
-Three Processes:
-
-P1, P2, P3
-
-P1:
-
-Allocated = 0
-Maximum = 4
-Remaining Need = 4
-
-P2:
-
-Allocated = 2
-Maximum = 5
-Remaining Need = 3
-
-P3:
-
-Allocated = 4
-Maximum = 8
-Remaining Need = 4
-
-Total Allocated:
-
-0 + 2 + 4 = 6
-
-Available Resources:
-
-10 - 6 = 4
-
-Since 4 resources are available, P1 can finish.
-
-P1 releases its allocated resources.
-
-Available remains 4 because P1 initially held 0 resources.
-
-P2 can now receive its remaining 3 resources and finish.
-
-P2 releases its full allocation of 5 resources.
-
-Available becomes:
-
-4 + 2 = 6
-
-P3 needs 4 resources.
-
-P3 can finish and release its resources.
-
-Safe Sequence:
-
-P1 → P2 → P3
-
-Result:
-
-The system is in a safe state.
-
-------------------------------------------------------------
-BANKER'S ALGORITHM: UNSAFE SYSTEM EXAMPLE
-
-Total Resources = 10 Devices
-
-P1:
-
-Allocated = 2
-Maximum = 4
-Remaining Need = 2
-
-P2:
-
-Allocated = 3
-Maximum = 5
-Remaining Need = 2
-
-P3:
-
-Allocated = 4
-Maximum = 8
-Remaining Need = 4
-
-Total Allocated:
-
-2 + 3 + 4 = 9
-
-Available Resources:
-
-10 - 9 = 1
-
-Remaining Needs:
-
-P1 = 2
-
-P2 = 2
-
-P3 = 4
-
-Only 1 device is available.
-
-No process has a remaining need of 1 or less.
-
-Therefore, no process can be guaranteed to finish.
-
-The system is unsafe.
-
-------------------------------------------------------------
-IMPORTANT BANKER'S ALGORITHM FORMULAS
-
-AVAILABLE RESOURCES
-
-Available = Total Resources - Total Allocated
-
-REMAINING NEED
-
-Need = Maximum Required - Currently Allocated
-
-SAFE ALLOCATION CONDITION
-
-A process can be selected in the safety check when:
-
-Need ≤ Available
-
-After assuming that the process finishes:
-
-Available = Available + Allocated Resources of Finished Process
-
-Repeat until:
-
-1. All processes can finish: SAFE STATE.
-
-OR
-
-2. No unfinished process can proceed: UNSAFE STATE.
-
-------------------------------------------------------------
-HOW BANKER'S ALGORITHM WORKS
-
-Step 1:
-
-Determine the total resources in the system.
-
-Step 2:
-
-Record the resources already allocated to each process.
-
-Step 3:
-
-Record the maximum resources each process may require.
-
-Step 4:
-
-Calculate the remaining need of each process.
-
-Need = Maximum - Allocation
-
-Step 5:
-
-Calculate available resources.
-
-Available = Total - Allocated
-
-Step 6:
-
-Find a process whose remaining need is less than or equal to available resources.
-
-Step 7:
-
-Assume the process receives what it needs, finishes, and releases its allocated resources.
-
-Step 8:
-
-Add its released resources to the available resources.
-
-Step 9:
-
-Repeat for the remaining processes.
-
-Step 10:
-
-If every process can finish, the state is safe.
-
-If no safe sequence exists, the state is unsafe.
-
-------------------------------------------------------------
-ADVANTAGES OF BANKER'S ALGORITHM
-
-• Helps avoid deadlocks.
-• Checks resource requests before granting them.
-• Maintains safe resource allocation states.
-• Supports multiple resource types.
-• Determines whether a safe execution sequence exists.
-
-------------------------------------------------------------
-DISADVANTAGES OF BANKER'S ALGORITHM
-
-1. Processes must declare maximum resource requirements in advance.
-
-2. The algorithm assumes resource availability can be tracked reliably.
-
-3. Changes in resources, such as device failures, complicate the algorithm.
-
-4. Changes in active processes require updated resource information.
-
-5. Safety checks introduce computational overhead.
-
-6. Some available resources may remain unused to preserve safety.
-
-7. Processes may experience long waiting times.
-
-8. Complex processes requiring many resources may experience starvation.
 
 ------------------------------------------------------------
 DEADLOCK PREVENTION VS DEADLOCK AVOIDANCE
@@ -1028,9 +466,7 @@ DEADLOCK AVOIDANCE
 • May delay requests that would create unsafe states.
 
 Main Difference:
-
 Prevention removes a necessary condition for deadlock.
-
 Avoidance prevents the system from entering an unsafe state.
 
 ------------------------------------------------------------
