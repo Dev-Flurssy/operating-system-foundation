@@ -13,3 +13,4 @@
 - Paging Mechanics
 - Segmented Memory Allocation
 - Virtual Memory
+- *Processor Management
