@@ -1,12 +1,9 @@
-------------------------------------------------------------
 OVERVIEW OF PROCESSOR MANAGEMENT
 
 Processor Management is responsible for allocating CPU time to different jobs and processes.
 
 In a single-user system, the CPU mainly executes one user's jobs.
-
 In a multiprogramming system, multiple jobs compete for CPU time.
-
 The operating system must allocate the CPU fairly and efficiently.
 
 The Processor Manager determines:
@@ -22,7 +19,6 @@ PROGRAM, JOB, PROCESS, AND THREAD
 PROGRAM
 
 A program is an inactive collection of instructions stored on a disk.
-
 It becomes active when it is executed.
 
 JOB
@@ -32,15 +28,12 @@ A job is a unit of work submitted by a user to the operating system.
 PROCESS
 
 A process is a program that is currently being executed.
-
 It requires resources such as memory, CPU time, and registers.
-
 A process is also called a task.
 
 THREAD
 
 A thread is a part of a process that can execute independently.
-
 A process may contain one or more threads.
 
 Example:
@@ -51,7 +44,6 @@ Example:
 CENTRAL PROCESSING UNIT (CPU)
 
 The CPU is the part of a computer responsible for executing instructions and performing calculations.
-
 In a multiprogramming system, the CPU is shared among multiple processes.
 
 The operating system must:
@@ -73,11 +65,8 @@ An interrupt may occur when:
 • A process uses its allocated CPU time.
 
 Example:
-
 You are assembling a toy when your neighbor calls for emergency assistance.
-
 You temporarily stop assembling the toy and help your neighbor.
-
 The emergency acts as an interrupt.
 
 ------------------------------------------------------------
@@ -88,15 +77,10 @@ Context Switching is the process of saving the state of a running process and lo
 It allows the CPU to switch between processes without losing their progress.
 
 Example:
-
 You are assembling a toy.
-
 You finish Step 3 before being interrupted.
-
 You record that Step 3 is complete and leave to help your neighbor.
-
 When you return, you continue from Step 4.
-
 This is similar to context switching.
 
 Steps:
@@ -114,15 +98,10 @@ Priority determines which process should receive CPU attention first.
 A higher-priority process may interrupt a lower-priority process.
 
 Example:
-
 Job A: Assemble a toy.
-
 Job B: Help an injured neighbor.
-
 Job B has higher priority because it is an emergency.
-
 The CPU temporarily stops Job A and executes Job B.
-
 After Job B finishes, Job A resumes.
 
 Priority Scheduling is useful but is not always the best scheduling method.
@@ -147,7 +126,6 @@ Examples of scheduling algorithms:
 MULTI-CORE TECHNOLOGY
 
 A Multi-Core CPU contains two or more processing cores on a single chip.
-
 Each core can execute instructions.
 
 Types:
@@ -171,19 +149,16 @@ PROCESSOR MANAGER
 The Processor Manager is responsible for managing CPU allocation and process execution.
 
 It consists of two main schedulers:
-
 1. Job Scheduler
 2. Process Scheduler
 
 Some systems also use a Middle-Level Scheduler.
-
 Each scheduler performs a different function.
 
 ------------------------------------------------------------
 JOB SCHEDULER (HIGH-LEVEL SCHEDULER)
 
 The Job Scheduler selects jobs from the incoming job queue and admits them into the system for execution.
-
 It is also called the High-Level Scheduler or Long-Term Scheduler.
 
 Responsibilities:
@@ -197,15 +172,12 @@ The Job Scheduler tries to balance:
 • CPU-bound jobs.
 • I/O-bound jobs.
 
-Goal:
-
-Keep the CPU and I/O devices efficiently utilized.
+Goal: Keep the CPU and I/O devices efficiently utilized.
 
 ------------------------------------------------------------
 PROCESS SCHEDULER (LOW-LEVEL SCHEDULER)
 
 The Process Scheduler selects processes from the READY queue and allocates CPU time to them.
-
 It is also called the Low-Level Scheduler or Short-Term Scheduler.
 
 Responsibilities:
@@ -217,11 +189,7 @@ Responsibilities:
 • Recognize when processes finish.
 
 Example:
-
-Three processes are waiting:
-
-P1, P2, P3
-
+Three processes are waiting: P1, P2, P3
 The Process Scheduler determines which process receives the CPU first.
 
 ------------------------------------------------------------
@@ -244,9 +212,7 @@ PROCESS SCHEDULER
 • Manages process interruptions and transitions.
 
 Main Difference:
-
 Job Scheduler decides which jobs enter the system.
-
 Process Scheduler decides which ready process executes on the CPU.
 
 ------------------------------------------------------------
@@ -254,16 +220,12 @@ CPU CYCLES AND I/O CYCLES
 
 Most programs alternate between CPU cycles and I/O cycles.
 
-CPU CYCLE
-
 A CPU cycle, also called a CPU burst, is a period during which a process performs calculations or executes instructions using the CPU.
 
 Examples:
 • Addition and subtraction.
 • Multiplication and division.
 • Mathematical calculations.
-
-I/O CYCLE
 
 An I/O cycle, also called an I/O burst, is a period during which a process performs or waits for input/output operations.
 
@@ -274,7 +236,6 @@ Examples:
 • Accessing files.
 
 Example:
-
 1. Enter two numbers: I/O cycle.
 2. Add the numbers: CPU cycle.
 3. Display the result: I/O cycle.
@@ -317,28 +278,24 @@ Examples:
 CPU-BOUND VS I/O-BOUND JOBS
 
 CPU-BOUND
-
 • Requires more computation.
 • Usually has longer CPU bursts.
 • Performs fewer I/O operations.
 • Example: Finding prime numbers.
 
 I/O-BOUND
-
 • Requires more input/output activity.
 • Usually has shorter CPU bursts.
 • Performs frequent I/O operations.
 • Example: Printing documents.
 
 The Job Scheduler aims to maintain a balanced mixture of both types.
-
 This helps prevent the CPU or I/O devices from remaining idle unnecessarily.
 
 ------------------------------------------------------------
 MIDDLE-LEVEL SCHEDULER
 
 The Middle-Level Scheduler temporarily removes processes from main memory and later brings them back.
-
 It is also called the Medium-Term Scheduler.
 
 Responsibilities:
@@ -349,20 +306,16 @@ Responsibilities:
 • Improve overall resource management.
 
 Example:
-
 When too many processes occupy memory, the Middle-Level Scheduler may temporarily move some processes to secondary storage.
-
 These processes can return to memory later.
 
 ------------------------------------------------------------
 SWAPPING
 
 Swapping is the process of temporarily moving a process between main memory and secondary storage.
-
 It helps manage memory when the system has too many active processes.
 
 Two operations:
-
 1. Swap Out: Move a process from RAM to secondary storage.
 2. Swap In: Bring a process from secondary storage back into RAM.
 
@@ -374,7 +327,6 @@ PROCESS STATES
 A process moves through different states during execution.
 
 The five states described in the chapter are:
-
 1. HOLD
 2. READY
 3. RUNNING
@@ -540,50 +492,3 @@ Step 10: FINISHED
 The process completes execution.
 
 ------------------------------------------------------------
-IMPORTANT EXAM POINTS
-
-• A program is inactive, while a process is active.
-
-• A process is a program in execution.
-
-• A thread is an independently executable part of a process.
-
-• The CPU executes instructions and performs calculations.
-
-• Multiprogramming allows multiple processes to share CPU time.
-
-• An interrupt temporarily redirects CPU execution.
-
-• Context switching saves and restores process execution states.
-
-• Priority Scheduling favors higher-priority processes.
-
-• The Job Scheduler selects which jobs enter the system.
-
-• The Process Scheduler selects which ready process receives the CPU.
-
-• The Middle-Level Scheduler manages swapping.
-
-• CPU-bound jobs perform many calculations.
-
-• I/O-bound jobs spend more time performing or waiting for input/output operations.
-
-• HOLD means waiting for admission.
-
-• READY means waiting for the CPU.
-
-• RUNNING means currently executing.
-
-• WAITING means waiting for an event or resource.
-
-• FINISHED means execution has ended.
-
-• The Job Scheduler controls HOLD → READY.
-
-• The Process Scheduler controls READY → RUNNING.
-
-• A waiting process normally returns to READY, not directly to RUNNING.
-
-• A process can move from RUNNING to READY when it is preempted.
-
-• Context switching makes it possible to resume interrupted processes.
