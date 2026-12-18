@@ -1,8 +1,6 @@
-------------------------------------------------------------
 PROCESS CONTROL BLOCK (PCB)
 
 A Process Control Block (PCB) is a data structure used by the operating system to store information about a process.
-
 Every process has its own PCB.
 
 The PCB acts like a passport because it contains information needed to identify, track, and manage a process.
@@ -51,7 +49,6 @@ PROCESS STATE INFORMATION
 Process State Information contains the details required to manage and resume a process.
 
 It includes:
-
 1. Process Status Word
 2. Register Contents
 3. Main Memory Information
@@ -78,13 +75,10 @@ It allows the operating system to resume interrupted execution.
 REGISTER CONTENTS
 
 Registers are small, fast storage locations inside the CPU.
-
 Register Contents store important information about the execution of a process.
 
 When a process is interrupted, its register values are saved.
-
 When the process resumes, the saved register values are restored.
-
 This is an important part of context switching.
 
 ------------------------------------------------------------
@@ -115,7 +109,6 @@ Resources may include:
 Each resource has identification information and allocation details.
 
 Example:
-
 A process using a disk may have information about the disk location assigned to it.
 
 ------------------------------------------------------------
@@ -124,7 +117,6 @@ PROCESS PRIORITY
 Process Priority determines the importance of a process during scheduling.
 
 In priority-based scheduling, the Process Scheduler uses priority information to decide which process should execute next.
-
 A higher-priority process is generally selected before a lower-priority process.
 
 ------------------------------------------------------------
@@ -153,7 +145,6 @@ Examples of accounting information:
 PCB AND CONTEXT SWITCHING
 
 The PCB plays an important role in context switching.
-
 When the CPU switches from one process to another, the operating system saves the current process's execution information.
 
 Steps:
@@ -166,13 +157,10 @@ Steps:
 Example:
 
 P1 is running.
-
 P2 needs the CPU.
-
 The operating system saves P1's state in its PCB.
 
 P2 begins execution.
-
 When P1 receives the CPU again, its saved state is restored.
 
 ------------------------------------------------------------
@@ -181,13 +169,10 @@ PCB AND QUEUEING
 The operating system uses PCBs to organize and track processes in different queues.
 
 A PCB is created when the Job Scheduler accepts a job.
-
 The PCB is continuously updated as the process moves through the system.
 
 Important:
-
 The PCBs are linked together to form queues.
-
 The processes themselves are represented by their PCBs.
 
 Common queues:
@@ -199,31 +184,25 @@ Common queues:
 HOLD QUEUE
 
 The HOLD Queue contains jobs waiting to be admitted into the system.
-
 The Job Scheduler manages this queue.
-
 Once a job is admitted, it moves to the READY queue.
 
 ------------------------------------------------------------
 READY QUEUE
 
 The READY Queue contains processes that are ready to execute but waiting for CPU allocation.
-
 The Process Scheduler selects processes from this queue.
 
 Example:
-
 P1, P2, and P3 are ready.
 
 Only one can execute at a time on a single CPU core.
-
 The remaining processes wait in the READY queue.
 
 ------------------------------------------------------------
 WAITING QUEUES
 
 WAITING Queues contain processes waiting for specific events or resources.
-
 Processes are grouped according to their reason for waiting.
 
 Examples:
@@ -233,11 +212,8 @@ Examples:
 • Page-Fault Waiting Queue
 
 Example:
-
 P1 is waiting for disk access.
-
 P2 is waiting for the printer.
-
 P1 and P2 are placed in different waiting queues.
 
 When an I/O operation finishes, the affected process can return to the READY queue.
@@ -246,7 +222,6 @@ When an I/O operation finishes, the affected process can return to the READY que
 PROCESS SCHEDULING POLICIES
 
 A Process Scheduling Policy defines the rules used to allocate CPU time among processes.
-
 Scheduling is necessary because multiple processes compete for limited system resources.
 
 The operating system must consider:
@@ -262,7 +237,6 @@ GOALS OF PROCESS SCHEDULING
 A good scheduling policy attempts to improve system performance.
 
 Important goals:
-
 1. Maximize Throughput
 2. Minimize Response Time
 3. Minimize Turnaround Time
@@ -271,7 +245,6 @@ Important goals:
 6. Ensure Fairness
 
 These goals can sometimes conflict with one another.
-
 The system designer must decide which goals are most important.
 
 ------------------------------------------------------------
@@ -279,20 +252,14 @@ THROUGHPUT
 
 Throughput is the number of processes completed within a given period.
 
-Goal:
-
-Maximize the number of completed processes.
-
-Formula:
-
+Goal: Maximize the number of completed processes.
+Formula: 
 Throughput = Completed Processes / Total Time
 
 Example:
-
 A system completes 20 processes in 10 seconds.
 
 Throughput = 20 / 10
-
 Throughput = 2 processes per second
 
 Higher throughput means more processes are completed per unit of time.
@@ -302,22 +269,15 @@ RESPONSE TIME
 
 Response Time is the time between submitting a request and receiving the first response.
 
-Goal:
-
-Minimize the time users wait for an initial response.
-
+Goal: Minimize the time users wait for an initial response.
 Formula:
-
 Response Time = First Response Time - Arrival Time
 
 Example:
-
 A process arrives at time 2.
-
 It first receives CPU attention at time 5.
 
 Response Time = 5 - 2 = 3 ms
-
 Response time is particularly important in interactive systems.
 
 ------------------------------------------------------------
@@ -326,20 +286,14 @@ TURNAROUND TIME
 Turnaround Time is the total time between a process's arrival and its completion.
 
 Formula:
-
 Turnaround Time = Completion Time - Arrival Time
 
 Example:
-
 Arrival Time = 2 ms
-
 Completion Time = 12 ms
-
 Turnaround Time = 12 - 2 = 10 ms
 
-Goal:
-
-Minimize the total time required to complete each process.
+Goal: Minimize the total time required to complete each process.
 
 ------------------------------------------------------------
 WAITING TIME
@@ -347,19 +301,14 @@ WAITING TIME
 Waiting Time is the total time a process spends waiting in the READY queue.
 
 Formula:
-
 Waiting Time = Turnaround Time - CPU Burst Time
-
 This formula assumes the process has no I/O waiting time.
 
 More generally:
-
 Waiting Time = Turnaround Time - CPU Time - I/O Waiting Time
 
 Example:
-
 A process has:
-
 Turnaround Time = 12 ms
 CPU Burst Time = 5 ms
 No I/O waiting
@@ -371,50 +320,36 @@ CPU UTILIZATION
 
 CPU Utilization measures the percentage of time the CPU is busy performing useful work.
 
-Goal:
-
-Keep the CPU busy as much as possible.
+Goal: Keep the CPU busy as much as possible.
 
 Formula:
-
 CPU Utilization = (CPU Busy Time / Total Time) × 100
 
 Example:
-
 CPU Busy Time = 8 seconds
-
 Total Time = 10 seconds
 
 CPU Utilization = (8 / 10) × 100
-
 CPU Utilization = 80%
 
 ------------------------------------------------------------
 FAIRNESS
 
 Fairness means ensuring that processes receive reasonable opportunities to use system resources.
-
 A fair policy attempts to prevent processes from waiting indefinitely.
-
 However, fairness does not always mean every process receives exactly the same CPU time.
-
 Some systems give special treatment to urgent or high-priority processes.
 
 ------------------------------------------------------------
 PREEMPTIVE SCHEDULING
 
 Preemptive Scheduling allows the operating system to interrupt a running process and allocate the CPU to another process.
-
 The interrupted process can resume later.
 
 Example:
-
 P1 is running.
-
 Its allocated time expires.
-
 P1 is moved to the READY queue.
-
 P2 receives the CPU.
 
 Characteristics:
@@ -470,33 +405,25 @@ NONPREEMPTIVE
 • Common in traditional batch scheduling.
 
 Main Difference:
-
 Preemptive scheduling allows forced CPU interruption.
-
 Nonpreemptive scheduling does not normally interrupt a running process.
 
 ------------------------------------------------------------
 NATURAL WAIT
 
 A Natural Wait occurs when a running process voluntarily stops using the CPU because it needs to wait for an operation.
-
 A common example is an I/O request.
 
 Example:
-
 P1 is running.
-
 P1 requests data from a disk.
-
 P1 enters the WAITING state.
-
 The CPU can execute P2 while P1 waits.
 
 ------------------------------------------------------------
 TIME QUANTUM
 
 A Time Quantum is the maximum amount of CPU time allocated to a process during one turn.
-
 It is also called a Time Slice.
 
 When the time quantum expires:
@@ -508,1129 +435,3 @@ When the time quantum expires:
 Time quantum is especially important in Round Robin Scheduling.
 
 ------------------------------------------------------------
-PROCESS SCHEDULING ALGORITHMS
-
-A Scheduling Algorithm determines the order in which processes receive the CPU.
-
-Important algorithms:
-
-1. First Come, First Served (FCFS)
-2. Shortest Job Next (SJN)
-3. Priority Scheduling
-4. Shortest Remaining Time (SRT)
-5. Round Robin (RR)
-6. Multiple-Level Queues
-
-Each algorithm has advantages and disadvantages.
-
-------------------------------------------------------------
-FIRST COME, FIRST SERVED (FCFS)
-
-First Come, First Served is a nonpreemptive scheduling algorithm.
-
-Processes execute according to their arrival order.
-
-The process that arrives first receives the CPU first.
-
-FCFS uses a FIFO queue.
-
-FIFO means First In, First Out.
-
-Characteristics:
-• Simple to implement.
-• Nonpreemptive.
-• Uses arrival order.
-• Suitable for simple batch systems.
-• Long processes can delay shorter processes.
-
-------------------------------------------------------------
-FCFS EXAMPLE
-
-Three processes arrive at approximately the same time.
-
-Process   CPU Burst
-A         15 ms
-B          2 ms
-C          1 ms
-
-Arrival Order:
-
-A → B → C
-
-Execution:
-
-A: 0 to 15
-B: 15 to 17
-C: 17 to 18
-
-Turnaround Times:
-
-A = 15 ms
-B = 17 ms
-C = 18 ms
-
-Average Turnaround Time:
-
-(15 + 17 + 18) / 3
-
-= 50 / 3
-
-= 16.67 ms
-
-------------------------------------------------------------
-FCFS WITH A DIFFERENT ARRIVAL ORDER
-
-Consider the same processes:
-
-A = 15 ms
-B = 2 ms
-C = 1 ms
-
-New Arrival Order:
-
-C → B → A
-
-Execution:
-
-C: 0 to 1
-B: 1 to 3
-A: 3 to 18
-
-Turnaround Times:
-
-C = 1 ms
-B = 3 ms
-A = 18 ms
-
-Average Turnaround Time:
-
-(1 + 3 + 18) / 3
-
-= 22 / 3
-
-= 7.33 ms
-
-Important:
-
-The average turnaround time depends heavily on the arrival order.
-
-------------------------------------------------------------
-ADVANTAGES AND DISADVANTAGES OF FCFS
-
-ADVANTAGES
-
-• Simple to understand.
-• Easy to implement.
-• Uses a FIFO queue.
-• Processes execute in arrival order.
-• Low scheduling overhead.
-
-DISADVANTAGES
-
-• Long processes delay short processes.
-• Average waiting time can be high.
-• Average turnaround time is unpredictable.
-• Poor response time for interactive users.
-• May cause the convoy effect.
-
-------------------------------------------------------------
-CONVOY EFFECT
-
-The Convoy Effect occurs when several short processes are forced to wait behind a long process.
-
-Example:
-
-P1 requires 20 ms.
-
-P2 requires 2 ms.
-
-P3 requires 1 ms.
-
-If P1 executes first, P2 and P3 must wait.
-
-This increases their waiting and turnaround times.
-
-The convoy effect is a major disadvantage of FCFS.
-
-------------------------------------------------------------
-SHORTEST JOB NEXT (SJN)
-
-Shortest Job Next is a nonpreemptive scheduling algorithm.
-
-It is also called Shortest Job First (SJF).
-
-The process with the shortest estimated CPU burst executes first.
-
-Characteristics:
-• Nonpreemptive.
-• Selects the shortest available job.
-• Requires estimated CPU burst times.
-• Can minimize average waiting and turnaround times under suitable conditions.
-
-It is commonly associated with batch systems.
-
-------------------------------------------------------------
-SJN EXAMPLE
-
-Four processes are ready at the same time.
-
-Process   CPU Burst
-A          5 ms
-B          2 ms
-C          6 ms
-D          4 ms
-
-SJN selects processes from shortest to longest.
-
-Execution Order:
-
-B → D → A → C
-
-Execution Times:
-
-B: 0 to 2
-D: 2 to 6
-A: 6 to 11
-C: 11 to 17
-
-Turnaround Times:
-
-B = 2 ms
-D = 6 ms
-A = 11 ms
-C = 17 ms
-
-Average Turnaround Time:
-
-(2 + 6 + 11 + 17) / 4
-
-= 36 / 4
-
-= 9 ms
-
-------------------------------------------------------------
-WHY SJN MINIMIZES AVERAGE TURNAROUND TIME
-
-When all processes arrive at the same time, shorter jobs should execute before longer jobs to minimize average turnaround time.
-
-Example:
-
-B = 2 ms
-D = 4 ms
-A = 5 ms
-C = 6 ms
-
-Average Turnaround Time:
-
-[(2) + (2+4) + (2+4+5) + (2+4+5+6)] / 4
-
-= 36 / 4
-
-= 9 ms
-
-Notice:
-
-The first job's CPU time contributes to the turnaround time of all four jobs.
-
-The second job's CPU time contributes to three jobs.
-
-The third contributes to two jobs.
-
-The fourth contributes only to itself.
-
-Therefore, placing shorter jobs first reduces the total turnaround time.
-
-This is optimal when all jobs are available at the same time and burst estimates are accurate.
-
-------------------------------------------------------------
-ADVANTAGES AND DISADVANTAGES OF SJN
-
-ADVANTAGES
-
-• Reduces average waiting time.
-• Reduces average turnaround time.
-• Gives preference to shorter processes.
-• Efficient for batch jobs with known CPU times.
-
-DISADVANTAGES
-
-• Requires CPU burst estimates.
-• Difficult to use when execution times are unknown.
-• Long processes may experience starvation.
-• Not ideal for highly interactive systems.
-
-------------------------------------------------------------
-PRIORITY SCHEDULING
-
-Priority Scheduling selects processes according to their assigned priority.
-
-Higher-priority processes execute before lower-priority processes.
-
-The textbook mainly discusses nonpreemptive priority scheduling.
-
-However, priority scheduling can be either preemptive or nonpreemptive.
-
-If two processes have equal priority, FCFS can be used to break the tie.
-
-------------------------------------------------------------
-HOW PROCESS PRIORITY IS DETERMINED
-
-Priorities may be assigned by:
-
-1. System Administrator
-2. Operating System
-3. User-defined settings
-
-Priority may depend on:
-
-• Memory requirements.
-• Number of devices required.
-• Estimated CPU time.
-• Time already spent waiting.
-• Importance of the process.
-• User or organizational requirements.
-
-Example:
-
-An emergency process may receive higher priority than a routine background process.
-
-------------------------------------------------------------
-NONPREEMPTIVE PRIORITY SCHEDULING
-
-In Nonpreemptive Priority Scheduling, the highest-priority ready process receives the CPU.
-
-Once execution begins, the process continues until it finishes or voluntarily waits.
-
-A newly arriving higher-priority process does not immediately interrupt it.
-
-------------------------------------------------------------
-PREEMPTIVE PRIORITY SCHEDULING
-
-In Preemptive Priority Scheduling, a running process can be interrupted when a higher-priority process becomes ready.
-
-Example:
-
-P1 is running with low priority.
-
-P2 arrives with higher priority.
-
-P1 is interrupted.
-
-P2 receives the CPU.
-
-P1 can resume later.
-
-------------------------------------------------------------
-ADVANTAGES AND DISADVANTAGES OF PRIORITY SCHEDULING
-
-ADVANTAGES
-
-• Important processes receive faster service.
-• Supports urgent tasks.
-• Flexible priority assignment.
-• Useful when processes have different importance levels.
-
-DISADVANTAGES
-
-• Low-priority processes may wait too long.
-• Can cause starvation.
-• Requires a priority assignment policy.
-• May treat processes unequally.
-
-Solution to starvation:
-
-Aging.
-
-------------------------------------------------------------
-SHORTEST REMAINING TIME (SRT)
-
-Shortest Remaining Time is the preemptive version of SJN.
-
-It is also called Shortest Remaining Time First (SRTF).
-
-The CPU is assigned to the process with the shortest remaining CPU burst.
-
-If a new process arrives with a shorter remaining time, the current process is interrupted.
-
-Characteristics:
-• Preemptive.
-• Prioritizes short remaining jobs.
-• Requires estimated CPU burst information.
-• Involves context switching.
-• Can improve average turnaround time.
-
-------------------------------------------------------------
-SRT EXAMPLE
-
-Consider four processes.
-
-Process   Arrival Time   CPU Burst
-A         0              6 ms
-B         1              3 ms
-C         2              1 ms
-D         3              4 ms
-
-Execution:
-
-A: 0 to 1
-B: 1 to 2
-C: 2 to 3
-B: 3 to 5
-D: 5 to 9
-A: 9 to 14
-
-Explanation:
-
-At time 0, A begins.
-
-At time 1, B arrives with a shorter remaining time.
-
-A is interrupted.
-
-At time 2, C arrives with a shorter remaining time.
-
-B is interrupted.
-
-C finishes at time 3.
-
-B resumes and finishes at time 5.
-
-D executes next.
-
-A finishes last.
-
-------------------------------------------------------------
-SRT TURNAROUND TIME
-
-Formula:
-
-Turnaround Time = Completion Time - Arrival Time
-
-Process A:
-
-14 - 0 = 14 ms
-
-Process B:
-
-5 - 1 = 4 ms
-
-Process C:
-
-3 - 2 = 1 ms
-
-Process D:
-
-9 - 3 = 6 ms
-
-Average Turnaround Time:
-
-(14 + 4 + 1 + 6) / 4
-
-= 25 / 4
-
-= 6.25 ms
-
-------------------------------------------------------------
-SJN VS SRT
-
-Using the same example:
-
-SJN Average Turnaround Time = 7.75 ms
-
-SRT Average Turnaround Time = 6.25 ms
-
-SJN:
-• Nonpreemptive.
-• Running processes are not forcibly interrupted.
-• Less context-switching overhead.
-
-SRT:
-• Preemptive.
-• Shorter arriving processes can interrupt running processes.
-• More context-switching overhead.
-
-Important:
-
-SRT performs better in this example when context-switching time is ignored.
-
-Actual performance depends on the overhead introduced by interruptions.
-
-------------------------------------------------------------
-ADVANTAGES AND DISADVANTAGES OF SRT
-
-ADVANTAGES
-
-• Gives preference to short processes.
-• Can reduce average waiting time.
-• Can reduce average turnaround time.
-• Responds to newly arriving short jobs.
-
-DISADVANTAGES
-
-• Requires CPU burst estimates.
-• Frequent context switching.
-• Higher scheduling overhead.
-• Long processes may experience starvation.
-
-------------------------------------------------------------
-ROUND ROBIN (RR)
-
-Round Robin is a preemptive scheduling algorithm.
-
-It is widely used in time-sharing and interactive systems.
-
-Each process receives a fixed amount of CPU time called a Time Quantum.
-
-When its time quantum expires, an unfinished process moves to the end of the READY queue.
-
-Characteristics:
-• Preemptive.
-• Uses a FIFO READY queue.
-• Gives processes regular access to the CPU.
-• Uses a fixed time quantum.
-• Supports interactive systems.
-
-------------------------------------------------------------
-HOW ROUND ROBIN WORKS
-
-Steps:
-
-1. Processes enter the READY queue.
-2. The first process receives the CPU.
-3. A timer is set to the time quantum.
-4. The process executes.
-5. If it finishes, it leaves the system.
-6. If it requests I/O, it enters WAITING.
-7. If its time quantum expires, it returns to READY.
-8. The next process receives the CPU.
-
-This continues until all processes finish.
-
-------------------------------------------------------------
-ROUND ROBIN EXAMPLE
-
-Time Quantum = 4 ms
-
-Process   Arrival Time   CPU Burst
-A         0              8 ms
-B         1              4 ms
-C         2              9 ms
-D         3              5 ms
-
-Execution:
-
-A: 0 to 4
-B: 4 to 8
-C: 8 to 12
-D: 12 to 16
-A: 16 to 20
-C: 20 to 24
-D: 24 to 25
-C: 25 to 26
-
-Explanation:
-
-A executes for 4 ms and returns to READY.
-
-B executes for 4 ms and finishes.
-
-C executes for 4 ms and returns to READY.
-
-D executes for 4 ms and returns to READY.
-
-A resumes and finishes.
-
-C executes another 4 ms.
-
-D finishes its remaining 1 ms.
-
-C finishes its remaining 1 ms.
-
-------------------------------------------------------------
-ROUND ROBIN TURNAROUND TIME
-
-Formula:
-
-Turnaround Time = Completion Time - Arrival Time
-
-A = 20 - 0 = 20 ms
-
-B = 8 - 1 = 7 ms
-
-C = 26 - 2 = 24 ms
-
-D = 25 - 3 = 22 ms
-
-Average Turnaround Time:
-
-(20 + 7 + 24 + 22) / 4
-
-= 73 / 4
-
-= 18.25 ms
-
-------------------------------------------------------------
-ROUND ROBIN TIME QUANTUM SIZE
-
-The performance of Round Robin depends heavily on the time quantum.
-
-LARGE TIME QUANTUM
-
-• Processes execute longer before interruption.
-• Fewer context switches.
-• Lower overhead.
-• May behave similarly to FCFS.
-• Response time may become poor.
-
-SMALL TIME QUANTUM
-
-• Processes switch frequently.
-• Better opportunities for rapid responses.
-• More context switches.
-• Higher overhead.
-• CPU time may be wasted on switching.
-
-------------------------------------------------------------
-CHOOSING A TIME QUANTUM
-
-The textbook provides two general guidelines:
-
-1. The quantum should be long enough for approximately 80% of CPU bursts to finish.
-
-2. The quantum should be at least 100 times longer than the time required for one context switch.
-
-These are guidelines, not universal rules.
-
-The best quantum depends on:
-• System workload.
-• Context-switching cost.
-• Response-time requirements.
-• CPU burst lengths.
-
-------------------------------------------------------------
-ADVANTAGES AND DISADVANTAGES OF ROUND ROBIN
-
-ADVANTAGES
-
-• Fair distribution of CPU opportunities.
-• Suitable for interactive systems.
-• Prevents one CPU-bound process from monopolizing the CPU.
-• Simple scheduling mechanism.
-• Supports time-sharing.
-
-DISADVANTAGES
-
-• Performance depends on quantum size.
-• Frequent context switching can increase overhead.
-• Very large quantum behaves like FCFS.
-• Average turnaround time may be high.
-
-------------------------------------------------------------
-MULTIPLE-LEVEL QUEUES
-
-Multiple-Level Queue Scheduling organizes processes into separate READY queues.
-
-Processes are grouped according to specific characteristics.
-
-Examples:
-• Priority level.
-• CPU-bound or I/O-bound behavior.
-• Interactive or batch processing.
-• System or user processes.
-
-Different queues may use different scheduling algorithms.
-
-------------------------------------------------------------
-FOREGROUND AND BACKGROUND QUEUES
-
-FOREGROUND QUEUE
-
-Contains interactive processes.
-
-Characteristics:
-• Requires quick responses.
-• Often receives higher priority.
-• May use Round Robin scheduling.
-
-BACKGROUND QUEUE
-
-Contains batch processes.
-
-Characteristics:
-• Usually less time-sensitive.
-• Often receives lower priority.
-• May use FCFS scheduling.
-
-Example:
-
-Foreground: User typing in an application.
-
-Background: A batch calculation.
-
-The operating system may favor the interactive process to improve responsiveness.
-
-------------------------------------------------------------
-MULTIPLE-LEVEL QUEUE SCHEDULING POLICIES
-
-The textbook discusses four approaches:
-
-1. No Movement Between Queues.
-2. Movement Between Queues.
-3. Variable Time Quantum Per Queue.
-4. Aging.
-
-These policies determine:
-• How processes are served.
-• Whether processes can change queues.
-• How much CPU time each queue receives.
-• How starvation can be prevented.
-
-------------------------------------------------------------
-CASE 1: NO MOVEMENT BETWEEN QUEUES
-
-Processes remain in their assigned queues.
-
-Higher-priority queues are served before lower-priority queues.
-
-Lower-priority processes execute when higher-priority queues become empty.
-
-Advantages:
-• Simple to implement.
-• Protects high-priority processes.
-• Suitable when urgent work is relatively limited.
-
-Disadvantages:
-• Lower-priority processes may wait a long time.
-• Can lead to starvation.
-
-------------------------------------------------------------
-CASE 2: MOVEMENT BETWEEN QUEUES
-
-Processes can move between queues based on their behavior.
-
-A process may move to a lower-priority queue when it repeatedly uses its full time quantum.
-
-A process may move to a higher-priority queue when its I/O behavior qualifies it for promotion.
-
-Example:
-
-CPU-bound process:
-• Uses the entire time quantum.
-• Moves to a lower-priority queue.
-
-I/O-bound process:
-• Requests I/O before its quantum expires.
-• May move to a higher-priority queue after I/O completion.
-
-This approach can improve responsiveness for I/O-bound processes.
-
-------------------------------------------------------------
-CASE 3: VARIABLE TIME QUANTUM PER QUEUE
-
-Different queues receive different time quantum sizes.
-
-Lower-priority queues may have longer time quantums.
-
-Example:
-
-Queue 1 = 100 ms
-
-Queue 2 = 200 ms
-
-Queue 3 = 400 ms
-
-Queue 4 = 800 ms
-
-If a process does not finish within its quantum, it may move to the next lower queue.
-
-The longer quantum gives CPU-bound processes more time to execute before another interruption.
-
-------------------------------------------------------------
-CASE 4: AGING
-
-Aging is a technique used to prevent starvation.
-
-The operating system gradually increases the priority of processes that have waited too long.
-
-Example:
-
-P1 has low priority.
-
-P1 waits for a long time.
-
-The operating system increases P1's priority.
-
-Eventually, P1 receives CPU time.
-
-Goal:
-
-Prevent indefinite postponement.
-
-------------------------------------------------------------
-STARVATION
-
-Starvation occurs when a process waits indefinitely because other processes continually receive priority.
-
-Example:
-
-P1 has low priority.
-
-New high-priority processes repeatedly arrive.
-
-P1 keeps waiting.
-
-Without a mechanism to improve its priority, P1 may never execute.
-
-Solution:
-
-Aging can gradually raise P1's priority.
-
-------------------------------------------------------------
-INDEFINITE POSTPONEMENT
-
-Indefinite Postponement occurs when a process is repeatedly delayed for an unknown amount of time.
-
-It can happen when the scheduler continually favors other processes.
-
-If the delay continues indefinitely, the process experiences starvation.
-
-Aging helps prevent this problem.
-
-------------------------------------------------------------
-INTERRUPTS
-
-An Interrupt is an event that temporarily changes the normal execution flow of the CPU.
-
-Interrupts allow the operating system to respond to important events.
-
-Common causes:
-• Time quantum expiration.
-• I/O-related events.
-• Page faults.
-• Arithmetic errors.
-• Invalid instructions.
-• Attempts to access protected memory.
-
-------------------------------------------------------------
-TYPES OF INTERRUPTS
-
-The chapter discusses several interrupt-related events:
-
-1. Time Quantum Interrupts.
-2. I/O Interrupts.
-3. Page Faults.
-4. Internal Interrupts or Exceptions.
-
-Each type has a different cause.
-
-------------------------------------------------------------
-TIME QUANTUM INTERRUPT
-
-A Time Quantum Interrupt occurs when a process uses its allocated CPU time.
-
-Steps:
-
-1. The process receives CPU time.
-2. The time quantum expires.
-3. The timer triggers an interrupt.
-4. The operating system saves the process state.
-5. The process returns to READY if unfinished.
-6. Another process can execute.
-
-This is common in Round Robin Scheduling.
-
-------------------------------------------------------------
-I/O INTERRUPTS
-
-An I/O interrupt commonly occurs when an input/output device signals that an operation has completed or requires attention.
-
-An I/O request can also cause the running process to enter the WAITING state.
-
-Example:
-
-P1 requests data from a disk.
-
-P1 enters WAITING.
-
-The disk completes the operation.
-
-An I/O interrupt informs the operating system.
-
-P1 can return to READY.
-
-------------------------------------------------------------
-PAGE FAULT
-
-A Page Fault occurs when a process tries to access a memory page that is not currently available in the required physical memory location.
-
-The operating system may need to retrieve the page from secondary storage.
-
-If the page fault can be handled:
-
-1. The missing page is located.
-2. The page is loaded into memory.
-3. Memory mapping information is updated.
-4. The process eventually resumes.
-
-------------------------------------------------------------
-INTERNAL INTERRUPTS
-
-Internal Interrupts are also called synchronous exceptions.
-
-They occur as a direct result of the instruction being executed.
-
-Examples:
-• Division by zero.
-• Arithmetic overflow.
-• Arithmetic underflow.
-• Invalid memory access.
-• Undefined operation codes.
-• Invalid data operations.
-• Unauthorized system operations.
-
-Some exceptions can be handled and execution can continue.
-
-Others cause the process to terminate.
-
-------------------------------------------------------------
-ARITHMETIC ERRORS
-
-Arithmetic Errors occur when an operation produces an invalid or unsupported result.
-
-Examples:
-• Division by zero.
-• Floating-point overflow.
-• Floating-point underflow.
-• Integer arithmetic overflow.
-
-Depending on the system and operation, these errors may generate exceptions.
-
-------------------------------------------------------------
-ILLEGAL INSTRUCTIONS
-
-An Illegal Instruction occurs when a process attempts an invalid or unauthorized operation.
-
-Examples:
-• Executing an undefined instruction.
-• Accessing protected memory.
-• Accessing an invalid memory location.
-• Performing a privileged operation without permission.
-
-These operations may cause the operating system to stop or terminate the process.
-
-------------------------------------------------------------
-INTERRUPT HANDLER
-
-An Interrupt Handler is an operating system routine responsible for responding to interrupts and exceptions.
-
-Responsibilities:
-• Identify the interrupt.
-• Preserve necessary execution information.
-• Determine the cause.
-• Perform the required action.
-• Resume execution or terminate the affected process.
-
-------------------------------------------------------------
-HOW AN INTERRUPT HANDLER WORKS
-
-General steps:
-
-1. Detect the interrupt or exception.
-2. Identify its type.
-3. Save the required CPU state.
-4. Execute the appropriate handler.
-5. Resolve the event if possible.
-6. Resume execution or schedule another process.
-
-If the error cannot be recovered from, the affected process may be terminated.
-
-------------------------------------------------------------
-RECOVERABLE INTERRUPTS
-
-Recoverable interrupts are events that the operating system can handle without permanently terminating the process.
-
-Examples:
-• Timer expiration.
-• I/O completion.
-• Recoverable page faults.
-
-After handling the event, normal execution can continue.
-
-Example:
-
-P1 uses its full time quantum.
-
-Its state is saved.
-
-P1 returns to READY.
-
-P1 executes again when scheduled.
-
-------------------------------------------------------------
-NONRECOVERABLE ERRORS
-
-A Nonrecoverable Error is an error that prevents a process from continuing normally.
-
-Examples may include:
-• Invalid memory access.
-• Unhandled division-by-zero exception.
-• Invalid instruction.
-• Unauthorized operations.
-
-Possible handling steps:
-
-1. Identify the error.
-2. Record error information.
-3. Save necessary process information.
-4. Terminate the affected process.
-5. Release allocated resources.
-6. Return the CPU to normal scheduling.
-
-------------------------------------------------------------
-CONTEXT SWITCHING OVERHEAD
-
-Context Switching Overhead is the CPU time spent switching between processes instead of executing their useful instructions.
-
-A context switch involves:
-• Saving the current process state.
-• Loading another process state.
-• Updating scheduling information.
-
-Frequent context switches increase overhead.
-
-Example:
-
-A very small Round Robin time quantum causes processes to switch frequently.
-
-This may reduce overall system efficiency.
-
-------------------------------------------------------------
-COMPARISON OF SCHEDULING ALGORITHMS
-
-FCFS
-• Nonpreemptive.
-• Uses arrival order.
-• Simple implementation.
-• Can produce high waiting times.
-
-SJN / SJF
-• Nonpreemptive.
-• Selects shortest available process.
-• Minimizes average waiting time under suitable conditions.
-• Requires CPU burst estimates.
-
-PRIORITY SCHEDULING
-• Preemptive or nonpreemptive.
-• Selects the highest-priority process.
-• Supports urgent work.
-• May cause starvation.
-
-SRT / SRTF
-• Preemptive.
-• Selects shortest remaining CPU time.
-• Can reduce average turnaround time.
-• Causes additional context-switching overhead.
-
-ROUND ROBIN
-• Preemptive.
-• Uses a fixed time quantum.
-• Provides regular CPU access.
-• Suitable for interactive systems.
-
-MULTIPLE-LEVEL QUEUES
-• Uses separate queues.
-• Groups processes by characteristics.
-• Can apply different scheduling algorithms.
-• Requires rules for allocating CPU time between queues.
-
-------------------------------------------------------------
-IMPORTANT EXAM POINTS
-
-• Every process has a Process Control Block (PCB).
-
-• The PCB stores process identification and execution information.
-
-• The PCB is essential for context switching.
-
-• PCBs are linked together to form process queues.
-
-• The READY queue contains processes waiting for CPU allocation.
-
-• WAITING queues organize processes according to their waiting conditions.
-
-• Throughput measures completed processes per unit of time.
-
-• Response time measures the time until the first response.
-
-• Turnaround time measures total time from arrival to completion.
-
-• Waiting time measures time spent in the READY queue.
-
-• CPU utilization measures how busy the CPU is.
-
-• Preemptive scheduling allows forced CPU interruption.
-
-• Nonpreemptive scheduling normally lets a process run until it finishes or waits.
-
-• FCFS uses FIFO ordering.
-
-• SJN selects the shortest available job.
-
-• SRT is the preemptive version of SJN.
-
-• Priority Scheduling selects processes by priority.
-
-• Round Robin uses a fixed time quantum.
-
-• A very large Round Robin quantum behaves similarly to FCFS.
-
-• A very small quantum increases context-switching overhead.
-
-• Multiple-Level Queues organize processes into separate groups.
-
-• Aging increases the priority of processes that wait too long.
-
-• Starvation occurs when a process is postponed indefinitely.
-
-• Interrupts allow the operating system to respond to events.
-
-• Internal exceptions result directly from executing instructions.
-
-• The Interrupt Handler processes interrupts and exceptions.
-
-• Recoverable events may allow the affected process to continue.
-
-• Nonrecoverable errors may cause process termination.
-
-------------------------------------------------------------
-IMPORTANT FORMULAS
-
-THROUGHPUT
-
-Throughput = Completed Processes / Total Time
-
-RESPONSE TIME
-
-Response Time = First Response Time - Arrival Time
-
-TURNAROUND TIME
-
-Turnaround Time = Completion Time - Arrival Time
-
-WAITING TIME
-
-Waiting Time = Turnaround Time - CPU Burst Time
-
-Note: This waiting-time formula assumes no I/O waiting.
-
-AVERAGE TURNAROUND TIME
-
-Average Turnaround Time = Sum of Turnaround Times / Number of Processes
-
-AVERAGE WAITING TIME
-
-Average Waiting Time = Sum of Waiting Times / Number of Processes
-
-CPU UTILIZATION
-
-CPU Utilization = (CPU Busy Time / Total Time) × 100
