@@ -347,7 +347,6 @@ Characteristics:
 • Available memory and required resources are considered.
 
 Example:
-
 A submitted job is waiting for the operating system to admit it into memory.
 
 ------------------------------------------------------------
@@ -361,9 +360,7 @@ Characteristics:
 • The Process Scheduler selects it for execution.
 
 Example:
-
 P1 is ready to execute, but P2 is currently using the CPU.
-
 P1 remains in the READY state.
 
 ------------------------------------------------------------
@@ -390,11 +387,8 @@ Common reasons:
 • Waiting for a required signal.
 
 Example:
-
 A process requests data from a disk.
-
 While waiting for the data, it enters the WAITING state.
-
 After the data becomes available, it returns to READY.
 
 ------------------------------------------------------------
@@ -414,35 +408,29 @@ PROCESS STATE TRANSITIONS
 A Process State Transition occurs when a process moves from one execution state to another.
 
 HOLD → READY
-
 • Controlled by the Job Scheduler.
 • The job is admitted into the system.
 • Required resources and memory are checked.
 
 READY → RUNNING
-
 • Controlled by the Process Scheduler.
 • The process is selected for CPU execution.
 
 RUNNING → READY
-
 • Controlled by the Process Scheduler.
 • Occurs when a process is preempted.
 • Example: Its time slice expires or a higher-priority process needs the CPU.
 
 RUNNING → WAITING
-
 • Occurs when a process requests I/O or must wait for an event.
 • The process cannot continue immediately.
 
 WAITING → READY
-
 • Occurs when the required event is completed.
 • Example: An I/O request finishes.
 • The process becomes ready for CPU allocation again.
 
 RUNNING → FINISHED
-
 • Occurs when the process completes execution.
 • May also occur when the operating system terminates the process.
 
@@ -452,43 +440,33 @@ EXAMPLE OF PROCESS STATE TRANSITIONS
 Consider a process that reads two numbers, adds them, and displays the result.
 
 Step 1: HOLD
-
 The job is submitted and waits for admission.
 
 Step 2: READY
-
 The job is admitted, and the process waits for CPU time.
 
 Step 3: RUNNING
-
 The CPU executes the process.
 
 Step 4: WAITING
-
 The process requests input from the keyboard.
 
 Step 5: READY
-
 The input becomes available, and the process waits for CPU allocation.
 
 Step 6: RUNNING
-
 The CPU performs the addition.
 
 Step 7: WAITING
-
 The process requests an output operation.
 
 Step 8: READY
-
 The output operation completes, and the process is ready to continue.
 
 Step 9: RUNNING
-
 The process executes its remaining instructions.
 
 Step 10: FINISHED
-
 The process completes execution.
 
 ------------------------------------------------------------
