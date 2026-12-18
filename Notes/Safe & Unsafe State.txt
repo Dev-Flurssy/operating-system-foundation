@@ -1,0 +1,288 @@
+SAFE STATE
+
+A Safe State is a system condition in which there is at least one sequence of process execution that allows every process to finish.
+The operating system must be able to identify an order in which processes can complete.
+
+Example:
+P1 needs 2 more resources.
+P2 needs 3 more resources.
+The system has 2 resources available.
+
+P1 can receive its remaining resources and finish.
+P1 releases its resources.
+The released resources can then help P2 finish.
+
+The system is in a safe state.
+
+------------------------------------------------------------
+UNSAFE STATE
+
+An Unsafe State is a system condition in which no safe sequence can be guaranteed.
+The system may not have enough available resources to guarantee that all processes can finish.
+
+Important:
+Unsafe State does not always mean deadlock.
+It means deadlock may occur depending on future resource requests.
+
+------------------------------------------------------------
+SAFE STATE VS UNSAFE STATE
+
+SAFE STATE
+
+• At least one safe execution sequence exists.
+• Every process can eventually finish in that sequence.
+• Deadlock can be avoided.
+
+UNSAFE STATE
+
+• No safe execution sequence exists.
+• Completion of all processes cannot be guaranteed.
+• Deadlock may occur.
+
+Main Difference:
+Safe State = Guaranteed completion is possible through a safe sequence.
+Unsafe State = Guaranteed completion cannot be established.
+
+------------------------------------------------------------
+BANKER'S ALGORITHM
+
+The Banker's Algorithm is a Deadlock Avoidance Algorithm proposed by Edsger Dijkstra.
+It uses information about resource allocation and maximum resource requirements.
+Before granting a request, the system checks whether the allocation would leave it in a safe state.
+
+If safe: Grant the request.
+If unsafe: Delay the request.
+
+------------------------------------------------------------
+BANKER'S ALGORITHM: BANK EXAMPLE
+
+Imagine a bank with: Total Capital = $10,000
+
+Three Customers:
+C1
+C2
+C3
+
+Maximum Credit Limits:
+C1 = $4,000
+C2 = $5,000
+C3 = $8,000
+
+The bank must manage its available money so customers can eventually complete their borrowing and repay their loans.
+
+------------------------------------------------------------
+BANKER'S ALGORITHM: SAFE BANK STATE
+
+Total Capital = $10,000
+
+Customer C1:
+Loan = $0
+Maximum Credit = $4,000
+Remaining Need = $4,000
+
+Customer C2:
+Loan = $2,000
+Maximum Credit = $5,000
+Remaining Need = $3,000
+
+Customer C3:
+Loan = $4,000
+Maximum Credit = $8,000
+Remaining Need = $4,000
+
+Total Loaned: 
+0 + 2,000 + 4,000 = $6,000
+
+Available Capital:
+10,000 - 6,000 = $4,000
+
+The bank has $4,000 available.
+
+C1 needs $4,000.
+C2 needs $3,000.
+C3 needs $4,000.
+
+Any one of them can receive its remaining maximum credit.
+Therefore, the bank is in a safe state.
+
+------------------------------------------------------------
+BANKER'S ALGORITHM: UNSAFE BANK STATE
+
+Total Capital = $10,000
+
+Customer C1:
+Loan = $2,000
+Maximum Credit = $4,000
+Remaining Need = $2,000
+
+Customer C2:
+Loan = $3,000
+Maximum Credit = $5,000
+Remaining Need = $2,000
+
+Customer C3:
+Loan = $4,000
+Maximum Credit = $8,000
+Remaining Need = $4,000
+
+Total Loaned:
+2,000 + 3,000 + 4,000 = $9,000
+
+Available Capital:
+10,000 - 9,000 = $1,000
+
+Remaining Needs:
+C1 = $2,000
+C2 = $2,000
+C3 = $4,000
+
+Only $1,000 is available.
+
+No customer can be guaranteed to receive enough additional credit to reach the maximum.
+Therefore, the bank is in an unsafe state.
+
+------------------------------------------------------------
+BANKER'S ALGORITHM IN OPERATING SYSTEMS
+
+The Banker's Algorithm can be applied to computer resources.
+
+Replace: 
+Customers → Processes
+Money → Resources
+Credit Limit → Maximum Resource Requirement
+Loans → Allocated Resources
+Remaining Credit → Remaining Resource Need
+
+The operating system uses these values to determine whether resource requests are safe.
+
+------------------------------------------------------------
+BANKER'S ALGORITHM: SAFE SYSTEM EXAMPLE
+
+Total Resources = 10 Devices
+Three Processes: P1, P2, P3
+
+P1:
+Allocated = 0
+Maximum = 4
+Remaining Need = 4
+
+P2:
+Allocated = 2
+Maximum = 5
+Remaining Need = 3
+
+P3:
+Allocated = 4
+Maximum = 8
+Remaining Need = 4
+
+Total Allocated: 0 + 2 + 4 = 6
+Available Resources: 10 - 6 = 4
+
+Since 4 resources are available, P1 can finish.
+P1 releases its allocated resources.
+Available remains 4 because P1 initially held 0 resources.
+P2 can now receive its remaining 3 resources and finish.
+P2 releases its full allocation of 5 resources.
+
+Available becomes: 4 + 2 = 6
+
+P3 needs 4 resources.
+P3 can finish and release its resources.
+
+Safe Sequence:  P1 → P2 → P3
+Result: The system is in a safe state.
+
+------------------------------------------------------------
+BANKER'S ALGORITHM: UNSAFE SYSTEM EXAMPLE
+
+Total Resources = 10 Devices
+
+P1:
+Allocated = 2
+Maximum = 4
+Remaining Need = 2
+
+P2:
+Allocated = 3
+Maximum = 5
+Remaining Need = 2
+
+P3:
+Allocated = 4
+Maximum = 8
+Remaining Need = 4
+
+Total Allocated: 2 + 3 + 4 = 9
+
+Available Resources: 10 - 9 = 1
+
+Remaining Needs:
+P1 = 2
+P2 = 2
+P3 = 4
+
+Only 1 device is available.
+No process has a remaining need of 1 or less.
+
+Therefore, no process can be guaranteed to finish.
+The system is unsafe.
+
+------------------------------------------------------------
+IMPORTANT BANKER'S ALGORITHM FORMULAS
+
+AVAILABLE RESOURCES
+Available = Total Resources - Total Allocated
+
+REMAINING NEED
+Need = Maximum Required - Currently Allocated
+
+SAFE ALLOCATION CONDITION
+A process can be selected in the safety check when:
+Need ≤ Available
+
+After assuming that the process finishes:
+Available = Available + Allocated Resources of Finished Process
+
+Repeat until:
+1. All processes can finish: SAFE STATE.
+OR
+2. No unfinished process can proceed: UNSAFE STATE.
+
+------------------------------------------------------------
+HOW BANKER'S ALGORITHM WORKS
+
+Step 1: Determine the total resources in the system.
+Step 2: Record the resources already allocated to each process.
+Step 3: Record the maximum resources each process may require.
+Step 4: Calculate the remaining need of each process.
+Need = Maximum - Allocation
+Step 5: Calculate available resources.
+Available = Total - Allocated
+Step 6: Find a process whose remaining need is less than or equal to available resources.
+Step 7: Assume the process receives what it needs, finishes, and releases its allocated resources.
+Step 8: Add its released resources to the available resources.
+Step 9: Repeat for the remaining processes.
+Step 10: If every process can finish, the state is safe.
+If no safe sequence exists, the state is unsafe.
+
+------------------------------------------------------------
+ADVANTAGES OF BANKER'S ALGORITHM
+
+• Helps avoid deadlocks.
+• Checks resource requests before granting them.
+• Maintains safe resource allocation states.
+• Supports multiple resource types.
+• Determines whether a safe execution sequence exists.
+
+------------------------------------------------------------
+DISADVANTAGES OF BANKER'S ALGORITHM
+
+1. Processes must declare maximum resource requirements in advance.
+2. The algorithm assumes resource availability can be tracked reliably.
+3. Changes in resources, such as device failures, complicate the algorithm.
+4. Changes in active processes require updated resource information.
+5. Safety checks introduce computational overhead.
+6. Some available resources may remain unused to preserve safety.
+7. Processes may experience long waiting times.
+8. Complex processes requiring many resources may experience starvation.
