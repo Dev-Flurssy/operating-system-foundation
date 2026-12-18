@@ -1,0 +1,759 @@
+PROCESS SYNCHRONIZATION
+
+Process Synchronization is the coordination of multiple processes that share system resources.
+
+It ensures that processes use shared resources correctly without interfering with one another.
+
+In multiprogramming systems, several processes may compete for limited resources.
+
+Without proper synchronization, problems can occur.
+
+These include:
+• Deadlock
+• Livelock
+• Starvation
+• Race Conditions
+
+The operating system must manage resource allocation to prevent these problems.
+
+------------------------------------------------------------
+RESOURCE SHARING
+
+Resource Sharing allows multiple processes to use the same system resources.
+
+Examples:
+• Main Memory
+• CPU
+• Files
+• Printers
+• Disk Drives
+• Databases
+• Network Buffers
+
+Some resources can be shared simultaneously.
+
+Others can only be used by one process at a time.
+
+When processes compete for unavailable resources, execution may be delayed or stopped.
+
+------------------------------------------------------------
+DEADLOCK
+
+Deadlock occurs when two or more processes are permanently blocked because each is waiting for a resource held by another process.
+
+None of the affected processes can continue.
+
+Example:
+
+P1 holds Resource A and needs Resource B.
+
+P2 holds Resource B and needs Resource A.
+
+P1 cannot continue until P2 releases B.
+
+P2 cannot continue until P1 releases A.
+
+Both processes remain blocked.
+
+This creates a deadlock.
+
+------------------------------------------------------------
+DEADLOCK EXAMPLE: NARROW STAIRCASE
+
+Imagine two people using a narrow staircase.
+
+Person A is moving upstairs.
+
+Person B is moving downstairs.
+
+The staircase is too narrow for both to pass.
+
+Neither person is willing to move backward.
+
+Both are unable to continue.
+
+This represents deadlock.
+
+In this example:
+
+• Staircase = Computer System
+• Steps = Resources
+• People = Processes
+• Movement = Process Execution
+
+------------------------------------------------------------
+LIVELOCK
+
+Livelock occurs when processes remain active and repeatedly change their actions but make no useful progress.
+
+Unlike deadlock, the processes are not permanently blocked.
+
+They continue responding to one another without completing their tasks.
+
+Example:
+
+Two people meet on a staircase.
+
+Both move left to avoid each other.
+
+Both then move right.
+
+They repeatedly change direction but never pass each other.
+
+This is livelock.
+
+------------------------------------------------------------
+STARVATION
+
+Starvation occurs when a process waits indefinitely because other processes continually receive the resources it needs.
+
+The process is ready to continue but never receives the necessary resources.
+
+Example:
+
+P1 has low priority.
+
+P2 and P3 have high priority.
+
+New high-priority processes keep arriving.
+
+P1 waits indefinitely.
+
+This is starvation.
+
+Aging can help prevent starvation.
+
+------------------------------------------------------------
+DEADLOCK VS LIVELOCK VS STARVATION
+
+DEADLOCK
+
+• Processes are blocked.
+• Each waits for resources held by another.
+• No process in the deadlocked group can progress.
+• Requires prevention, avoidance, detection, or recovery.
+
+LIVELOCK
+
+• Processes remain active.
+• They repeatedly respond to one another.
+• No useful progress occurs.
+• Example: Two people repeatedly stepping aside in the same direction.
+
+STARVATION
+
+• A process waits indefinitely.
+• Other processes continually receive resources.
+• Some processes continue progressing.
+• Aging and fair scheduling can help prevent it.
+
+Main Difference:
+
+Deadlock = Processes are stuck waiting.
+
+Livelock = Processes keep acting but make no progress.
+
+Starvation = A process keeps waiting while others progress.
+
+------------------------------------------------------------
+IMPORTANCE OF DEADLOCK MANAGEMENT
+
+Deadlock can cause serious problems in computer systems.
+
+Possible consequences:
+• Processes stop progressing.
+• Resources remain unavailable.
+• System performance decreases.
+• Other processes may become blocked.
+• Important services may stop responding.
+
+In real-time systems, deadlocks can be dangerous.
+
+Examples:
+• Hospital life-support systems.
+• Aircraft control systems.
+• Industrial control systems.
+
+The operating system must prevent, avoid, detect, or recover from deadlocks.
+
+------------------------------------------------------------
+DIRECTED RESOURCE ALLOCATION GRAPH
+
+A Resource Allocation Graph is used to represent processes, resources, and their relationships.
+
+It helps explain how deadlocks occur.
+
+Symbols:
+
+• Circle = Process
+• Rectangle = Resource
+• Arrow = Resource request or allocation
+
+Two important relationships:
+
+REQUEST EDGE
+
+Process → Resource
+
+This means the process is requesting the resource.
+
+ALLOCATION EDGE
+
+Resource → Process
+
+This means the resource has been allocated to the process.
+
+Example:
+
+P1 → R2
+
+P1 is requesting R2.
+
+R1 → P1
+
+R1 is allocated to P1.
+
+A cycle can indicate deadlock.
+
+If each resource type has only one instance, a cycle indicates deadlock.
+
+With multiple instances, a cycle does not always mean deadlock.
+
+------------------------------------------------------------
+SEVEN CASES OF DEADLOCK
+
+The textbook discusses seven situations involving deadlock or related resource conflicts.
+
+1. Deadlocks on File Requests.
+2. Deadlocks in Databases.
+3. Deadlocks in Dedicated Device Allocation.
+4. Deadlocks in Multiple Device Allocation.
+5. Deadlocks in Spooling.
+6. Deadlocks in a Network.
+7. Deadlocks in Disk Sharing.
+
+Note:
+
+Case 7 describes livelock rather than a traditional deadlock.
+
+------------------------------------------------------------
+CASE 1: DEADLOCKS ON FILE REQUESTS
+
+Deadlock can occur when two processes hold different files while requesting files held by each other.
+
+Example:
+
+Two processes:
+
+P1 = Purchasing
+P2 = Sales
+
+Two files:
+
+F1 = Inventory File
+F2 = Supplier File
+
+Steps:
+
+1. P1 accesses and locks F2.
+2. P2 accesses and locks F1.
+3. P1 requests F1 but cannot access it because P2 holds it.
+4. P2 requests F2 but cannot access it because P1 holds it.
+
+Result:
+
+P1 waits for P2.
+
+P2 waits for P1.
+
+Neither process can continue.
+
+This creates deadlock.
+
+Solution:
+
+One process must release its resource, possibly through rollback or termination.
+
+------------------------------------------------------------
+CASE 2: DEADLOCKS IN DATABASES
+
+Database Deadlock occurs when transactions lock different records and then request records locked by one another.
+
+Databases use locks to protect data integrity.
+
+Example:
+
+Two processes:
+
+P1 and P2
+
+Two database records:
+
+R1 and R2
+
+Steps:
+
+1. P1 locks R1.
+2. P2 locks R2.
+3. P1 requests R2.
+4. P2 requests R1.
+
+P1 cannot access R2 because P2 holds it.
+
+P2 cannot access R1 because P1 holds it.
+
+Both processes remain blocked.
+
+This creates database deadlock.
+
+------------------------------------------------------------
+DATABASE LOCKING
+
+Database Locking is a technique used to control access to shared data.
+
+It helps prevent conflicting updates and protects data integrity.
+
+The textbook describes three locking levels:
+
+1. Entire Database Locking
+2. Section-Level Locking
+3. Record-Level Locking
+
+------------------------------------------------------------
+ENTIRE DATABASE LOCKING
+
+The entire database is locked while a transaction uses it.
+
+Advantages:
+• Prevents competing database transactions from accessing locked data.
+• Simplifies concurrency control.
+• Prevents database deadlocks between transactions using one exclusive database lock.
+
+Disadvantages:
+• Only one transaction can access the locked database at a time.
+• Reduces concurrency.
+• Can increase response time.
+
+------------------------------------------------------------
+SECTION-LEVEL LOCKING
+
+Only a section of the database is locked.
+
+Advantages:
+• Allows other processes to access unlocked sections.
+• Improves concurrent access.
+
+Disadvantages:
+• Processes may require multiple sections.
+• Deadlock can occur if transactions hold different locks and request one another's sections.
+
+------------------------------------------------------------
+RECORD-LEVEL LOCKING
+
+Only individual database records are locked.
+
+Advantages:
+• Allows greater concurrency.
+• Different processes can access different records.
+
+Disadvantages:
+• More locks must be managed.
+• Processes can still deadlock.
+• Lock management becomes more complex.
+
+------------------------------------------------------------
+RACE CONDITION
+
+A Race Condition occurs when multiple processes access shared data and the final result depends on the order or timing of their operations.
+
+Race conditions can produce incorrect results.
+
+Example:
+
+Two university processes update the same student record.
+
+P1 updates grades.
+
+P2 updates the student's address.
+
+Both processes read the original record before either writes its changes.
+
+If they write their separate copies without coordination, one update may overwrite the other.
+
+This is a race condition.
+
+------------------------------------------------------------
+RACE CONDITION EXAMPLE: STUDENT RECORD
+
+Original Student Record:
+
+Name: Jones
+GPA: 2.5
+Address: 5th Avenue
+
+Two processes:
+
+P1 = Grades Process
+P2 = Address Process
+
+Step 1:
+
+P1 reads the original record.
+
+GPA = 2.5
+Address = 5th Avenue
+
+Step 2:
+
+P2 reads the same original record.
+
+GPA = 2.5
+Address = 5th Avenue
+
+Step 3:
+
+P1 updates the GPA.
+
+GPA = 3.0
+Address = 5th Avenue
+
+Step 4:
+
+P2 updates the address.
+
+GPA = 2.5
+Address = Main Street
+
+Step 5:
+
+P1 saves its record.
+
+Database now contains:
+
+GPA = 3.0
+Address = 5th Avenue
+
+Step 6:
+
+P2 saves its record afterward.
+
+Final Database Record:
+
+GPA = 2.5
+Address = Main Street
+
+Problem:
+
+The address was updated correctly.
+
+However, the GPA returned to 2.5.
+
+P2 overwrote P1's grade update.
+
+This is called a lost update.
+
+------------------------------------------------------------
+HOW TO PREVENT RACE CONDITIONS
+
+Race conditions can be prevented through proper synchronization.
+
+Common techniques:
+• Locks
+• Mutexes
+• Semaphores
+• Atomic Operations
+• Database Transactions
+• Appropriate Transaction Isolation
+
+Goal:
+
+Ensure shared data is updated consistently without conflicting operations.
+
+------------------------------------------------------------
+CASE 3: DEADLOCKS IN DEDICATED DEVICE ALLOCATION
+
+Deadlock can occur when processes hold dedicated devices while requesting devices held by other processes.
+
+A Dedicated Device is a device allocated exclusively to one process at a time.
+
+Example:
+
+Two processes:
+
+P1 and P2
+
+Two DVD Drives:
+
+Drive 1
+Drive 2
+
+Steps:
+
+1. P1 requests Drive 1 and receives it.
+2. P2 requests Drive 2 and receives it.
+3. P1 requests Drive 2 but must wait.
+4. P2 requests Drive 1 but must wait.
+
+Result:
+
+P1 waits for P2 to release Drive 2.
+
+P2 waits for P1 to release Drive 1.
+
+Neither can continue.
+
+Deadlock occurs.
+
+------------------------------------------------------------
+CASE 4: DEADLOCKS IN MULTIPLE DEVICE ALLOCATION
+
+Deadlock can occur when several processes hold different types of devices and request devices held by others.
+
+Example:
+
+Three processes:
+
+P1, P2, P3
+
+Three devices:
+
+Scanner
+Printer
+Plotter
+
+Steps:
+
+1. P1 receives the scanner.
+2. P2 receives the printer.
+3. P3 receives the plotter.
+4. P1 requests the printer but must wait.
+5. P2 requests the plotter but must wait.
+6. P3 requests the scanner but must wait.
+
+Result:
+
+P1 waits for P2.
+
+P2 waits for P3.
+
+P3 waits for P1.
+
+None of the processes can continue.
+
+This creates circular waiting and deadlock.
+
+------------------------------------------------------------
+CASE 5: DEADLOCKS IN SPOOLING
+
+Spooling is the temporary storage of input or output data before it is processed by a device.
+
+It is commonly used for printing.
+
+The spooler stores print jobs until the printer is ready.
+
+Spooling Deadlock can occur when available storage becomes full of incomplete jobs.
+
+Example:
+
+Several students submit documents for printing.
+
+The spooler stores parts of their documents.
+
+However, no document has been completely received.
+
+The spooler becomes full.
+
+The printer requires a complete document before printing.
+
+No additional document data can enter the spooler.
+
+No document can print and release storage.
+
+The system becomes deadlocked.
+
+------------------------------------------------------------
+SPOOLING DEADLOCK EXPLANATION
+
+The problem occurs because:
+
+1. Several processes submit output.
+2. The spooler stores incomplete output.
+3. Available spool space becomes full.
+4. No process can submit the remaining output.
+5. The printer cannot print incomplete jobs.
+6. No storage space is released.
+
+Result:
+
+All affected print jobs remain blocked.
+
+Possible solutions:
+• Reserve enough spool space for complete jobs.
+• Limit the number of simultaneous spool jobs.
+• Use appropriate buffering and flow-control policies.
+• Reject or delay jobs before storage becomes exhausted.
+
+------------------------------------------------------------
+CASE 6: DEADLOCKS IN A NETWORK
+
+Network Deadlock can occur when network buffers become full and prevent computers from exchanging messages.
+
+A Buffer is temporary memory used to store data during transmission.
+
+Example:
+
+Two network nodes:
+
+C1 and C2
+
+Both nodes have limited buffer space.
+
+C1 receives messages intended for C2.
+
+C2 receives messages intended for C1.
+
+As network traffic increases, both buffers become full.
+
+C1 cannot accept additional messages.
+
+C2 cannot accept additional messages.
+
+Neither node can forward the messages needed to free space.
+
+The communication system becomes deadlocked.
+
+------------------------------------------------------------
+NETWORK DEADLOCK EXAMPLE
+
+Consider seven computers:
+
+C1, C2, C3, C4, C5, C6, C7
+
+C1 and C2 have buffers.
+
+Messages from other nodes enter the network.
+
+C1 needs to send messages to C2.
+
+C2 needs to send messages to C1.
+
+Both buffers eventually become full.
+
+C1 cannot receive more messages.
+
+C2 cannot receive more messages.
+
+The communication path between them becomes blocked.
+
+Other nodes depending on these paths may also be affected.
+
+Solution:
+
+Use suitable network flow-control and buffer-management protocols.
+
+------------------------------------------------------------
+NETWORK FLOW CONTROL
+
+Network Flow Control manages the rate at which data is transmitted between communicating devices.
+
+It helps prevent buffers from becoming overwhelmed.
+
+Main purposes:
+• Prevent buffer overflow.
+• Control message transmission.
+• Improve network reliability.
+• Reduce the risk of communication deadlock.
+
+------------------------------------------------------------
+CASE 7: DEADLOCKS IN DISK SHARING
+
+The textbook's seventh case describes Livelock in Disk Sharing.
+
+This occurs when competing disk requests repeatedly interfere with one another.
+
+The processes remain active, but neither request is completed.
+
+Example:
+
+Two processes:
+
+P1 and P2
+
+P1 requests data from Track 20.
+
+P2 requests data from Track 310.
+
+The disk controller repeatedly changes the disk arm's destination.
+
+Neither request is completed.
+
+This creates livelock.
+
+------------------------------------------------------------
+DISK SHARING LIVELOCK EXAMPLE
+
+Step 1:
+
+P1 requests a READ operation at Track 20.
+
+Step 2:
+
+The disk arm begins moving toward Track 20.
+
+Step 3:
+
+P2 requests a WRITE operation at Track 310.
+
+Step 4:
+
+The controller changes the arm's destination to Track 310.
+
+Step 5:
+
+P1 repeats its request for Track 20.
+
+Step 6:
+
+The controller changes the destination back to Track 20.
+
+Step 7:
+
+P2 repeats its request for Track 310.
+
+Result:
+
+The arm repeatedly changes direction.
+
+Neither operation finishes.
+
+Both processes remain active but make no useful progress.
+
+This is livelock.
+
+------------------------------------------------------------
+DEADLOCK VS RACE CONDITION
+
+DEADLOCK
+
+• Processes are blocked.
+• Processes wait for resources held by one another.
+• Execution cannot continue without resolution.
+• Main problem: Lack of progress.
+
+RACE CONDITION
+
+• Processes access shared data concurrently.
+• Execution order affects the result.
+• Incorrect or lost updates may occur.
+• Main problem: Data inconsistency.
+
+Example:
+
+Deadlock:
+P1 holds R1 and waits for R2.
+P2 holds R2 and waits for R1.
+
+Race Condition:
+P1 and P2 update the same record without proper synchronization.
+
+------------------------------------------------------------
