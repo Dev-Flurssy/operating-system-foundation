@@ -1,7 +1,6 @@
 DEADLOCK DETECTION
 
 Deadlock Detection is the process of identifying whether deadlock has occurred in a computer system.
-
 The operating system checks whether processes are waiting indefinitely for resources held by one another.
 
 Deadlocks can be detected using Resource Allocation Graphs.
@@ -28,9 +27,7 @@ Examples:
 • When processes remain blocked for a long time.
 
 Important:
-
 Frequent detection increases overhead.
-
 Infrequent detection allows deadlocks to remain unresolved longer.
 
 ------------------------------------------------------------
@@ -39,162 +36,101 @@ DEADLOCK DETECTION USING GRAPHS
 Resource Allocation Graphs help identify deadlocks.
 
 Symbols:
-
 • Circle = Process.
 • Square = Resource.
 • Resource → Process = Allocation.
 • Process → Resource = Request.
 
 A cycle indicates deadlock when each resource type has only one instance.
-
 If resources have multiple instances, additional analysis is required.
 
 ------------------------------------------------------------
 GRAPH REDUCTION
 
 Graph Reduction is a technique used to detect deadlock.
-
 The operating system simplifies a Resource Allocation Graph by removing processes that can finish and release their resources.
 
 The goal is to determine whether every process can eventually complete.
-
 If the graph can be completely reduced, the system is not deadlocked.
-
 If some processes cannot be removed, they may be involved in deadlock.
 
 ------------------------------------------------------------
 STEPS IN GRAPH REDUCTION
 
-Step 1:
-
-Find a process that is holding resources but is not waiting for any additional resources.
-
-Step 2:
-
-Assume the process finishes execution and releases its allocated resources.
-
-Step 3:
-
-Return those resources to the available resource list.
-
-Step 4:
-
-Find another process whose remaining resource requests can now be satisfied.
-
-Step 5:
-
-Assume that process finishes and releases its resources.
-
-Step 6:
-
-Repeat until no more processes can be removed.
+Step 1: Find a process that is holding resources but is not waiting for any additional resources.
+Step 2: Assume the process finishes execution and releases its allocated resources.
+Step 3: Return those resources to the available resource list.
+Step 4: Find another process whose remaining resource requests can now be satisfied.
+Step 5: Assume that process finishes and releases its resources.
+Step 6: Repeat until no more processes can be removed.
 
 Result:
-
 • All processes removed = No deadlock.
-
 • Some processes remain blocked = Deadlock exists among the remaining processes under the graph's resource assumptions.
 
 ------------------------------------------------------------
 GRAPH REDUCTION EXAMPLE 1: NO DEADLOCK
 
-Consider three processes:
-
-P1, P2, P3
-
-And three resources:
-
-R1, R2, R3
+Consider three processes: P1, P2, P3
+And three resources: R1, R2, R3
 
 Initial Situation:
-
 • P1 holds R1 and requests R2.
 • P2 holds R2 and requests R3.
 • P3 holds R3 and requests nothing.
 
-Step 1:
-
+Step 1: 
 P3 is not waiting for any resource.
-
 Therefore, P3 can finish.
-
 P3 releases R3.
 
 Step 2:
-
 R3 becomes available.
-
 P2 receives R3.
-
 P2 now has everything it needs.
-
 P2 finishes and releases R2 and R3.
 
 Step 3:
-
 R2 becomes available.
-
 P1 receives R2.
-
 P1 finishes and releases its resources.
 
 Result:
-
 All three processes can finish.
-
-Safe completion order:
-
-P3 → P2 → P1
+Safe completion order: P3 → P2 → P1
 
 No deadlock exists.
 
 ------------------------------------------------------------
 GRAPH REDUCTION EXAMPLE 2: DEADLOCK
 
-Consider three processes:
-
-P1, P2, P3
-
-And three resources:
-
-R1, R2, R3
+Consider three processes: P1, P2, P3
+And three resources: R1, R2, R3
 
 Initial Situation:
-
 • P1 holds R1 and requests R2.
 • P2 holds R2 and requests R3 and R1.
 • P3 holds R3 and requests nothing.
 
-Step 1:
-
+Step 1: 
 P3 can finish because it does not require additional resources.
-
 P3 releases R3.
 
 Step 2:
-
 R3 becomes available.
-
 However, P2 still needs R1.
-
 R1 is held by P1.
 
 Step 3:
-
 P1 cannot release R1 because it is waiting for R2.
-
 R2 is held by P2.
 
 Step 4:
-
 P1 waits for P2.
-
 P2 waits for P1.
-
 Neither process can finish.
 
 Result:
-
 Deadlock exists between P1 and P2.
 
 ------------------------------------------------------------
@@ -218,16 +154,13 @@ EXAMPLE 2: DEADLOCK
 • Neither P1 nor P2 can finish.
 
 Main Difference:
-
 Example 1 has a possible completion sequence.
-
 Example 2 contains circular waiting that cannot be resolved without intervention.
 
 ------------------------------------------------------------
 DEADLOCK RECOVERY
 
 Deadlock Recovery is the process of resolving deadlock after it has been detected.
-
 The goal is to free blocked processes and restore normal system operation.
 
 Recovery may involve:
@@ -243,7 +176,6 @@ The textbook discusses six recovery methods.
 METHOD 1: TERMINATE ALL ACTIVE JOBS
 
 This method terminates every active job in the system.
-
 All jobs must restart from the beginning.
 
 Advantages:
@@ -263,11 +195,9 @@ This is the most drastic recovery method.
 METHOD 2: TERMINATE ALL DEADLOCKED JOBS
 
 This method terminates only the processes involved in the deadlock.
-
 Other processes are allowed to continue.
 
 Steps:
-
 1. Identify deadlocked processes.
 2. Terminate the affected processes.
 3. Release their allocated resources.
@@ -287,7 +217,6 @@ METHOD 3: TERMINATE DEADLOCKED JOBS ONE AT A TIME
 This method terminates deadlocked processes individually until the deadlock disappears.
 
 Steps:
-
 1. Identify the deadlocked processes.
 2. Select one process as a victim.
 3. Terminate the victim.
@@ -308,23 +237,16 @@ Disadvantages:
 METHOD 4: ROLLBACK USING CHECKPOINTS
 
 Rollback allows a process to return to an earlier saved execution state.
-
 A Checkpoint is a saved record of a process's progress.
-
 Instead of restarting from the beginning, the process resumes from a saved checkpoint.
 
 Example:
-
 P1 completes 80% of its work.
-
 A checkpoint was saved when P1 completed 60%.
 
 Deadlock occurs.
-
 P1 is selected for rollback.
-
 P1 returns to the 60% checkpoint.
-
 It does not need to restart from 0%.
 
 Advantages:
@@ -342,11 +264,9 @@ Disadvantages:
 METHOD 5: RESOURCE PREEMPTION
 
 Resource Preemption involves reclaiming resources from selected processes and reallocating them to resolve deadlock.
-
 In the textbook's example, resources are taken from a process that is not deadlocked.
 
 Steps:
-
 1. Identify resources needed by deadlocked processes.
 2. Find a suitable process holding those resources.
 3. Safely reclaim the resources.
@@ -367,11 +287,9 @@ Disadvantages:
 METHOD 6: STOP NEW JOBS FROM ENTERING
 
 This method temporarily prevents new jobs from entering the system.
-
 Existing nondeadlocked jobs are allowed to finish and release their resources.
 
 Steps:
-
 1. Stop admitting new jobs.
 2. Allow nondeadlocked processes to complete.
 3. Collect their released resources.
@@ -389,22 +307,16 @@ Disadvantages:
 • Does not guarantee recovery.
 
 Important:
-
 This method works only if enough resources eventually become available to allow a blocked process to finish.
 
 ------------------------------------------------------------
 SIX DEADLOCK RECOVERY METHODS
 
 1. Terminate all active jobs.
-
 2. Terminate all deadlocked jobs.
-
 3. Terminate deadlocked jobs one at a time.
-
 4. Roll back processes using checkpoints.
-
 5. Preempt resources from selected processes.
-
 6. Stop new jobs from entering the system.
 
 The best method depends on:
@@ -418,11 +330,9 @@ The best method depends on:
 VICTIM SELECTION
 
 A Victim is a process selected for termination, rollback, or resource preemption to help resolve deadlock.
-
 The operating system should select a victim that causes the least damage to overall system performance.
 
 Important factors:
-
 1. Process Priority.
 2. CPU Time Already Used.
 3. Number of Other Processes Affected.
@@ -434,13 +344,10 @@ Important factors:
 FACTOR 1: PROCESS PRIORITY
 
 High-priority processes are usually protected from termination.
-
 Low-priority processes are often considered first.
 
 Example:
-
 P1 = High Priority
-
 P2 = Low Priority
 
 If terminating either process can resolve deadlock, P2 may be selected.
@@ -451,15 +358,10 @@ FACTOR 2: CPU TIME USED
 Processes that are close to completion are usually avoided during victim selection.
 
 Example:
-
 P1 has completed 90% of its work.
-
 P2 has completed 10%.
-
 Terminating P1 would waste more completed work.
-
 P2 may be a better victim.
-
 However, other factors must also be considered.
 
 ------------------------------------------------------------
@@ -468,13 +370,9 @@ FACTOR 3: NUMBER OF PROCESSES AFFECTED
 The operating system considers how many other processes depend on the selected victim.
 
 Example:
-
 P1 provides a service used by many processes.
-
 P2 operates independently.
-
 Terminating P1 could affect many other processes.
-
 Terminating P2 may be less disruptive.
 
 ------------------------------------------------------------
