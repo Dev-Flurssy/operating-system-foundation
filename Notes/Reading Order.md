@@ -21,3 +21,4 @@
 - Deadlock
 - Safe & Unsafe State
 - Deadlock Detection
+- Database Recovery
