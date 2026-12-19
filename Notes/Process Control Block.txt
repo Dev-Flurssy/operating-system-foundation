@@ -68,7 +68,6 @@ It may contain:
 • Execution-related control information.
 
 In the textbook's model, saved status information is important when a process is not running.
-
 It allows the operating system to resume interrupted execution.
 
 ------------------------------------------------------------
@@ -155,7 +154,6 @@ Steps:
 5. Continue executing the selected process.
 
 Example:
-
 P1 is running.
 P2 needs the CPU.
 The operating system saves P1's state in its PCB.
@@ -321,7 +319,6 @@ CPU UTILIZATION
 CPU Utilization measures the percentage of time the CPU is busy performing useful work.
 
 Goal: Keep the CPU busy as much as possible.
-
 Formula:
 CPU Utilization = (CPU Busy Time / Total Time) × 100
 
@@ -337,6 +334,7 @@ FAIRNESS
 
 Fairness means ensuring that processes receive reasonable opportunities to use system resources.
 A fair policy attempts to prevent processes from waiting indefinitely.
+
 However, fairness does not always mean every process receives exactly the same CPU time.
 Some systems give special treatment to urgent or high-priority processes.
 
