@@ -1,585 +1,469 @@
-PROCESS SYNCHRONIZATION
+OVERVIEW OF PROCESSOR MANAGEMENT
 
-Process Synchronization is the coordination of multiple processes that share system resources.
+Processor Management is responsible for allocating CPU time to different jobs and processes.
 
-It ensures that processes use shared resources correctly without interfering with one another.
-In multiprogramming systems, several processes may compete for limited resources.
-Without proper synchronization, problems can occur.
+In a single-user system, the CPU mainly executes one user's jobs.
+In a multiprogramming system, multiple jobs compete for CPU time.
+The operating system must allocate the CPU fairly and efficiently.
 
-These include:
-• Deadlock
-• Livelock
-• Starvation
-• Race Conditions
-
-The operating system must manage resource allocation to prevent these problems.
-
-------------------------------------------------------------
-RESOURCE SHARING
-
-Resource Sharing allows multiple processes to use the same system resources.
-
-Examples:
-• Main Memory
-• CPU
-• Files
-• Printers
-• Disk Drives
-• Databases
-• Network Buffers
-
-Some resources can be shared simultaneously.
-Others can only be used by one process at a time.
-
-When processes compete for unavailable resources, execution may be delayed or stopped.
+The Processor Manager determines:
+• Which job should execute.
+• When a job should execute.
+• How long a job can use the CPU.
+• When a job should be interrupted.
+• When an interrupted job should resume.
 
 ------------------------------------------------------------
-DEADLOCK
+PROGRAM, JOB, PROCESS, AND THREAD
 
-Deadlock occurs when two or more processes are permanently blocked because each is waiting for a resource held by another process.
-None of the affected processes can continue.
+PROGRAM
+
+A program is an inactive collection of instructions stored on a disk.
+It becomes active when it is executed.
+
+JOB
+
+A job is a unit of work submitted by a user to the operating system.
+
+PROCESS
+
+A process is a program that is currently being executed.
+It requires resources such as memory, CPU time, and registers.
+A process is also called a task.
+
+THREAD
+
+A thread is a part of a process that can execute independently.
+A process may contain one or more threads.
 
 Example:
-P1 holds Resource A and needs Resource B.
-P2 holds Resource B and needs Resource A.
-P1 cannot continue until P2 releases B.
-P2 cannot continue until P1 releases A.
-
-Both processes remain blocked.
-This creates a deadlock.
+• Single-threaded browser: Downloads pictures one at a time.
+• Multithreaded browser: Can download several pictures concurrently.
 
 ------------------------------------------------------------
-DEADLOCK EXAMPLE: NARROW STAIRCASE
+CENTRAL PROCESSING UNIT (CPU)
 
-Imagine two people using a narrow staircase.
-Person A is moving upstairs.
-Person B is moving downstairs.
+The CPU is the part of a computer responsible for executing instructions and performing calculations.
+In a multiprogramming system, the CPU is shared among multiple processes.
 
-The staircase is too narrow for both to pass.
-Neither person is willing to move backward.
-Both are unable to continue.
-This represents deadlock.
-
-In this example:
-• Staircase = Computer System
-• Steps = Resources
-• People = Processes
-• Movement = Process Execution
+The operating system must:
+1. Allocate the CPU to a process.
+2. Allow the process to execute.
+3. Interrupt the process when necessary.
+4. Save the process information.
+5. Allocate the CPU to another process.
+6. Resume interrupted processes when appropriate.
 
 ------------------------------------------------------------
-LIVELOCK
+INTERRUPTS
 
-Livelock occurs when processes remain active and repeatedly change their actions but make no useful progress.
-Unlike deadlock, the processes are not permanently blocked.
-They continue responding to one another without completing their tasks.
+An interrupt is a signal that causes the CPU to temporarily stop its current execution and respond to another event.
+
+An interrupt may occur when:
+• A higher-priority process needs attention.
+• An I/O operation requires attention.
+• A process uses its allocated CPU time.
 
 Example:
-Two people meet on a staircase.
-Both move left to avoid each other.
-
-Both then move right.
-They repeatedly change direction but never pass each other.
-This is livelock.
+You are assembling a toy when your neighbor calls for emergency assistance.
+You temporarily stop assembling the toy and help your neighbor.
+The emergency acts as an interrupt.
 
 ------------------------------------------------------------
-STARVATION
+CONTEXT SWITCHING
 
-Starvation occurs when a process waits indefinitely because other processes continually receive the resources it needs.
-The process is ready to continue but never receives the necessary resources.
+Context Switching is the process of saving the state of a running process and loading the saved state of another process.
+It allows the CPU to switch between processes without losing their progress.
 
 Example:
-P1 has low priority.
-P2 and P3 have high priority.
-New high-priority processes keep arriving.
+You are assembling a toy.
+You finish Step 3 before being interrupted.
+You record that Step 3 is complete and leave to help your neighbor.
+When you return, you continue from Step 4.
+This is similar to context switching.
 
-P1 waits indefinitely.
-This is starvation.
-Aging can help prevent starvation.
+Steps:
+1. Stop the current process.
+2. Save its execution state.
+3. Load another process's state.
+4. Execute the new process.
+5. Resume the interrupted process later.
 
 ------------------------------------------------------------
-DEADLOCK VS LIVELOCK VS STARVATION
+PROCESS PRIORITY
 
-DEADLOCK
+Priority determines which process should receive CPU attention first.
+A higher-priority process may interrupt a lower-priority process.
 
-• Processes are blocked.
-• Each waits for resources held by another.
-• No process in the deadlocked group can progress.
-• Requires prevention, avoidance, detection, or recovery.
+Example:
+Job A: Assemble a toy.
+Job B: Help an injured neighbor.
 
-LIVELOCK
+Job B has higher priority because it is an emergency.
+The CPU temporarily stops Job A and executes Job B.
+After Job B finishes, Job A resumes.
 
-• Processes remain active.
-• They repeatedly respond to one another.
-• No useful progress occurs.
-• Example: Two people repeatedly stepping aside in the same direction.
+Priority Scheduling is useful but is not always the best scheduling method.
 
-STARVATION
+------------------------------------------------------------
+SCHEDULING POLICY AND SCHEDULING ALGORITHM
 
-• A process waits indefinitely.
-• Other processes continually receive resources.
-• Some processes continue progressing.
-• Aging and fair scheduling can help prevent it.
+A Scheduling Policy defines the rules used to allocate CPU time.
+A Scheduling Algorithm determines the order in which processes receive the CPU.
+
+Scheduling is necessary when multiple processes compete for one CPU.
+
+Examples of scheduling algorithms:
+• First Come, First Served (FCFS)
+• Shortest Job Next (SJN)
+• Priority Scheduling
+• Shortest Remaining Time (SRT)
+• Round Robin (RR)
+
+------------------------------------------------------------
+MULTI-CORE TECHNOLOGY
+
+A Multi-Core CPU contains two or more processing cores on a single chip.
+Each core can execute instructions.
+
+Types:
+• Dual-Core: 2 cores.
+• Quad-Core: 4 cores.
+• Hexa-Core: 6 cores.
+• Octa-Core: 8 cores.
+
+Advantages:
+• Allows multiple tasks to execute simultaneously.
+• Improves processing performance.
+• Helps distribute workloads.
+• Can improve energy efficiency.
+• Can reduce heat compared with some single-core designs.
+
+Multi-core technology makes processor management more complex because the operating system must manage multiple cores.
+
+------------------------------------------------------------
+PROCESSOR MANAGER
+
+The Processor Manager is responsible for managing CPU allocation and process execution.
+
+It consists of two main schedulers:
+1. Job Scheduler
+2. Process Scheduler
+
+Some systems also use a Middle-Level Scheduler.
+Each scheduler performs a different function.
+
+------------------------------------------------------------
+JOB SCHEDULER (HIGH-LEVEL SCHEDULER)
+
+The Job Scheduler selects jobs from the incoming job queue and admits them into the system for execution.
+It is also called the High-Level Scheduler or Long-Term Scheduler.
+
+Responsibilities:
+• Select jobs waiting for execution.
+• Decide which jobs enter the system.
+• Consider available system resources.
+• Maintain a balanced workload.
+• Control the degree of multiprogramming.
+
+The Job Scheduler tries to balance:
+• CPU-bound jobs.
+• I/O-bound jobs.
+
+Goal: Keep the CPU and I/O devices efficiently utilized.
+
+------------------------------------------------------------
+PROCESS SCHEDULER (LOW-LEVEL SCHEDULER)
+
+The Process Scheduler selects processes from the READY queue and allocates CPU time to them.
+It is also called the Low-Level Scheduler or Short-Term Scheduler.
+
+Responsibilities:
+• Decide which ready process gets the CPU.
+• Determine when a process executes.
+• Determine how long a process executes.
+• Interrupt processes when necessary.
+• Move processes between execution queues.
+• Recognize when processes finish.
+
+Example:
+Three processes are waiting: P1, P2, P3
+The Process Scheduler determines which process receives the CPU first.
+
+------------------------------------------------------------
+JOB SCHEDULER VS PROCESS SCHEDULER
+
+JOB SCHEDULER
+
+• Also called the High-Level Scheduler.
+• Selects jobs from the incoming job queue.
+• Controls which jobs are admitted into the system.
+• Focuses on overall resource utilization.
+• Controls the degree of multiprogramming.
+
+PROCESS SCHEDULER
+
+• Also called the Low-Level Scheduler.
+• Selects processes from the READY queue.
+• Allocates CPU time.
+• Determines execution order.
+• Manages process interruptions and transitions.
 
 Main Difference:
-Deadlock = Processes are stuck waiting.
-Livelock = Processes keep acting but make no progress.
-Starvation = A process keeps waiting while others progress.
+Job Scheduler decides which jobs enter the system.
+Process Scheduler decides which ready process executes on the CPU.
 
 ------------------------------------------------------------
-IMPORTANCE OF DEADLOCK MANAGEMENT
+CPU CYCLES AND I/O CYCLES
 
-Deadlock can cause serious problems in computer systems.
-
-Possible consequences:
-• Processes stop progressing.
-• Resources remain unavailable.
-• System performance decreases.
-• Other processes may become blocked.
-• Important services may stop responding.
-
-In real-time systems, deadlocks can be dangerous.
+Most programs alternate between CPU cycles and I/O cycles.
+A CPU cycle, also called a CPU burst, is a period during which a process performs calculations or executes instructions using the CPU.
 
 Examples:
-• Hospital life-support systems.
-• Aircraft control systems.
-• Industrial control systems.
+• Addition and subtraction.
+• Multiplication and division.
+• Mathematical calculations.
 
-The operating system must prevent, avoid, detect, or recover from deadlocks.
+An I/O cycle, also called an I/O burst, is a period during which a process performs or waits for input/output operations.
 
-------------------------------------------------------------
-DIRECTED RESOURCE ALLOCATION GRAPH
-
-A Resource Allocation Graph is used to represent processes, resources, and their relationships.
-It helps explain how deadlocks occur.
-
-Symbols:
-• Circle = Process
-• Rectangle = Resource
-• Arrow = Resource request or allocation
-
-Two important relationships:
-
-REQUEST EDGE
-Process → Resource
-This means the process is requesting the resource.
-
-ALLOCATION EDGE
-
-Resource → Process
-This means the resource has been allocated to the process.
+Examples:
+• Reading data.
+• Accepting keyboard input.
+• Printing results.
+• Accessing files.
 
 Example:
-P1 → R2
-P1 is requesting R2.
-
-R1 → P1
-R1 is allocated to P1.
-
-A cycle can indicate deadlock.
-
-If each resource type has only one instance, a cycle indicates deadlock.
-With multiple instances, a cycle does not always mean deadlock.
+1. Enter two numbers: I/O cycle.
+2. Add the numbers: CPU cycle.
+3. Display the result: I/O cycle.
 
 ------------------------------------------------------------
-SEVEN CASES OF DEADLOCK
+CPU-BOUND JOBS
 
-The textbook discusses seven situations involving deadlock or related resource conflicts.
+CPU-Bound Jobs spend most of their execution time performing calculations.
 
-1. Deadlocks on File Requests.
-2. Deadlocks in Databases.
-3. Deadlocks in Dedicated Device Allocation.
-4. Deadlocks in Multiple Device Allocation.
-5. Deadlocks in Spooling.
-6. Deadlocks in a Network.
-7. Deadlocks in Disk Sharing.
+Characteristics:
+• Long CPU bursts.
+• Relatively short I/O bursts.
+• Require significant processing power.
+• Perform many computations.
 
-Note: Case 7 describes livelock rather than a traditional deadlock.
+Examples:
+• Mathematical calculations.
+• Finding prime numbers.
+• Scientific simulations.
+• Complex data processing.
 
 ------------------------------------------------------------
-CASE 1: DEADLOCKS ON FILE REQUESTS
+I/O-BOUND JOBS
 
-Deadlock can occur when two processes hold different files while requesting files held by each other.
+I/O-Bound Jobs spend much of their time performing or waiting for input/output operations.
+
+Characteristics:
+• Short CPU bursts.
+• Frequent or long I/O operations.
+• Depend heavily on input/output devices.
+• Perform relatively little computation between I/O operations.
+
+Examples:
+• Printing documents.
+• Reading large files.
+• Transferring files.
+• Reading data from storage devices.
+
+------------------------------------------------------------
+CPU-BOUND VS I/O-BOUND JOBS
+
+CPU-BOUND
+• Requires more computation.
+• Usually has longer CPU bursts.
+• Performs fewer I/O operations.
+• Example: Finding prime numbers.
+
+I/O-BOUND
+• Requires more input/output activity.
+• Usually has shorter CPU bursts.
+• Performs frequent I/O operations.
+• Example: Printing documents.
+
+The Job Scheduler aims to maintain a balanced mixture of both types.
+This helps prevent the CPU or I/O devices from remaining idle unnecessarily.
+
+------------------------------------------------------------
+MIDDLE-LEVEL SCHEDULER
+
+The Middle-Level Scheduler temporarily removes processes from main memory and later brings them back.
+It is also called the Medium-Term Scheduler.
+
+Responsibilities:
+• Manage swapping.
+• Reduce memory usage.
+• Control the number of active processes in memory.
+• Help reduce system overload.
+• Improve overall resource management.
 
 Example:
-Two processes:
-P1 = Purchasing
-P2 = Sales
-
-Two files:
-F1 = Inventory File
-F2 = Supplier File
-
-Steps:
-1. P1 accesses and locks F2.
-2. P2 accesses and locks F1.
-3. P1 requests F1 but cannot access it because P2 holds it.
-4. P2 requests F2 but cannot access it because P1 holds it.
-
-Result:
-P1 waits for P2.
-P2 waits for P1.
-Neither process can continue.
-This creates deadlock.
-
-Solution: One process must release its resource, possibly through rollback or termination.
+When too many processes occupy memory, the Middle-Level Scheduler may temporarily move some processes to secondary storage.
+These processes can return to memory later.
 
 ------------------------------------------------------------
-CASE 2: DEADLOCKS IN DATABASES
+SWAPPING
 
-Database Deadlock occurs when transactions lock different records and then request records locked by one another.
-Databases use locks to protect data integrity.
+Swapping is the process of temporarily moving a process between main memory and secondary storage.
+It helps manage memory when the system has too many active processes.
+
+Two operations:
+1. Swap Out: Move a process from RAM to secondary storage.
+2. Swap In: Bring a process from secondary storage back into RAM.
+
+Swapping helps control the degree of multiprogramming.
+
+------------------------------------------------------------
+PROCESS STATES
+
+A process moves through different states during execution.
+
+The five states described in the chapter are:
+1. HOLD
+2. READY
+3. RUNNING
+4. WAITING
+5. FINISHED
+
+Each state describes the current condition of a process.
+
+------------------------------------------------------------
+HOLD STATE
+
+HOLD means the job has been submitted to the operating system but has not yet been admitted for execution.
+
+Characteristics:
+• The job waits in a queue.
+• The Job Scheduler manages admission.
+• The system examines the job's requirements.
+• Available memory and required resources are considered.
 
 Example:
-
-Two processes: P1 and P2
-Two database records: R1 and R2
-
-Steps:
-
-1. P1 locks R1.
-2. P2 locks R2.
-3. P1 requests R2.
-4. P2 requests R1.
-
-P1 cannot access R2 because P2 holds it.
-P2 cannot access R1 because P1 holds it.
-Both processes remain blocked.
-This creates database deadlock.
+A submitted job is waiting for the operating system to admit it into memory.
 
 ------------------------------------------------------------
-DATABASE LOCKING
+READY STATE
 
-Database Locking is a technique used to control access to shared data.
-It helps prevent conflicting updates and protects data integrity.
+READY means the process is prepared to execute but is waiting for CPU allocation.
 
-The textbook describes three locking levels:
-1. Entire Database Locking
-2. Section-Level Locking
-3. Record-Level Locking
-
-------------------------------------------------------------
-ENTIRE DATABASE LOCKING
-
-The entire database is locked while a transaction uses it.
-
-Advantages:
-• Prevents competing database transactions from accessing locked data.
-• Simplifies concurrency control.
-• Prevents database deadlocks between transactions using one exclusive database lock.
-
-Disadvantages:
-• Only one transaction can access the locked database at a time.
-• Reduces concurrency.
-• Can increase response time.
-
-------------------------------------------------------------
-SECTION-LEVEL LOCKING
-
-Only a section of the database is locked.
-
-Advantages:
-• Allows other processes to access unlocked sections.
-• Improves concurrent access.
-
-Disadvantages:
-• Processes may require multiple sections.
-• Deadlock can occur if transactions hold different locks and request one another's sections.
-
-------------------------------------------------------------
-RECORD-LEVEL LOCKING
-
-Only individual database records are locked.
-
-Advantages:
-• Allows greater concurrency.
-• Different processes can access different records.
-
-Disadvantages:
-• More locks must be managed.
-• Processes can still deadlock.
-• Lock management becomes more complex.
-
-------------------------------------------------------------
-RACE CONDITION
-
-A Race Condition occurs when multiple processes access shared data and the final result depends on the order or timing of their operations.
-Race conditions can produce incorrect results.
+Characteristics:
+• The process is ready to run.
+• It waits in the READY queue.
+• The Process Scheduler selects it for execution.
 
 Example:
-Two university processes update the same student record.
-
-P1 updates grades.
-P2 updates the student's address.
-
-Both processes read the original record before either writes its changes.
-If they write their separate copies without coordination, one update may overwrite the other.
-
-This is a race condition.
+P1 is ready to execute, but P2 is currently using the CPU.
+P1 remains in the READY state.
 
 ------------------------------------------------------------
-RACE CONDITION EXAMPLE: STUDENT RECORD
+RUNNING STATE
 
-Original Student Record:
+RUNNING means the CPU is currently executing the process.
 
-Name: Jones
-GPA: 2.5
-Address: 5th Avenue
+Characteristics:
+• The process has been allocated the CPU.
+• Its instructions are being executed.
+• It may finish, become interrupted, or request I/O.
 
-Two processes:
-P1 = Grades Process
-P2 = Address Process
-
-Step 1: P1 reads the original record.
-GPA = 2.5
-Address = 5th Avenue
-
-Step 2: P2 reads the same original record.
-GPA = 2.5
-Address = 5th Avenue
-
-Step 3: P1 updates the GPA.
-GPA = 3.0
-Address = 5th Avenue
-
-Step 4: P2 updates the address.
-GPA = 2.5
-Address = Main Street
-
-Step 5: P1 saves its record.
-Database now contains:
-GPA = 3.0
-Address = 5th Avenue
-
-Step 6: P2 saves its record afterward.
-Final Database Record:
-GPA = 2.5
-Address = Main Street
-
-Problem: The address was updated correctly.
-
-However, the GPA returned to 2.5.
-P2 overwrote P1's grade update.
-This is called a lost update.
+In a single-core system, only one process executes on that core at a time.
 
 ------------------------------------------------------------
-HOW TO PREVENT RACE CONDITIONS
+WAITING STATE
 
-Race conditions can be prevented through proper synchronization.
+WAITING means a process cannot continue until a required event occurs.
 
-Common techniques:
-• Locks
-• Mutexes
-• Semaphores
-• Atomic Operations
-• Database Transactions
-• Appropriate Transaction Isolation
-
-Goal: Ensure shared data is updated consistently without conflicting operations.
-
-------------------------------------------------------------
-CASE 3: DEADLOCKS IN DEDICATED DEVICE ALLOCATION
-
-Deadlock can occur when processes hold dedicated devices while requesting devices held by other processes.
-A Dedicated Device is a device allocated exclusively to one process at a time.
+Common reasons:
+• Waiting for an I/O operation.
+• Waiting for a resource.
+• Waiting for a page to be loaded into memory.
+• Waiting for a required signal.
 
 Example:
-Two processes: P1 and P2
-Two DVD Drives:
-Drive 1
-Drive 2
-
-Steps:
-1. P1 requests Drive 1 and receives it.
-2. P2 requests Drive 2 and receives it.
-3. P1 requests Drive 2 but must wait.
-4. P2 requests Drive 1 but must wait.
-
-Result:
-P1 waits for P2 to release Drive 2.
-P2 waits for P1 to release Drive 1.
-Neither can continue.
-Deadlock occurs.
+A process requests data from a disk.
+While waiting for the data, it enters the WAITING state.
+After the data becomes available, it returns to READY.
 
 ------------------------------------------------------------
-CASE 4: DEADLOCKS IN MULTIPLE DEVICE ALLOCATION
+FINISHED STATE
 
-Deadlock can occur when several processes hold different types of devices and request devices held by others.
+FINISHED means the process has completed execution or has been terminated.
 
-Example:
-Three processes: P1, P2, P3
+A process may finish when:
+• Its instructions execute successfully.
+• The operating system terminates it because of an error.
 
-Three devices:
-Scanner
-Printer
-Plotter
-
-Steps:
-1. P1 receives the scanner.
-2. P2 receives the printer.
-3. P3 receives the plotter.
-4. P1 requests the printer but must wait.
-5. P2 requests the plotter but must wait.
-6. P3 requests the scanner but must wait.
-
-Result:
-P1 waits for P2.
-P2 waits for P3.
-P3 waits for P1.
-
-None of the processes can continue.
-This creates circular waiting and deadlock.
+Once finished, the process no longer requires CPU execution.
 
 ------------------------------------------------------------
-CASE 5: DEADLOCKS IN SPOOLING
+PROCESS STATE TRANSITIONS
 
-Spooling is the temporary storage of input or output data before it is processed by a device.
-It is commonly used for printing.
+A Process State Transition occurs when a process moves from one execution state to another.
 
-The spooler stores print jobs until the printer is ready.
-Spooling Deadlock can occur when available storage becomes full of incomplete jobs.
+HOLD → READY
+• Controlled by the Job Scheduler.
+• The job is admitted into the system.
+• Required resources and memory are checked.
 
-Example:
+READY → RUNNING
+• Controlled by the Process Scheduler.
+• The process is selected for CPU execution.
 
-Several students submit documents for printing.
-The spooler stores parts of their documents.
-However, no document has been completely received.
+RUNNING → READY
+• Controlled by the Process Scheduler.
+• Occurs when a process is preempted.
+• Example: Its time slice expires or a higher-priority process needs the CPU.
 
-The spooler becomes full.
-The printer requires a complete document before printing.
-No additional document data can enter the spooler.
+RUNNING → WAITING
+• Occurs when a process requests I/O or must wait for an event.
+• The process cannot continue immediately.
 
-No document can print and release storage.
-The system becomes deadlocked.
+WAITING → READY
+• Occurs when the required event is completed.
+• Example: An I/O request finishes.
+• The process becomes ready for CPU allocation again.
 
-------------------------------------------------------------
-SPOOLING DEADLOCK EXPLANATION
-
-The problem occurs because:
-1. Several processes submit output.
-2. The spooler stores incomplete output.
-3. Available spool space becomes full.
-4. No process can submit the remaining output.
-5. The printer cannot print incomplete jobs.
-6. No storage space is released.
-
-Result:
-All affected print jobs remain blocked.
-
-Possible solutions:
-• Reserve enough spool space for complete jobs.
-• Limit the number of simultaneous spool jobs.
-• Use appropriate buffering and flow-control policies.
-• Reject or delay jobs before storage becomes exhausted.
+RUNNING → FINISHED
+• Occurs when the process completes execution.
+• May also occur when the operating system terminates the process.
 
 ------------------------------------------------------------
-CASE 6: DEADLOCKS IN A NETWORK
+EXAMPLE OF PROCESS STATE TRANSITIONS
 
-Network Deadlock can occur when network buffers become full and prevent computers from exchanging messages.
-A Buffer is temporary memory used to store data during transmission.
+Consider a process that reads two numbers, adds them, and displays the result.
 
-Example:
-Two network nodes: C1 and C2
+Step 1: HOLD
+The job is submitted and waits for admission.
 
-Both nodes have limited buffer space.
-C1 receives messages intended for C2.
-C2 receives messages intended for C1.
+Step 2: READY
+The job is admitted, and the process waits for CPU time.
 
-As network traffic increases, both buffers become full.
-C1 cannot accept additional messages.
-C2 cannot accept additional messages.
+Step 3: RUNNING
+The CPU executes the process.
 
-Neither node can forward the messages needed to free space.
-The communication system becomes deadlocked.
+Step 4: WAITING
+The process requests input from the keyboard.
 
-------------------------------------------------------------
-NETWORK DEADLOCK EXAMPLE
+Step 5: READY
+The input becomes available, and the process waits for CPU allocation.
 
-Consider seven computers: C1, C2, C3, C4, C5, C6, C7
+Step 6: RUNNING
+The CPU performs the addition.
 
-C1 and C2 have buffers.
-Messages from other nodes enter the network.
+Step 7: WAITING
+The process requests an output operation.
 
-C1 needs to send messages to C2.
-C2 needs to send messages to C1.
-Both buffers eventually become full.
+Step 8: READY
+The output operation completes, and the process is ready to continue.
 
-C1 cannot receive more messages.
-C2 cannot receive more messages.
-The communication path between them becomes blocked.
+Step 9: RUNNING
+The process executes its remaining instructions.
 
-Other nodes depending on these paths may also be affected.
-Solution: Use suitable network flow-control and buffer-management protocols.
-
-------------------------------------------------------------
-NETWORK FLOW CONTROL
-
-Network Flow Control manages the rate at which data is transmitted between communicating devices.
-It helps prevent buffers from becoming overwhelmed.
-
-Main purposes:
-• Prevent buffer overflow.
-• Control message transmission.
-• Improve network reliability.
-• Reduce the risk of communication deadlock.
-
-------------------------------------------------------------
-CASE 7: DEADLOCKS IN DISK SHARING
-
-The textbook's seventh case describes Livelock in Disk Sharing.
-This occurs when competing disk requests repeatedly interfere with one another.
-The processes remain active, but neither request is completed.
-
-Example:
-
-Two processes: P1 and P2
-
-P1 requests data from Track 20.
-P2 requests data from Track 310.
-
-The disk controller repeatedly changes the disk arm's destination.
-Neither request is completed.
-This creates livelock.
-
-------------------------------------------------------------
-DISK SHARING LIVELOCK EXAMPLE
-
-Step 1: P1 requests a READ operation at Track 20.
-Step 2: The disk arm begins moving toward Track 20.
-Step 3: P2 requests a WRITE operation at Track 310.
-Step 4: The controller changes the arm's destination to Track 310.
-Step 5: P1 repeats its request for Track 20.
-Step 6: The controller changes the destination back to Track 20.
-Step 7: P2 repeats its request for Track 310.
-
-Result:
-The arm repeatedly changes direction.
-Neither operation finishes.
-
-Both processes remain active but make no useful progress.
-This is livelock.
-
-------------------------------------------------------------
-DEADLOCK VS RACE CONDITION
-
-DEADLOCK
-
-• Processes are blocked.
-• Processes wait for resources held by one another.
-• Execution cannot continue without resolution.
-• Main problem: Lack of progress.
-
-RACE CONDITION
-
-• Processes access shared data concurrently.
-• Execution order affects the result.
-• Incorrect or lost updates may occur.
-• Main problem: Data inconsistency.
-
-Example:
-Deadlock:
-P1 holds R1 and waits for R2.
-P2 holds R2 and waits for R1.
-
-Race Condition: P1 and P2 update the same record without proper synchronization.
+Step 10: FINISHED
+The process completes execution.
 
 ------------------------------------------------------------

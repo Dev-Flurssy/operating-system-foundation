@@ -1,7 +1,6 @@
 MULTIPLE-LEVEL QUEUES
 
 Multiple-Level Queue Scheduling organizes processes into separate READY queues.
-
 Processes are grouped according to specific characteristics.
 
 Examples:
@@ -89,7 +88,6 @@ This approach can improve responsiveness for I/O-bound processes.
 CASE 3: VARIABLE TIME QUANTUM PER QUEUE
 
 Different queues receive different time quantum sizes.
-
 Lower-priority queues may have longer time quantums.
 
 Example:
@@ -105,7 +103,6 @@ The longer quantum gives CPU-bound processes more time to execute before another
 CASE 4: AGING
 
 Aging is a technique used to prevent starvation.
-
 The operating system gradually increases the priority of processes that have waited too long.
 
 Example:
