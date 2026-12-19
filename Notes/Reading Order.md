@@ -13,11 +13,11 @@
 - Paging Mechanics
 - Segmented Memory Allocation
 - Virtual Memory
-- *Processor Management
+- *Process Management
 - Process Control Block
 - Process Scheduling Algorithm
 - Multiple Queue & Interrupt
-- Process Management
+- Processor Management
 - Deadlock
 - Safe & Unsafe State
 - Deadlock Detection
