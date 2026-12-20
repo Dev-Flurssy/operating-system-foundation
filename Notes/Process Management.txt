@@ -1,6 +1,6 @@
 OVERVIEW OF PROCESSOR MANAGEMENT
 
-Processor Management is responsible for allocating CPU time to different jobs and processes.
+Process Management is responsible for allocating CPU time to different jobs and processes.
 
 In a single-user system, the CPU mainly executes one user's jobs.
 In a multiprogramming system, multiple jobs compete for CPU time.
