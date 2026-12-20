@@ -360,6 +360,7 @@ Processes that are close to completion are usually avoided during victim selecti
 Example:
 P1 has completed 90% of its work.
 P2 has completed 10%.
+
 Terminating P1 would waste more completed work.
 P2 may be a better victim.
 However, other factors must also be considered.
@@ -372,6 +373,7 @@ The operating system considers how many other processes depend on the selected v
 Example:
 P1 provides a service used by many processes.
 P2 operates independently.
+
 Terminating P1 could affect many other processes.
 Terminating P2 may be less disruptive.
 
@@ -380,21 +382,20 @@ FACTOR 4: RESOURCES HELD BY THE PROCESS
 
 The operating system considers the number and type of resources held by each process.
 
-A process holding resources needed by several other processes may be selected because terminating it can release those resources and help resolve deadlock.
+A process holding resources needed by several other processes may be selected because 
+terminating it can release those resources and help resolve deadlock.
 
 Example:
 P1 holds 5 resources.
 P2 holds 2 resources.
 
 If terminating P1 releases resources needed by several blocked processes, P1 may be selected.
-
 However, terminating P1 may also waste more work, so other factors must be considered.
 
 ------------------------------------------------------------
 FACTOR 5: COST OF RESTARTING THE PROCESS
 
 The operating system considers how much time and effort will be required to restart the process after termination.
-
 Processes that are expensive to restart are usually avoided during victim selection.
 
 Example:
@@ -402,14 +403,12 @@ P1 requires 30 minutes to restart and recover its work.
 P2 requires 2 minutes to restart.
 
 Terminating P1 would result in a higher recovery cost.
-
 P2 may be a better victim because it can restart more quickly.
 
 ------------------------------------------------------------
 FACTOR 6: RISK OF DATA INCONSISTENCY
 
 The operating system considers whether terminating a process could leave data in an incorrect or inconsistent state.
-
 Processes performing important data updates are usually avoided unless safe recovery mechanisms are available.
 
 Example:
@@ -417,7 +416,6 @@ P1 is updating a bank account balance.
 P2 is performing a simple calculation.
 
 Terminating P1 during the update could leave the account data inconsistent if the operation is not properly rolled back.
-
 Terminating P2 would have a lower risk of data inconsistency.
 
 Therefore, P2 may be selected as the victim.
