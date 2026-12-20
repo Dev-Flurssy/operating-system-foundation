@@ -286,3 +286,5 @@ DISADVANTAGES OF BANKER'S ALGORITHM
 6. Some available resources may remain unused to preserve safety.
 7. Processes may experience long waiting times.
 8. Complex processes requiring many resources may experience starvation.
+
+------------------------------------------------------------
