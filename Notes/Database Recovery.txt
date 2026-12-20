@@ -330,11 +330,8 @@ DEADLOCK MANAGEMENT STRATEGIES
 Operating systems can manage deadlocks through:
 
 1. PREVENTION: Prevent at least one necessary deadlock condition.
-
 2. AVOIDANCE: Keep the system in a safe resource allocation state.
-
 3. DETECTION: Identify deadlocks after they occur.
-
 4. RECOVERY: Resolve deadlocks by releasing resources, terminating processes, or rolling back execution.
 
 ------------------------------------------------------------
