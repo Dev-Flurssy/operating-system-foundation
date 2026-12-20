@@ -1,7 +1,7 @@
 DATABASE CONSISTENCY DURING RECOVERY
 
 Processes modifying databases require special consideration.
-erminating a database transaction during an update may leave information inconsistent if recovery is not handled properly.
+Terminating a database transaction during an update may leave information inconsistent if recovery is not handled properly.
 
 Example:
 A transaction updates:
