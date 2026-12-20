@@ -22,3 +22,4 @@
 - Safe & Unsafe State
 - Deadlock Detection
 - Database Recovery
+- Concurrent Processes
