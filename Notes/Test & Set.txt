@@ -1,0 +1,1358 @@
+------------------------------------------------------------
+TEST-AND-SET (TS)
+
+Test-and-Set is an atomic machine instruction used to control access to shared resources.
+
+It was introduced by IBM for its System 360/370 multiprocessing computers.
+
+Test-and-Set performs two operations together:
+1. Tests whether a lock is available.
+2. Sets the lock to unavailable.
+
+Both operations happen as one indivisible action.
+
+This prevents two processes from acquiring the same lock simultaneously.
+
+------------------------------------------------------------
+HOW TEST-AND-SET WORKS
+
+Test-and-Set uses a single bit to represent the condition of a lock.
+
+Lock values:
+• 0 = Free
+• 1 = Busy
+
+When the lock is 0, a process can acquire it.
+
+When the lock is 1, another process already holds it.
+
+Example:
+
+Lock = 0
+
+Process 1 performs Test-and-Set.
+
+The operation:
+1. Checks the lock.
+2. Finds that it is free.
+3. Changes the lock from 0 to 1.
+4. Allows Process 1 to enter the Critical Region.
+
+------------------------------------------------------------
+TEST-AND-SET EXECUTION
+
+Steps:
+
+1. Process 1 wants to enter a Critical Region.
+2. It executes Test-and-Set.
+3. If the lock is free (0), it acquires the lock.
+4. The lock becomes busy (1).
+5. Process 1 enters the Critical Region.
+6. Process 1 completes its operation.
+7. Process 1 releases the lock.
+8. The lock returns to 0.
+
+Another process can now acquire the lock.
+
+------------------------------------------------------------
+TEST-AND-SET WHEN THE LOCK IS BUSY
+
+If a process attempts to acquire a busy lock, it cannot enter the Critical Region.
+
+Example:
+
+Process 1 has acquired the lock.
+
+Lock = 1
+
+Process 2 executes Test-and-Set.
+
+Because the lock is busy:
+• Process 2 cannot enter.
+• Process 2 repeatedly checks the lock.
+• Process 2 waits until the lock becomes available.
+
+This repeated checking is called Busy Waiting.
+
+------------------------------------------------------------
+BUSY WAITING
+
+Busy Waiting occurs when a process repeatedly checks whether a resource is available.
+
+Instead of blocking, the process continues executing instructions that test the lock.
+
+Example:
+
+Process A holds a lock.
+
+Process B repeatedly checks:
+
+Is the lock free?
+No.
+
+Is the lock free?
+No.
+
+Is the lock free?
+Yes.
+
+Process B can now attempt to acquire the lock.
+
+Busy Waiting wastes CPU time because the process performs no useful work while waiting.
+
+------------------------------------------------------------
+ADVANTAGES OF TEST-AND-SET
+
+• Simple to implement
+• Supports Mutual Exclusion
+• Uses an atomic operation
+• Prevents simultaneous acquisition of a lock
+• Can work efficiently when lock contention is low
+
+------------------------------------------------------------
+DISADVANTAGES OF TEST-AND-SET
+
+Test-and-Set has two major disadvantages.
+
+1. Starvation
+
+Processes may acquire locks in an arbitrary order.
+
+Some processes may repeatedly gain access while others continue waiting.
+
+2. Busy Waiting
+
+Processes repeatedly test the lock while waiting.
+
+This consumes CPU time and other system resources.
+
+------------------------------------------------------------
+STARVATION IN TEST-AND-SET
+
+Starvation occurs when a process waits indefinitely because other processes repeatedly receive access to a resource.
+
+Example:
+
+Processes A, B, and C are waiting for a lock.
+
+Process A releases the lock.
+
+Process C acquires it before Process B.
+
+This may happen repeatedly.
+
+Process B continues waiting.
+
+A fair scheduling policy can help prevent starvation.
+
+------------------------------------------------------------
+WAIT AND SIGNAL
+
+WAIT and SIGNAL are synchronization operations used to coordinate processes without requiring constant busy waiting.
+
+They allow the operating system to block waiting processes and execute other work.
+
+Two operations:
+
+1. WAIT
+2. SIGNAL
+
+WAIT blocks a process when it cannot proceed.
+
+SIGNAL makes a waiting process eligible to continue when the required condition is satisfied.
+
+------------------------------------------------------------
+WAIT OPERATION
+
+WAIT is used when a process cannot enter a Critical Region because the required resource is unavailable.
+
+Steps:
+
+1. A process requests access.
+2. The resource is busy.
+3. WAIT blocks the process.
+4. The process is placed in a waiting queue.
+5. The Process Scheduler selects another process to execute.
+
+The blocked process does not continuously use the CPU to check the resource.
+
+------------------------------------------------------------
+PROCESS CONTROL BLOCK (PCB)
+
+A Process Control Block is a data structure used by the operating system to store information about a process.
+
+It may contain:
+• Process ID
+• Process State
+• Program Counter
+• CPU Registers
+• Scheduling Information
+• Memory Information
+
+When a process is blocked by WAIT, the operating system updates its PCB to indicate its blocked state.
+
+------------------------------------------------------------
+SIGNAL OPERATION
+
+SIGNAL is used to release a resource or notify waiting processes that they may proceed.
+
+Steps:
+
+1. A process finishes using a protected resource.
+2. It performs SIGNAL.
+3. The synchronization mechanism checks for waiting processes.
+4. An eligible waiting process is selected.
+5. The selected process enters the READY state.
+6. The Process Scheduler eventually assigns it CPU time.
+
+SIGNAL does not necessarily make the waiting process run immediately.
+
+------------------------------------------------------------
+WAIT AND SIGNAL EXAMPLE
+
+Process A is using a shared printer.
+
+Process B also wants to use the printer.
+
+Steps:
+
+1. Process A acquires access to the printer.
+2. Process B requests access.
+3. The printer is busy.
+4. Process B performs WAIT and becomes blocked.
+5. Process A finishes printing.
+6. Process A performs SIGNAL.
+7. Process B becomes READY.
+8. Process B eventually receives CPU time and uses the printer.
+
+------------------------------------------------------------
+ADVANTAGES OF WAIT AND SIGNAL
+
+• Avoids unnecessary Busy Waiting
+• Allows processes to become blocked
+• Reduces wasted CPU time
+• Allows the CPU to execute other processes
+• Supports synchronization
+• Helps manage shared resources
+
+------------------------------------------------------------
+TEST-AND-SET VS WAIT AND SIGNAL
+
+TEST-AND-SET
+
+• Uses an atomic machine instruction.
+• Can implement a lock.
+• Waiting processes may repeatedly check the lock.
+• Can cause Busy Waiting.
+• Does not automatically guarantee fairness.
+
+WAIT AND SIGNAL
+
+• Uses synchronization operations.
+• Can block processes when resources are unavailable.
+• Blocked processes do not consume CPU time.
+• Allows the scheduler to run other processes.
+• Does not automatically guarantee fairness.
+
+------------------------------------------------------------
+SEMAPHORE
+
+A Semaphore is a synchronization variable used to control access to shared resources.
+
+It helps coordinate processes that need to use the same resource.
+
+A semaphore stores a non-negative integer value in the usual blocking semaphore model.
+
+Its value can represent the number of available resource permits.
+
+Two main semaphore operations are:
+
+• P (WAIT)
+• V (SIGNAL)
+
+------------------------------------------------------------
+ORIGIN OF SEMAPHORES
+
+Semaphores were introduced for process synchronization by Edsger Dijkstra in 1965.
+
+The operations were named:
+
+P = Proberen (to test)
+
+V = Verhogen (to increment)
+
+These operations became fundamental synchronization techniques in operating systems.
+
+------------------------------------------------------------
+RAILROAD SEMAPHORE EXAMPLE
+
+A railroad semaphore is a signaling device used to control train movement.
+
+It indicates whether a section of railway track is available.
+
+Two conditions:
+
+1. Track Clear
+2. Track Busy
+
+If the track is clear:
+• The train can proceed.
+
+If the track is busy:
+• The train must wait.
+
+Operating system semaphores use a similar concept to control access to resources.
+
+------------------------------------------------------------
+SEMAPHORE OPERATIONS
+
+Semaphores use two main operations.
+
+1. P Operation
+2. V Operation
+
+P Operation:
+• Attempts to acquire a resource permit.
+• Decreases the semaphore when a permit is available.
+• Blocks the process if no permit is available.
+
+V Operation:
+• Releases a resource permit.
+• Increases availability or wakes an eligible waiting process.
+
+Both operations must be atomic.
+
+------------------------------------------------------------
+P OPERATION (WAIT)
+
+The P Operation attempts to decrease the semaphore value by 1.
+
+Let s represent a semaphore.
+
+If s > 0:
+
+P(s): s = s - 1
+
+If s = 0:
+• No permit is available.
+• The process must wait.
+• The process cannot continue until permission is granted.
+
+Example:
+
+s = 1
+
+Process A performs P(s).
+
+s becomes 0.
+
+Process A can use the protected resource.
+
+------------------------------------------------------------
+V OPERATION (SIGNAL)
+
+The V Operation releases a permit or makes it available to a waiting process.
+
+Let s represent a semaphore.
+
+In the simple case without waiting processes:
+
+V(s): s = s + 1
+
+Example:
+
+s = 0
+
+Process A finishes using the resource.
+
+Process A performs V(s).
+
+s becomes 1.
+
+Another process can now acquire the resource.
+
+If another process is already waiting, the permit may be transferred directly to it.
+
+------------------------------------------------------------
+P AND V OPERATIONS COMPARISON
+
+P OPERATION
+
+• Also called WAIT.
+• Attempts to acquire a permit.
+• Decreases available permits.
+• May block the calling process.
+
+V OPERATION
+
+• Also called SIGNAL.
+• Releases a permit.
+• Increases availability.
+• May wake a blocked process.
+
+------------------------------------------------------------
+ATOMIC OPERATIONS IN SEMAPHORES
+
+Semaphore operations must be atomic.
+
+This means the operation must be completed without conflicting interference from another process.
+
+Example:
+
+Semaphore = 1
+
+Process A performs P.
+
+Process B also performs P.
+
+Only one process can successfully acquire the available permit.
+
+The other process must wait.
+
+Atomicity prevents both processes from acquiring the same permit.
+
+------------------------------------------------------------
+BINARY SEMAPHORE
+
+A Binary Semaphore has two possible values:
+
+• 0
+• 1
+
+It can be used to protect a resource that allows only one process at a time.
+
+Values:
+
+1 = Permit available
+
+0 = No permit available
+
+Example:
+
+Semaphore = 1
+
+Process A performs P.
+
+Semaphore becomes 0.
+
+Process B attempts P and blocks.
+
+Process A performs V.
+
+Process B can eventually proceed.
+
+------------------------------------------------------------
+COUNTING SEMAPHORE
+
+A Counting Semaphore allows multiple permits to be managed.
+
+Its value represents the number of available permits.
+
+Example:
+
+A system has three printers.
+
+Semaphore = 3
+
+Process A performs P.
+
+Semaphore = 2
+
+Process B performs P.
+
+Semaphore = 1
+
+Process C performs P.
+
+Semaphore = 0
+
+Process D attempts P and must wait.
+
+When a printer is released, Process D can eventually proceed.
+
+------------------------------------------------------------
+MUTEX
+
+Mutex stands for MUTual EXclusion.
+
+A Mutex is a synchronization mechanism that ensures only one process or thread owns a particular lock at a time.
+
+It protects critical sections from conflicting access.
+
+Example:
+
+Process A acquires the mutex.
+
+Process B tries to acquire it.
+
+Process B must wait.
+
+Process A releases the mutex.
+
+Process B can acquire it.
+
+------------------------------------------------------------
+MUTUAL EXCLUSION USING A SEMAPHORE
+
+A Binary Semaphore can be used to enforce Mutual Exclusion.
+
+Initial value:
+
+mutex = 1
+
+Before entering the Critical Region:
+
+P(mutex)
+
+After leaving the Critical Region:
+
+V(mutex)
+
+Example:
+
+Process A performs P(mutex).
+
+mutex becomes 0.
+
+Process B cannot enter.
+
+Process A performs V(mutex).
+
+The permit becomes available again.
+
+------------------------------------------------------------
+SEMAPHORE EXAMPLE WITH FOUR PROCESSES
+
+Consider four processes:
+
+• P1
+• P2
+• P3
+• P4
+
+Initial semaphore:
+
+s = 1
+
+Only one process can enter the Critical Region at a time.
+
+Steps:
+
+1. P1 performs WAIT and enters.
+2. The semaphore becomes 0.
+3. P1 finishes and performs SIGNAL.
+4. P2 acquires the permit and enters.
+5. P3 requests access and becomes blocked.
+6. P4 requests access and becomes blocked.
+7. P2 finishes and releases the permit.
+8. P3 is selected and enters.
+9. P3 finishes and releases the permit.
+10. P4 enters and completes its work.
+11. P4 releases the permit.
+
+Final semaphore:
+
+s = 1
+
+------------------------------------------------------------
+SEMAPHORE PROCESS SELECTION
+
+When multiple processes are waiting for a semaphore, the operating system must decide which process proceeds next.
+
+Possible policies:
+• First Come, First Served
+• Priority-Based Selection
+• Other scheduling policies
+
+A semaphore does not automatically guarantee that the longest-waiting process will be selected.
+
+Without a fair policy, starvation may occur.
+
+------------------------------------------------------------
+PROCESS COOPERATION
+
+Process Cooperation occurs when two or more processes work together to complete a common task.
+
+Cooperating processes may exchange information or use shared resources.
+
+Examples:
+• One process produces data.
+• Another process consumes data.
+• Multiple processes read a database.
+• Another process updates the database.
+
+Cooperation requires communication and synchronization.
+
+------------------------------------------------------------
+CLASSIC PROCESS COOPERATION PROBLEMS
+
+Two famous process cooperation problems are:
+
+1. Producer-Consumer Problem
+2. Readers-Writers Problem
+
+Both involve shared resources.
+
+Both require synchronization.
+
+Semaphores can be used to solve these problems.
+
+------------------------------------------------------------
+PRODUCER-CONSUMER PROBLEM
+
+The Producer-Consumer Problem occurs when one process produces data and another process consumes it.
+
+Producer:
+• Generates data.
+• Places data into a shared buffer.
+
+Consumer:
+• Retrieves data from the buffer.
+• Uses or processes the data.
+
+The processes operate at different speeds.
+
+------------------------------------------------------------
+PRODUCER
+
+A Producer is a process that generates data for another process to use.
+
+Examples:
+• A CPU generating output for a printer
+• A program creating messages
+• A camera producing video frames
+• A cook preparing hamburgers
+
+The producer places its output into a shared buffer.
+
+------------------------------------------------------------
+CONSUMER
+
+A Consumer is a process that receives and uses data created by a producer.
+
+Examples:
+• A printer printing generated output
+• A program reading messages
+• A video player displaying frames
+• A bagger collecting hamburgers
+
+The consumer retrieves data from the shared buffer.
+
+------------------------------------------------------------
+BUFFER
+
+A Buffer is a temporary storage area used to hold data while it moves between processes or devices.
+
+It allows producers and consumers to operate at different speeds.
+
+Example:
+
+A CPU produces output faster than a printer can print.
+
+The CPU places output into a buffer.
+
+The printer retrieves the output at its own speed.
+
+------------------------------------------------------------
+BUFFER STATES
+
+A buffer can have three main conditions.
+
+1. Full Buffer
+2. Partially Filled Buffer
+3. Empty Buffer
+
+FULL BUFFER
+
+Every available position contains data.
+
+PARTIALLY FILLED BUFFER
+
+Some positions contain data.
+
+EMPTY BUFFER
+
+No positions contain data.
+
+------------------------------------------------------------
+FULL BUFFER PROBLEM
+
+The Full Buffer Problem occurs when a producer tries to add data to a buffer that has no free space.
+
+Example:
+
+A buffer can hold three items.
+
+Current buffer:
+• Item A
+• Item B
+• Item C
+
+The buffer is full.
+
+The producer attempts to add Item D.
+
+The producer must wait until the consumer removes an item.
+
+------------------------------------------------------------
+EMPTY BUFFER PROBLEM
+
+The Empty Buffer Problem occurs when a consumer tries to retrieve data from a buffer containing no items.
+
+Example:
+
+The consumer requests an item.
+
+The buffer is empty.
+
+There is nothing to retrieve.
+
+The consumer must wait until the producer adds data.
+
+------------------------------------------------------------
+WHY PRODUCER-CONSUMER NEEDS SYNCHRONIZATION
+
+Synchronization prevents:
+
+• Producers from writing into full buffers
+• Consumers from reading empty buffers
+• Conflicting updates to shared buffer information
+• Data corruption
+• Incorrect buffer management
+
+The producer and consumer must coordinate their operations.
+
+------------------------------------------------------------
+SEMAPHORES IN PRODUCER-CONSUMER
+
+The Producer-Consumer Problem can be solved using three semaphores.
+
+1. Empty
+2. Full
+3. Mutex
+
+EMPTY
+
+Counts available empty positions.
+
+FULL
+
+Counts positions containing data.
+
+MUTEX
+
+Controls exclusive access to shared buffer operations.
+
+------------------------------------------------------------
+INITIAL SEMAPHORE VALUES
+
+Let n be the maximum buffer capacity.
+
+Initial values:
+
+empty = n
+
+full = 0
+
+mutex = 1
+
+Meaning:
+
+empty = n
+All positions are initially empty.
+
+full = 0
+No data has been produced.
+
+mutex = 1
+The buffer's protected section is initially available.
+
+------------------------------------------------------------
+PRODUCER ALGORITHM
+
+The producer follows these steps:
+
+1. Produce an item.
+2. Perform P(empty).
+3. Perform P(mutex).
+4. Insert the item into the buffer.
+5. Perform V(mutex).
+6. Perform V(full).
+
+Explanation:
+
+P(empty):
+Waits until an empty position exists.
+
+P(mutex):
+Acquires exclusive access to the buffer.
+
+Insert item:
+Stores the produced data.
+
+V(mutex):
+Releases exclusive access.
+
+V(full):
+Signals that another item is available.
+
+------------------------------------------------------------
+CONSUMER ALGORITHM
+
+The consumer follows these steps:
+
+1. Perform P(full).
+2. Perform P(mutex).
+3. Remove an item from the buffer.
+4. Perform V(mutex).
+5. Perform V(empty).
+6. Consume the item.
+
+Explanation:
+
+P(full):
+Waits until data is available.
+
+P(mutex):
+Acquires exclusive access to the buffer.
+
+Remove item:
+Retrieves data from the buffer.
+
+V(mutex):
+Releases exclusive access.
+
+V(empty):
+Signals that another empty position is available.
+
+Consume item:
+Processes the retrieved data.
+
+------------------------------------------------------------
+PRODUCER-CONSUMER WORKED EXAMPLE
+
+Assume:
+
+n = 3
+
+Initial values:
+
+empty = 3
+full = 0
+mutex = 1
+
+STEP 1: Producer adds Item A.
+
+empty = 2
+full = 1
+
+STEP 2: Producer adds Item B.
+
+empty = 1
+full = 2
+
+STEP 3: Producer adds Item C.
+
+empty = 0
+full = 3
+
+The buffer is now full.
+
+STEP 4: Producer attempts to add Item D.
+
+Because empty = 0, the producer waits.
+
+STEP 5: Consumer removes Item A.
+
+empty = 1
+full = 2
+
+STEP 6: Producer can now add Item D.
+
+empty = 0
+full = 3
+
+The buffer is full again.
+
+The values shown are after each completed buffer operation.
+
+------------------------------------------------------------
+BUFFER SEMAPHORE RELATIONSHIP
+
+Let:
+
+n = Total Buffer Capacity
+
+empty = Number of Empty Positions
+
+full = Number of Filled Positions
+
+When no producer or consumer is in the middle of a buffer operation:
+
+empty + full = n
+
+Example:
+
+n = 5
+
+empty = 2
+
+full = 3
+
+Therefore:
+
+2 + 3 = 5
+
+This shows that the buffer contains three items and two empty positions.
+
+------------------------------------------------------------
+IMPORTANCE OF MUTEX IN PRODUCER-CONSUMER
+
+The Empty and Full semaphores control the number of available buffer positions and items.
+
+The Mutex protects shared buffer operations.
+
+Example:
+
+Producer wants to insert data.
+
+Consumer wants to remove data.
+
+Both may need to update shared buffer information.
+
+Mutex ensures that these updates do not interfere with one another.
+
+------------------------------------------------------------
+READERS-WRITERS PROBLEM
+
+The Readers-Writers Problem occurs when multiple processes need to access the same shared data.
+
+Two types of processes are involved:
+
+1. Readers
+2. Writers
+
+Readers only retrieve information.
+
+Writers modify information.
+
+Synchronization ensures that shared data remains consistent.
+
+------------------------------------------------------------
+READERS
+
+A Reader is a process that accesses information without modifying it.
+
+Examples:
+• Reading a database record
+• Viewing flight information
+• Opening a document for reading
+• Checking available products
+
+Multiple readers can usually access the same protected data simultaneously.
+
+This is safe when no writer is modifying the data.
+
+------------------------------------------------------------
+WRITERS
+
+A Writer is a process that modifies shared information.
+
+Examples:
+• Updating a database
+• Making a flight reservation
+• Changing account information
+• Editing a shared file
+
+Writers require exclusive access to the protected data.
+
+A writer must not modify the data while other processes are reading or writing it.
+
+------------------------------------------------------------
+READERS-WRITERS ACCESS RULES
+
+Important rules:
+
+1. Multiple readers may read simultaneously.
+
+2. Only one writer may write at a time.
+
+3. Readers must not read while a writer holds exclusive access.
+
+4. Writers must not write while another writer holds exclusive access.
+
+These rules prevent conflicting access to shared information.
+
+------------------------------------------------------------
+AIRLINE RESERVATION EXAMPLE
+
+An airline reservation system demonstrates the Readers-Writers Problem.
+
+Readers:
+• Check flight schedules.
+• View available seats.
+• Read ticket prices.
+
+Writers:
+• Reserve seats.
+• Cancel reservations.
+• Update available seats.
+
+Multiple customers can check seat availability simultaneously.
+
+However, reservation updates must be carefully synchronized.
+
+------------------------------------------------------------
+WHY WRITERS NEED EXCLUSIVE ACCESS
+
+Suppose an airline has one seat remaining.
+
+Customer A tries to reserve the seat.
+
+Customer B tries to reserve the same seat.
+
+Without synchronization, both processes may read that the seat is available.
+
+Both may attempt to reserve it.
+
+This can cause double booking.
+
+Exclusive writer access prevents conflicting updates.
+
+------------------------------------------------------------
+READERS-WRITERS SYNCHRONIZATION
+
+Readers-Writers synchronization controls access between reading and writing processes.
+
+The system must ensure:
+• Multiple readers can read safely.
+• Writers have exclusive access.
+• Shared information remains consistent.
+• Readers and writers do not wait indefinitely.
+
+Different scheduling policies determine which type of process receives priority.
+
+------------------------------------------------------------
+READERS-PRIORITY POLICY
+
+The Readers-Priority Policy gives preference to reading processes.
+
+Characteristics:
+• Multiple readers can read simultaneously.
+• Readers wait when a writer is actively writing.
+• New readers may proceed before waiting writers.
+
+Advantage:
+• Good performance for frequent reading operations.
+
+Disadvantage:
+• Writers may experience starvation.
+
+------------------------------------------------------------
+WRITER STARVATION
+
+Writer Starvation occurs when a writer waits indefinitely because readers continuously receive access.
+
+Example:
+
+1. Reader A starts reading.
+2. Writer B requests access.
+3. Reader C arrives and begins reading.
+4. Reader D arrives and begins reading.
+5. More readers continue arriving.
+
+Writer B may never receive access.
+
+This is Writer Starvation.
+
+------------------------------------------------------------
+WRITERS-PRIORITY POLICY
+
+The Writers-Priority Policy gives preference to writing processes.
+
+Characteristics:
+• Writers receive priority.
+• Active readers may finish.
+• New readers may be blocked while writers are waiting.
+• Writers receive exclusive access.
+
+Advantage:
+• Reduces the chance of writer starvation.
+
+Disadvantage:
+• Readers may experience starvation.
+
+------------------------------------------------------------
+READER STARVATION
+
+Reader Starvation occurs when readers wait indefinitely because writers continuously receive priority.
+
+Example:
+
+1. Writer A requests access.
+2. Reader B requests access.
+3. Writer C arrives.
+4. Writer D arrives.
+5. More writers continue arriving.
+
+Reader B may continue waiting indefinitely.
+
+This is Reader Starvation.
+
+------------------------------------------------------------
+FAIR READERS-WRITERS POLICY
+
+A Fair Readers-Writers Policy attempts to prevent starvation.
+
+It balances access between readers and writers.
+
+In the combination-priority policy described in the textbook:
+
+1. A writer finishes its operation.
+2. Waiting readers are allowed to read.
+3. The admitted group of readers finishes.
+4. A waiting writer is allowed to write.
+5. New readers wait while the writer has priority.
+
+The goal is to prevent either readers or writers from being postponed indefinitely.
+
+------------------------------------------------------------
+READERS-WRITERS COUNTERS
+
+The textbook describes four counters used to track readers and writers.
+
+Initial values:
+
+R1 = 0
+R2 = 0
+W1 = 0
+W2 = 0
+
+Definitions:
+
+R1:
+Number of readers that requested access and have not yet released it.
+
+R2:
+Number of readers currently using the resource.
+
+W1:
+Number of writers that requested access and have not yet released it.
+
+W2:
+Number of writers currently using the resource.
+
+------------------------------------------------------------
+MEANING OF R1 AND R2
+
+R1 tracks readers that have requested the resource but have not yet released it.
+
+R2 tracks readers that are currently reading.
+
+Example:
+
+Three readers requested access.
+
+Two are currently reading.
+
+One is waiting.
+
+R1 = 3
+
+R2 = 2
+
+This assumes none has released the resource yet.
+
+------------------------------------------------------------
+MEANING OF W1 AND W2
+
+W1 tracks writers that have requested access but have not yet released it.
+
+W2 tracks writers currently writing.
+
+Example:
+
+Three writers requested access.
+
+One is currently writing.
+
+Two are waiting.
+
+W1 = 3
+
+W2 = 1
+
+Only one writer may write at a time.
+
+------------------------------------------------------------
+CONDITIONS FOR READER ACCESS
+
+Readers may access the resource when no writer is actively modifying it.
+
+Condition:
+
+W2 = 0
+
+Meaning:
+
+No writer is currently writing.
+
+Multiple readers may then access the shared resource, subject to the scheduling policy.
+
+------------------------------------------------------------
+CONDITIONS FOR WRITER ACCESS
+
+A writer can begin when no reader or writer is actively using the protected resource.
+
+Conditions:
+
+R2 = 0
+
+W2 = 0
+
+Meaning:
+• No readers are reading.
+• No writer is writing.
+
+The writer can then acquire exclusive access.
+
+------------------------------------------------------------
+READER ACCESS PROCEDURE
+
+A reader follows two general stages.
+
+BEFORE READING
+
+1. Request access.
+2. Check synchronization conditions.
+3. Wait if access is not permitted.
+4. Begin reading when permission is granted.
+
+AFTER READING
+
+1. Finish reading.
+2. Release access.
+3. Update reader information.
+4. Allow eligible waiting processes to proceed.
+
+------------------------------------------------------------
+WRITER ACCESS PROCEDURE
+
+A writer follows two general stages.
+
+BEFORE WRITING
+
+1. Request exclusive access.
+2. Check whether readers are active.
+3. Check whether another writer is active.
+4. Wait until exclusive access is granted.
+
+AFTER WRITING
+
+1. Finish modifying data.
+2. Release exclusive access.
+3. Update writer information.
+4. Allow eligible waiting processes to proceed.
+
+------------------------------------------------------------
+READERS-PRIORITY VS WRITERS-PRIORITY
+
+READERS-PRIORITY
+
+• Readers receive preference.
+• Multiple readers can read together.
+• Writers wait for exclusive access.
+• Continuous readers may starve writers.
+
+WRITERS-PRIORITY
+
+• Writers receive preference.
+• Writers receive exclusive access.
+• New readers may be delayed.
+• Continuous writers may starve readers.
+
+FAIR POLICY
+
+• Balances reader and writer access.
+• Attempts to prevent indefinite waiting.
+• Requires appropriate scheduling rules.
+
+------------------------------------------------------------
+PRODUCER-CONSUMER VS READERS-WRITERS
+
+PRODUCER-CONSUMER
+
+• One process produces data.
+• Another process consumes data.
+• Processes share a buffer.
+• Producer waits when the buffer is full.
+• Consumer waits when the buffer is empty.
+
+READERS-WRITERS
+
+• Readers retrieve shared data.
+• Writers modify shared data.
+• Multiple readers may operate together.
+• Writers require exclusive access.
+• Scheduling must prevent starvation.
+
+------------------------------------------------------------
+IMPORTANCE OF PROCESS COOPERATION
+
+Process Cooperation allows multiple processes to work together safely.
+
+Benefits:
+• Efficient resource sharing
+• Better communication
+• Improved processing performance
+• Correct data handling
+• Reduced resource conflicts
+
+Synchronization is necessary when cooperating processes share resources that require controlled access.
+
+------------------------------------------------------------
+KEY EXAM POINTS
+
+• Test-and-Set is an atomic machine instruction.
+• Test-and-Set checks and changes a lock as one indivisible operation.
+• Lock = 0 means Free.
+• Lock = 1 means Busy.
+• Test-and-Set can cause Busy Waiting.
+• Busy Waiting consumes CPU time.
+• Test-and-Set may cause Starvation.
+• WAIT can block a process when access is unavailable.
+• SIGNAL can make a waiting process eligible to continue.
+• PCB stands for Process Control Block.
+• Semaphores control access to shared resources.
+• Dijkstra introduced semaphore synchronization operations.
+• P means Proberen (to test).
+• V means Verhogen (to increment).
+• P is the WAIT operation.
+• V is the SIGNAL operation.
+• Semaphore operations must be atomic.
+• Binary Semaphores have values 0 and 1.
+• Counting Semaphores manage multiple permits.
+• Mutex means Mutual Exclusion.
+• Mutual Exclusion protects critical sections.
+• Process Cooperation allows processes to complete common tasks.
+• The Producer-Consumer Problem involves shared buffers.
+• Producers generate data.
+• Consumers retrieve and use data.
+• A Full Buffer causes the producer to wait.
+• An Empty Buffer causes the consumer to wait.
+• Producer-Consumer uses Empty, Full, and Mutex semaphores.
+• Initial values are empty = n, full = 0, mutex = 1.
+• Readers retrieve data without modifying it.
+• Writers modify shared data.
+• Multiple readers may read simultaneously.
+• Writers require exclusive access.
+• Readers-Priority can cause Writer Starvation.
+• Writers-Priority can cause Reader Starvation.
+• Fair scheduling aims to prevent indefinite postponement.
+• R1 tracks readers that requested access and have not released it.
+• R2 tracks active readers.
+• W1 tracks writers that requested access and have not released it.
+• W2 tracks active writers.
+• Readers can access data when W2 = 0, subject to scheduling policy.
+• Writers require R2 = 0 and W2 = 0.
+• Synchronization prevents race conditions and protects shared data.
