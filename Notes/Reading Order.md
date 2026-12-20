@@ -23,3 +23,4 @@
 - Deadlock Detection
 - Database Recovery
 - Concurrent Processes
+- Process Synchronization Software
