@@ -224,12 +224,10 @@ Database Deadlock occurs when transactions lock different records and then reque
 Databases use locks to protect data integrity.
 
 Example:
-
 Two processes: P1 and P2
 Two database records: R1 and R2
 
 Steps:
-
 1. P1 locks R1.
 2. P2 locks R2.
 3. P1 requests R2.
@@ -433,7 +431,6 @@ The spooler stores print jobs until the printer is ready.
 Spooling Deadlock can occur when available storage becomes full of incomplete jobs.
 
 Example:
-
 Several students submit documents for printing.
 The spooler stores parts of their documents.
 However, no document has been completely received.
@@ -524,7 +521,6 @@ This occurs when competing disk requests repeatedly interfere with one another.
 The processes remain active, but neither request is completed.
 
 Example:
-
 Two processes: P1 and P2
 
 P1 requests data from Track 20.
