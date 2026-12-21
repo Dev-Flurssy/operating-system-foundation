@@ -1,7 +1,6 @@
 PARALLEL PROCESSING
 
 Parallel Processing is a form of multiprocessing in which two or more processors execute instructions simultaneously.
-
 This means multiple CPUs work at the same time to perform different tasks or parts of a task.
 
 Parallel processing requires:
@@ -15,7 +14,6 @@ Parallel processing requires:
 MULTIPROCESSING
 
 Multiprocessing is the use of two or more processors within a computer system.
-
 It allows multiple processes to execute simultaneously.
 
 Example:
@@ -40,16 +38,13 @@ Parallel Processing:
 • Work is distributed among processors.
 
 Main Difference:
-
 Multiprogramming shares CPU time.
-
 Parallel Processing uses multiple processors to execute instructions simultaneously.
 
 ------------------------------------------------------------
 BENEFITS OF PARALLEL PROCESSING
 
 Parallel processing has two major benefits:
-
 1. Increased Reliability
 2. Faster Processing
 
@@ -57,7 +52,6 @@ Parallel processing has two major benefits:
 INCREASED RELIABILITY
 
 Reliability means the ability of a computer system to continue operating when problems occur.
-
 In some parallel processing systems, if one processor fails, other processors can continue working.
 
 Example:
@@ -71,7 +65,6 @@ The remaining processors may take over the failed processor's workload.
 PROCESSOR FAILURE
 
 Processor Failure occurs when a CPU stops functioning correctly.
-
 In a fault-tolerant multiprocessing system, the operating system may redistribute work among the remaining processors.
 
 Requirements:
@@ -87,7 +80,6 @@ FASTER PROCESSING
 Parallel processing can increase processing speed by allowing multiple instructions or tasks to execute simultaneously.
 
 Example:
-
 A program contains four independent calculations.
 
 With one processor:
@@ -110,12 +102,10 @@ CHALLENGES OF PARALLEL PROCESSING
 Parallel processing increases system complexity.
 
 Two major challenges:
-
 1. Processor Configuration
 2. Process Synchronization
 
 Processor Configuration determines how processors are connected.
-
 Process Synchronization ensures that processors cooperate correctly.
 
 ------------------------------------------------------------
@@ -139,7 +129,6 @@ Common configurations:
 PROCESS SYNCHRONIZATION
 
 Process Synchronization coordinates multiple processes when they access shared resources.
-
 It prevents processes from interfering with one another.
 
 Shared resources include:
@@ -154,7 +143,6 @@ Shared resources include:
 FAST-FOOD EXAMPLE OF MULTIPROCESSING
 
 A fast-food restaurant demonstrates multiprocessing.
-
 Different workers perform different tasks.
 
 • Order Clerk receives orders.
@@ -163,7 +151,6 @@ Different workers perform different tasks.
 • Cashier receives payment and delivers orders.
 
 Each worker represents a processor.
-
 The workers must communicate and cooperate.
 
 ------------------------------------------------------------
@@ -191,7 +178,6 @@ Without synchronization:
 • Some tasks may never finish.
 
 Example:
-
 A cashier cannot deliver an order before the food is prepared.
 
 ------------------------------------------------------------
@@ -241,7 +227,6 @@ THREAD-LEVEL PARALLELISM
 Thread-Level Parallelism occurs when multiple threads execute simultaneously on different processors.
 
 Example:
-
 One process contains three threads.
 
 • Processor 1 executes Thread A.
@@ -275,7 +260,6 @@ THREAD LEVEL
 MULTI-CORE PROCESSORS
 
 A Multi-Core Processor contains two or more processing cores on a single chip.
-
 Each core can execute instructions independently.
 
 Examples:
@@ -301,7 +285,6 @@ One solution was placing multiple processing cores on one chip.
 TRANSISTORS
 
 A Transistor is a tiny electronic component used to control electrical signals.
-
 Transistors act as switches in computer circuits.
 
 They help represent binary values:
@@ -365,9 +348,7 @@ SEQUENTIAL PROCESSING
 Sequential Processing means executing instructions one after another.
 
 Example:
-
 Step 1 → Step 2 → Step 3 → Step 4
-
 Later steps may depend on earlier steps.
 
 Additional processors may not improve performance if the instructions cannot run independently.
@@ -400,16 +381,11 @@ Three typical configurations:
 MASTER/SLAVE CONFIGURATION
 
 The Master/Slave Configuration is an asymmetric multiprocessing system.
-
 One processor acts as the Master.
-
 Other processors act as Slaves.
-
 The Master controls the system and assigns work.
 
-Relationship:
-
-Master Processor → Slave Processors
+Relationship: Master Processor → Slave Processors
 
 ------------------------------------------------------------
 MASTER PROCESSOR
@@ -455,7 +431,6 @@ Benefits:
 DISADVANTAGES OF MASTER/SLAVE CONFIGURATION
 
 Three major disadvantages:
-
 1. Single Point of Failure
 2. Poor Resource Utilization
 3. Increased Interrupts
@@ -464,7 +439,6 @@ Three major disadvantages:
 SINGLE POINT OF FAILURE
 
 A Single Point of Failure is a component whose failure can stop the entire system.
-
 In Master/Slave Configuration, the Master is a single point of failure.
 
 Example:
@@ -530,7 +504,6 @@ CHARACTERISTICS OF LOOSELY COUPLED SYSTEMS
 JOB ALLOCATION IN LOOSELY COUPLED SYSTEMS
 
 Job Allocation means assigning a job to a processor.
-
 In the textbook's configuration, a job remains with its assigned processor until completion.
 
 Example:
@@ -542,7 +515,6 @@ Example:
 LOAD BALANCING
 
 Load Balancing distributes work among processors.
-
 Its purpose is to prevent some processors from becoming overloaded while others remain idle.
 
 A scheduler considers:
@@ -553,9 +525,7 @@ A scheduler considers:
 • Processor availability
 
 Example:
-
 Processor 1 has 8 jobs.
-
 Processor 2 has 2 jobs.
 
 A new job may be assigned to Processor 2.
@@ -582,9 +552,7 @@ DISADVANTAGES OF LOOSELY COUPLED CONFIGURATION
 SYMMETRIC CONFIGURATION
 
 The Symmetric Configuration is also called Symmetric Multiprocessing (SMP).
-
 It is a tightly coupled multiprocessing system.
-
 Processors share system resources.
 
 Characteristics:
@@ -647,7 +615,6 @@ In the textbook's symmetric configuration, processors access the same process ta
 DECENTRALIZED SCHEDULING
 
 Decentralized Scheduling distributes scheduling responsibilities among processors.
-
 Individual processors can make scheduling decisions.
 
 Example:
@@ -661,7 +628,6 @@ Synchronization prevents incorrect duplicate selection.
 ADVANTAGES OF SYMMETRIC CONFIGURATION
 
 Four major advantages:
-
 1. Increased Reliability
 2. Efficient Resource Utilization
 3. Better Load Balancing
@@ -673,11 +639,8 @@ GRACEFUL DEGRADATION
 Graceful Degradation means a system continues operating with reduced performance after a component fails.
 
 Example:
-
 A system has four processors.
-
 One processor fails.
-
 The remaining three processors continue working.
 
 ------------------------------------------------------------
