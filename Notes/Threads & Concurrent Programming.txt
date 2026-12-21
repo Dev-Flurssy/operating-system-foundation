@@ -1,7 +1,6 @@
 THREADS AND CONCURRENT PROGRAMMING
 
 Threads allow a process to perform multiple execution activities.
-
 A Thread is a smaller unit of execution within a process.
 
 A process may contain:
@@ -9,7 +8,6 @@ A process may contain:
 • Multiple threads
 
 Threads can execute concurrently.
-
 On multiple CPU cores, threads may execute in parallel.
 
 ------------------------------------------------------------
@@ -30,20 +28,16 @@ Managing separate processes can involve significant overhead.
 SWAPPING
 
 Swapping is the movement of process memory between main memory and secondary storage.
-
 It may occur to manage memory availability.
 
 Swapping requires the operating system to preserve and restore process information.
-
 This introduces additional overhead.
 
 ------------------------------------------------------------
 THREAD
 
 A Thread is the smallest execution unit that an operating system scheduler can manage in typical thread-based systems.
-
 A thread is sometimes called a Lightweight Process.
-
 Threads belonging to the same process share many resources.
 
 Each thread can execute a different sequence of instructions.
@@ -52,7 +46,6 @@ Each thread can execute a different sequence of instructions.
 LIGHTWEIGHT PROCESS
 
 A Lightweight Process refers to a thread or thread-like execution unit.
-
 Threads are considered lightweight because they share resources belonging to the same process.
 
 Characteristics:
@@ -83,7 +76,6 @@ THREAD
 RESOURCES SHARED BY THREADS
 
 Threads within the same process typically share:
-
 • Process address space
 • Global variables
 • Heap memory
@@ -91,14 +83,12 @@ Threads within the same process typically share:
 • Other process-owned resources
 
 Sharing resources allows threads to communicate efficiently.
-
 However, shared data may require synchronization.
 
 ------------------------------------------------------------
 RESOURCES OWNED BY EACH THREAD
 
 Each thread has its own:
-
 • Thread ID
 • Program Counter
 • CPU Register State
@@ -112,15 +102,11 @@ This allows each thread to execute independently.
 PROGRAM COUNTER
 
 The Program Counter is a CPU register that identifies the instruction to be executed next.
-
 Each thread has its own program counter.
 
 Example:
-
 Thread A is executing Instruction 10.
-
 Thread B is executing Instruction 25.
-
 Their program counters record different execution positions.
 
 ------------------------------------------------------------
@@ -135,7 +121,6 @@ It can contain:
 • Temporary execution information
 
 Each thread has its own stack.
-
 This helps threads maintain separate function execution histories.
 
 ------------------------------------------------------------
@@ -144,13 +129,10 @@ THREAD COMMUNICATION
 Threads within the same process can communicate through shared memory.
 
 Example:
-
 Thread A updates shared data.
-
 Thread B reads the updated data.
 
 Because the threads share an address space, communication can be efficient.
-
 However, synchronization is needed when operations could conflict.
 
 ------------------------------------------------------------
@@ -159,17 +141,10 @@ MULTITHREADING
 Multithreading allows a process to contain multiple threads of execution.
 
 Example:
-
 A word processor may use:
-
-Thread 1:
-Handles user input.
-
-Thread 2:
-Checks spelling.
-
-Thread 3:
-Automatically saves the document.
+Thread 1: Handles user input.
+Thread 2: Checks spelling.
+Thread 3: Automatically saves the document.
 
 These activities can make progress concurrently.
 
@@ -177,15 +152,11 @@ These activities can make progress concurrently.
 THREAD EXECUTION ON ONE CPU
 
 On a single-core CPU, multiple threads can execute concurrently through scheduling.
-
 The CPU switches rapidly between threads.
 
 Example:
-
 Thread A → Thread B → Thread C → Thread A
-
 Only one thread executes on the core at a particular instant.
-
 The rapid switching creates the appearance of simultaneous execution.
 
 ------------------------------------------------------------
@@ -194,11 +165,8 @@ THREAD EXECUTION ON MULTIPLE CPUS
 On a multi-core or multiprocessor system, different threads can execute simultaneously.
 
 Example:
-
 Core 1 executes Thread A.
-
 Core 2 executes Thread B.
-
 Core 3 executes Thread C.
 
 This is Parallel Thread Execution.
@@ -217,15 +185,11 @@ ADVANTAGES OF THREADS
 WEB SERVER MULTITHREADING
 
 A Web Server receives requests from clients.
-
 Multithreading allows the server to handle several requests concurrently.
 
 Example:
-
 Client A requests an image.
-
 Client B requests a webpage.
-
 Client C requests a file.
 
 The server can assign different threads to handle these requests.
@@ -235,28 +199,20 @@ WEB SERVER THREAD EXAMPLE
 
 A server receives three requests.
 
-Thread 1:
-Handles Request A.
-
-Thread 2:
-Handles Request B.
-
-Thread 3:
-Handles Request C.
+Thread 1: Handles Request A.
+Thread 2: Handles Request B.
+Thread 3: Handles Request C.
 
 Meanwhile, another thread can continue accepting new requests.
-
 This improves responsiveness when requests can be processed concurrently.
 
 ------------------------------------------------------------
 THREAD POOL
 
 A Thread Pool is a collection of reusable threads.
-
 Instead of creating a new thread for every task, the system reuses existing threads.
 
 Steps:
-
 1. A request arrives.
 2. An available thread is selected.
 3. The thread processes the request.
@@ -281,7 +237,6 @@ THREAD STATES
 A thread moves through different states during execution.
 
 The textbook identifies:
-
 1. READY
 2. RUNNING
 3. WAITING
@@ -289,7 +244,6 @@ The textbook identifies:
 5. BLOCKED
 
 It also shows:
-
 • CREATION
 • FINISHED
 
@@ -299,7 +253,6 @@ THREAD CREATION
 Thread Creation occurs when an application or operating system creates a new thread.
 
 Steps:
-
 1. A thread is created.
 2. Required execution information is initialized.
 3. A Thread Control Block is created.
@@ -346,11 +299,9 @@ DELAYED STATE
 DELAYED means that a thread is suspended for a specified amount of time.
 
 Example:
-
 A word processor automatically saves a document every five minutes.
 
 After saving:
-
 1. The backup thread enters DELAYED.
 2. It waits for five minutes.
 3. The delay expires.
@@ -361,11 +312,9 @@ After saving:
 ADVANTAGE OF DELAYED STATE
 
 The DELAYED state prevents unnecessary CPU usage.
-
 Without a delay mechanism, a thread might continuously check whether enough time has passed.
 
 This would cause Busy Waiting.
-
 Using a timed delay allows the CPU to execute other work.
 
 ------------------------------------------------------------
@@ -374,16 +323,11 @@ BLOCKED STATE
 In the textbook's thread model, BLOCKED is used when a thread must wait for an I/O operation.
 
 Example:
-
 A thread requests data from disk.
-
 The thread becomes BLOCKED.
-
 When the disk operation finishes, it becomes READY.
 
-Note:
-
-Some operating systems combine BLOCKED and WAITING into one general waiting state.
+Note: Some operating systems combine BLOCKED and WAITING into one general waiting state.
 
 ------------------------------------------------------------
 FINISHED STATE
@@ -400,123 +344,92 @@ When a thread finishes:
 THREAD STATE TRANSITIONS
 
 Common transitions include:
-
 CREATION → READY
-
 READY → RUNNING
-
 RUNNING → READY
-
 RUNNING → WAITING
-
 WAITING → READY
-
 RUNNING → DELAYED
-
 DELAYED → READY
-
 RUNNING → BLOCKED
-
 BLOCKED → READY
-
 RUNNING → FINISHED
 
 ------------------------------------------------------------
 READY TO RUNNING
 
 READY → RUNNING
-
 The Thread Scheduler selects a ready thread.
 
 The selected thread receives CPU time.
-
 It begins or resumes execution.
 
 ------------------------------------------------------------
 RUNNING TO WAITING
 
 RUNNING → WAITING
-
 A thread must wait for an event.
 
 Example:
-
 Thread A waits for Thread B to complete a task.
-
 Thread A cannot continue until the required event occurs.
 
 ------------------------------------------------------------
 WAITING TO READY
 
 WAITING → READY
-
 The event required by the waiting thread occurs.
 
 Example:
-
 Thread B sends a synchronization signal.
-
 Thread A becomes READY.
-
 It can execute when scheduled.
 
 ------------------------------------------------------------
 RUNNING TO DELAYED
 
 RUNNING → DELAYED
-
 A thread requests a timed delay.
 
 Example:
-
 A background thread sleeps for ten seconds.
-
 The operating system suspends the thread during the delay.
 
 ------------------------------------------------------------
 DELAYED TO READY
 
 DELAYED → READY
-
 The specified delay expires.
 
 The thread becomes eligible to execute again.
-
 It waits for the scheduler to assign CPU time.
 
 ------------------------------------------------------------
 RUNNING TO BLOCKED
 
 RUNNING → BLOCKED
-
-In the textbook's model, a thread becomes blocked when it requests an I/O operation that cannot immediately complete.
+A thread becomes blocked when it requests an I/O operation that cannot immediately complete.
 
 Example:
-
 A thread requests data from storage.
-
 It becomes BLOCKED while waiting for the operation.
 
 ------------------------------------------------------------
 BLOCKED TO READY
 
 BLOCKED → READY
-
 The required I/O operation completes.
 
 Example:
 
 The storage device finishes reading data.
-
 The thread becomes READY.
 
 ------------------------------------------------------------
 RUNNING TO FINISHED
 
 RUNNING → FINISHED
-
 The thread completes execution or terminates.
-
 Its thread-specific resources are cleaned up.
 
 ------------------------------------------------------------
@@ -553,7 +466,6 @@ The operating system must support operations such as:
 THREAD CONTROL BLOCK (TCB)
 
 A Thread Control Block is a data structure used to store information about a thread.
-
 The operating system uses the TCB to manage thread execution.
 
 Typical information includes:
@@ -570,19 +482,12 @@ Typical information includes:
 THREAD ID
 
 A Thread ID is a unique identifier assigned to a thread.
-
 It allows the operating system to distinguish one thread from another.
 
 Example:
-
-Thread A:
-ID = 101
-
-Thread B:
-ID = 102
-
-Thread C:
-ID = 103
+Thread A: ID = 101
+Thread B: ID = 102
+Thread C: ID = 103
 
 ------------------------------------------------------------
 THREAD STATE INFORMATION
@@ -615,19 +520,12 @@ This information helps the operating system preserve and restore thread executio
 THREAD PRIORITY
 
 Thread Priority indicates the relative importance of a thread during scheduling.
-
 The scheduler may use priority when selecting the next thread.
 
 Example:
-
-Thread A:
-High Priority
-
-Thread B:
-Medium Priority
-
-Thread C:
-Low Priority
+Thread A: High Priority
+Thread B: Medium Priority
+Thread C: Low Priority
 
 Higher-priority threads may receive CPU time before lower-priority threads, depending on the scheduling policy.
 
