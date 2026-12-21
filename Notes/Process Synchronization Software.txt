@@ -99,11 +99,8 @@ WHY CRITICAL REGIONS ARE IMPORTANT
 Critical Regions prevent conflicting access to shared resources.
 
 Example:
-
 Process A updates a shared queue.
-
 Process B also wants to update the queue.
-
 Process B must wait until Process A finishes its protected operation.
 
 This prevents inconsistent results.
@@ -114,7 +111,6 @@ MUTUAL EXCLUSION
 Mutual Exclusion prevents multiple processes from entering the same protected critical section simultaneously.
 
 Example:
-
 1. Process A enters the Critical Section.
 2. Process B requests access.
 3. Process B waits.
@@ -126,11 +122,9 @@ Example:
 LOCKING
 
 Locking controls access to shared resources.
-
 A process must acquire a lock before entering a protected critical section.
 
 After finishing, the process releases the lock.
-
 Other processes can then acquire it.
 
 ------------------------------------------------------------
@@ -139,7 +133,6 @@ LOCK-AND-KEY TECHNIQUE
 The Lock-and-Key Technique protects critical regions.
 
 Steps:
-
 1. Check whether the lock is available.
 2. Acquire the lock.
 3. Enter the Critical Region.
@@ -169,20 +162,19 @@ Process B:
 ATOMIC OPERATION
 
 An Atomic Operation is an operation that appears to execute as one indivisible action.
-
 Other processors cannot observe it as partially completed.
 
+An atomic operation is an all-or-nothing task that happens so cleanly that no other 
+part of the computer can interrupt it or see it half-finished.
+
 Example:
-
 Checking and acquiring a lock must happen atomically.
-
 Otherwise, multiple processes might believe they acquired the same exclusive lock.
 
 ------------------------------------------------------------
 WHY ATOMIC OPERATIONS ARE IMPORTANT
 
 Without an atomic lock operation:
-
 1. Process A checks the lock.
 2. Lock appears available.
 3. Process B checks the lock.
@@ -190,14 +182,12 @@ Without an atomic lock operation:
 5. Both attempt to acquire it.
 
 This creates a race condition.
-
 An atomic operation ensures only one process successfully acquires the exclusive lock.
 
 ------------------------------------------------------------
 SYNCHRONIZATION MECHANISMS
 
 Common synchronization mechanisms include:
-
 1. Test-and-Set
 2. WAIT and SIGNAL
 3. Semaphores
@@ -208,7 +198,6 @@ These mechanisms coordinate processes and protect shared resources.
 TEST-AND-SET
 
 Test-and-Set is an atomic operation used to implement locks.
-
 It checks a memory value and changes it as one indivisible operation.
 
 Example:
@@ -246,7 +235,6 @@ SIGNAL:
 SEMAPHORE
 
 A Semaphore is a synchronization mechanism that controls access to shared resources.
-
 It uses a value managed through atomic operations.
 
 Two important operations:
@@ -257,7 +245,6 @@ Two important operations:
 TYPES OF SEMAPHORES
 
 Two common types:
-
 1. Binary Semaphore
 2. Counting Semaphore
 
@@ -265,24 +252,19 @@ Two common types:
 BINARY SEMAPHORE
 
 A Binary Semaphore has two possible values:
-
 • 0
 • 1
 
 It can control access to a single shared resource.
 
 Example:
-
 Semaphore = 1
-
 Process A performs WAIT.
 
 Semaphore becomes 0.
-
 Process B must wait.
 
 Process A performs SIGNAL.
-
 The resource becomes available again.
 
 ------------------------------------------------------------
@@ -291,9 +273,7 @@ COUNTING SEMAPHORE
 A Counting Semaphore controls access to multiple identical resources.
 
 Example:
-
 A system has three printers.
-
 Semaphore = 3
 
 • Process A acquires a printer.
@@ -305,12 +285,11 @@ Process D must wait until a printer becomes available.
 ------------------------------------------------------------
 DEADLOCK
 
-Deadlock occurs when processes are permanently blocked because each is waiting for a resource or event that another blocked process must provide.
+Deadlock occurs when processes are permanently blocked because each is waiting for a resource
+or event that another blocked process must provide.
 
 Example:
-
 Process A holds Resource 1 and waits for Resource 2.
-
 Process B holds Resource 2 and waits for Resource 1.
 
 Neither can continue.
@@ -321,27 +300,10 @@ STARVATION
 Starvation occurs when a process waits indefinitely because other processes repeatedly receive the resources it needs.
 
 Example:
-
 Process A has low priority.
-
 Higher-priority processes repeatedly receive CPU time.
 
 Process A continues waiting.
-
-------------------------------------------------------------
-DEADLOCK VS STARVATION
-
-DEADLOCK
-• Processes wait for one another.
-• Circular dependencies prevent progress.
-• Deadlocked processes cannot continue.
-• Prevention or intervention may be necessary.
-
-STARVATION
-• A process waits indefinitely.
-• Other processes continue executing.
-• Often caused by unfair scheduling.
-• Fair resource allocation can reduce it.
 
 ------------------------------------------------------------
 PROCESS COMMUNICATION
