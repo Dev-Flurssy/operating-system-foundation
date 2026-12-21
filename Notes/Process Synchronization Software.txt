@@ -29,9 +29,7 @@ RESOURCE CONFLICT
 A Resource Conflict occurs when processes attempt to use the same resource in incompatible ways.
 
 Example:
-
 Process A updates a file.
-
 Process B also attempts to update the file.
 
 Without synchronization, the file may become corrupted.
@@ -40,20 +38,16 @@ Without synchronization, the file may become corrupted.
 RACE CONDITION
 
 A Race Condition occurs when the result of an operation depends on the timing or order of multiple processes.
-
 It often occurs when shared data is accessed without synchronization.
 
 Example:
-
 Two processors attempt to update the same queue simultaneously.
-
 Both may read outdated information and produce incorrect results.
 
 ------------------------------------------------------------
 READY QUEUE SYNCHRONIZATION PROBLEM
 
 Consider a READY queue containing:
-
 • Job 74
 • Job 75
 • Job 76
@@ -61,7 +55,6 @@ Consider a READY queue containing:
 Two processors select the next job simultaneously.
 
 Steps:
-
 1. Processor 1 reads Job 74.
 2. Processor 2 also reads Job 74.
 3. Processor 1 retrieves Job 74.
