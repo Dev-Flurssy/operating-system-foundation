@@ -1,7 +1,6 @@
 PROCESS COOPERATION
 
 Process Cooperation occurs when two or more processes work together to complete a common task.
-
 Cooperating processes may exchange information or use shared resources.
 
 Examples:
@@ -16,12 +15,10 @@ Cooperation requires communication and synchronization.
 CLASSIC PROCESS COOPERATION PROBLEMS
 
 Two famous process cooperation problems are:
-
 1. Producer-Consumer Problem
 2. Readers-Writers Problem
 
 Both involve shared resources.
-
 Both require synchronization.
 
 Semaphores can be used to solve these problems.
@@ -71,15 +68,11 @@ The consumer retrieves data from the shared buffer.
 BUFFER
 
 A Buffer is a temporary storage area used to hold data while it moves between processes or devices.
-
 It allows producers and consumers to operate at different speeds.
 
 Example:
-
 A CPU produces output faster than a printer can print.
-
 The CPU places output into a buffer.
-
 The printer retrieves the output at its own speed.
 
 ------------------------------------------------------------
@@ -91,17 +84,9 @@ A buffer can have three main conditions.
 2. Partially Filled Buffer
 3. Empty Buffer
 
-FULL BUFFER
-
-Every available position contains data.
-
-PARTIALLY FILLED BUFFER
-
-Some positions contain data.
-
-EMPTY BUFFER
-
-No positions contain data.
+FULL BUFFER: Every available position contains data.
+PARTIALLY FILLED BUFFER: Some positions contain data.
+EMPTY BUFFER: No positions contain data.
 
 ------------------------------------------------------------
 FULL BUFFER PROBLEM
@@ -109,7 +94,6 @@ FULL BUFFER PROBLEM
 The Full Buffer Problem occurs when a producer tries to add data to a buffer that has no free space.
 
 Example:
-
 A buffer can hold three items.
 
 Current buffer:
@@ -118,9 +102,7 @@ Current buffer:
 • Item C
 
 The buffer is full.
-
 The producer attempts to add Item D.
-
 The producer must wait until the consumer removes an item.
 
 ------------------------------------------------------------
@@ -129,13 +111,9 @@ EMPTY BUFFER PROBLEM
 The Empty Buffer Problem occurs when a consumer tries to retrieve data from a buffer containing no items.
 
 Example:
-
 The consumer requests an item.
-
 The buffer is empty.
-
 There is nothing to retrieve.
-
 The consumer must wait until the producer adds data.
 
 ------------------------------------------------------------
@@ -160,17 +138,9 @@ The Producer-Consumer Problem can be solved using three semaphores.
 2. Full
 3. Mutex
 
-EMPTY
-
-Counts available empty positions.
-
-FULL
-
-Counts positions containing data.
-
-MUTEX
-
-Controls exclusive access to shared buffer operations.
+EMPTY: Counts available empty positions.
+FULL: Counts positions containing data.
+MUTEX: Controls exclusive access to shared buffer operations.
 
 ------------------------------------------------------------
 INITIAL SEMAPHORE VALUES
@@ -178,15 +148,11 @@ INITIAL SEMAPHORE VALUES
 Let n be the maximum buffer capacity.
 
 Initial values:
-
 empty = n
-
 full = 0
-
 mutex = 1
 
 Meaning:
-
 empty = n
 All positions are initially empty.
 
@@ -200,7 +166,6 @@ The buffer's protected section is initially available.
 PRODUCER ALGORITHM
 
 The producer follows these steps:
-
 1. Produce an item.
 2. Perform P(empty).
 3. Perform P(mutex).
@@ -209,27 +174,16 @@ The producer follows these steps:
 6. Perform V(full).
 
 Explanation:
-
-P(empty):
-Waits until an empty position exists.
-
-P(mutex):
-Acquires exclusive access to the buffer.
-
-Insert item:
-Stores the produced data.
-
-V(mutex):
-Releases exclusive access.
-
-V(full):
-Signals that another item is available.
+P(empty): Waits until an empty position exists.
+P(mutex): Acquires exclusive access to the buffer.
+Insert item: Stores the produced data.
+V(mutex): Releases exclusive access.
+V(full): Signals that another item is available.
 
 ------------------------------------------------------------
 CONSUMER ALGORITHM
 
 The consumer follows these steps:
-
 1. Perform P(full).
 2. Perform P(mutex).
 3. Remove an item from the buffer.
@@ -238,117 +192,80 @@ The consumer follows these steps:
 6. Consume the item.
 
 Explanation:
-
-P(full):
-Waits until data is available.
-
-P(mutex):
-Acquires exclusive access to the buffer.
-
-Remove item:
-Retrieves data from the buffer.
-
-V(mutex):
-Releases exclusive access.
-
-V(empty):
-Signals that another empty position is available.
-
-Consume item:
-Processes the retrieved data.
+P(full): Waits until data is available.
+P(mutex): Acquires exclusive access to the buffer.
+Remove item: Retrieves data from the buffer.
+V(mutex): Releases exclusive access.
+V(empty): Signals that another empty position is available.
+Consume item: Processes the retrieved data.
 
 ------------------------------------------------------------
 PRODUCER-CONSUMER WORKED EXAMPLE
 
-Assume:
-
-n = 3
+Assume: n = 3
 
 Initial values:
-
 empty = 3
 full = 0
 mutex = 1
 
 STEP 1: Producer adds Item A.
-
 empty = 2
 full = 1
 
 STEP 2: Producer adds Item B.
-
 empty = 1
 full = 2
 
 STEP 3: Producer adds Item C.
-
 empty = 0
 full = 3
-
 The buffer is now full.
 
 STEP 4: Producer attempts to add Item D.
-
 Because empty = 0, the producer waits.
 
 STEP 5: Consumer removes Item A.
-
 empty = 1
 full = 2
 
 STEP 6: Producer can now add Item D.
-
 empty = 0
 full = 3
 
 The buffer is full again.
-
 The values shown are after each completed buffer operation.
 
 ------------------------------------------------------------
 BUFFER SEMAPHORE RELATIONSHIP
 
 Let:
-
 n = Total Buffer Capacity
-
 empty = Number of Empty Positions
-
 full = Number of Filled Positions
 
 When no producer or consumer is in the middle of a buffer operation:
-
 empty + full = n
 
 Example:
-
 n = 5
-
 empty = 2
-
 full = 3
 
-Therefore:
-
-2 + 3 = 5
-
+Therefore: 2 + 3 = 5
 This shows that the buffer contains three items and two empty positions.
 
 ------------------------------------------------------------
 IMPORTANCE OF MUTEX IN PRODUCER-CONSUMER
 
 The Empty and Full semaphores control the number of available buffer positions and items.
-
 The Mutex protects shared buffer operations.
 
 Example:
-
 Producer wants to insert data.
-
 Consumer wants to remove data.
 
 Both may need to update shared buffer information.
-
 Mutex ensures that these updates do not interfere with one another.
 
 ------------------------------------------------------------
@@ -357,14 +274,11 @@ READERS-WRITERS PROBLEM
 The Readers-Writers Problem occurs when multiple processes need to access the same shared data.
 
 Two types of processes are involved:
-
 1. Readers
 2. Writers
 
 Readers only retrieve information.
-
 Writers modify information.
-
 Synchronization ensures that shared data remains consistent.
 
 ------------------------------------------------------------
@@ -379,7 +293,6 @@ Examples:
 • Checking available products
 
 Multiple readers can usually access the same protected data simultaneously.
-
 This is safe when no writer is modifying the data.
 
 ------------------------------------------------------------
@@ -394,20 +307,15 @@ Examples:
 • Editing a shared file
 
 Writers require exclusive access to the protected data.
-
 A writer must not modify the data while other processes are reading or writing it.
 
 ------------------------------------------------------------
 READERS-WRITERS ACCESS RULES
 
 Important rules:
-
 1. Multiple readers may read simultaneously.
-
 2. Only one writer may write at a time.
-
 3. Readers must not read while a writer holds exclusive access.
-
 4. Writers must not write while another writer holds exclusive access.
 
 These rules prevent conflicting access to shared information.
@@ -428,24 +336,19 @@ Writers:
 • Update available seats.
 
 Multiple customers can check seat availability simultaneously.
-
 However, reservation updates must be carefully synchronized.
 
 ------------------------------------------------------------
 WHY WRITERS NEED EXCLUSIVE ACCESS
 
 Suppose an airline has one seat remaining.
-
 Customer A tries to reserve the seat.
-
 Customer B tries to reserve the same seat.
 
 Without synchronization, both processes may read that the seat is available.
-
 Both may attempt to reserve it.
 
 This can cause double booking.
-
 Exclusive writer access prevents conflicting updates.
 
 ------------------------------------------------------------
@@ -483,7 +386,6 @@ WRITER STARVATION
 Writer Starvation occurs when a writer waits indefinitely because readers continuously receive access.
 
 Example:
-
 1. Reader A starts reading.
 2. Writer B requests access.
 3. Reader C arrives and begins reading.
@@ -491,7 +393,6 @@ Example:
 5. More readers continue arriving.
 
 Writer B may never receive access.
-
 This is Writer Starvation.
 
 ------------------------------------------------------------
@@ -517,7 +418,6 @@ READER STARVATION
 Reader Starvation occurs when readers wait indefinitely because writers continuously receive priority.
 
 Example:
-
 1. Writer A requests access.
 2. Reader B requests access.
 3. Writer C arrives.
@@ -525,18 +425,15 @@ Example:
 5. More writers continue arriving.
 
 Reader B may continue waiting indefinitely.
-
 This is Reader Starvation.
 
 ------------------------------------------------------------
 FAIR READERS-WRITERS POLICY
 
 A Fair Readers-Writers Policy attempts to prevent starvation.
-
 It balances access between readers and writers.
 
 In the combination-priority policy described in the textbook:
-
 1. A writer finishes its operation.
 2. Waiting readers are allowed to read.
 3. The admitted group of readers finishes.
@@ -551,43 +448,29 @@ READERS-WRITERS COUNTERS
 The textbook describes four counters used to track readers and writers.
 
 Initial values:
-
 R1 = 0
 R2 = 0
 W1 = 0
 W2 = 0
 
 Definitions:
-
-R1:
-Number of readers that requested access and have not yet released it.
-
-R2:
-Number of readers currently using the resource.
-
-W1:
-Number of writers that requested access and have not yet released it.
-
-W2:
-Number of writers currently using the resource.
+R1: Number of readers that requested access and have not yet released it.
+R2: Number of readers currently using the resource.
+W1: Number of writers that requested access and have not yet released it.
+W2: Number of writers currently using the resource.
 
 ------------------------------------------------------------
 MEANING OF R1 AND R2
 
 R1 tracks readers that have requested the resource but have not yet released it.
-
 R2 tracks readers that are currently reading.
 
 Example:
-
 Three readers requested access.
-
 Two are currently reading.
-
 One is waiting.
 
 R1 = 3
-
 R2 = 2
 
 This assumes none has released the resource yet.
@@ -596,19 +479,14 @@ This assumes none has released the resource yet.
 MEANING OF W1 AND W2
 
 W1 tracks writers that have requested access but have not yet released it.
-
 W2 tracks writers currently writing.
 
 Example:
-
 Three writers requested access.
-
 One is currently writing.
-
 Two are waiting.
 
 W1 = 3
-
 W2 = 1
 
 Only one writer may write at a time.
@@ -619,13 +497,10 @@ CONDITIONS FOR READER ACCESS
 Readers may access the resource when no writer is actively modifying it.
 
 Condition:
-
 W2 = 0
 
 Meaning:
-
 No writer is currently writing.
-
 Multiple readers may then access the shared resource, subject to the scheduling policy.
 
 ------------------------------------------------------------
@@ -634,9 +509,7 @@ CONDITIONS FOR WRITER ACCESS
 A writer can begin when no reader or writer is actively using the protected resource.
 
 Conditions:
-
 R2 = 0
-
 W2 = 0
 
 Meaning:
