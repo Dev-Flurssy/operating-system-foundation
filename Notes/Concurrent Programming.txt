@@ -1,10 +1,7 @@
-------------------------------------------------------------
 CONCURRENT PROGRAMMING
 
 Concurrent Programming allows multiple tasks or parts of a program to make progress during the same period.
-
 In a multiprocessor system, independent instructions can execute simultaneously on different processors.
-
 This can improve processing speed.
 
 Concurrent programming requires:
@@ -24,13 +21,10 @@ Operations may execute:
 • Simultaneously on multiple processors or cores
 
 Example:
-
 A program needs to perform three independent calculations.
 
 Processor 1 calculates A.
-
 Processor 2 calculates B.
-
 Processor 3 calculates C.
 
 All three calculations can execute simultaneously.
@@ -39,11 +33,9 @@ All three calculations can execute simultaneously.
 SERIAL PROCESSING
 
 Serial Processing means executing instructions one after another.
-
 Each operation is performed in sequence.
 
 Example:
-
 Step 1 → Step 2 → Step 3 → Step 4
 
 Characteristics:
@@ -75,14 +67,12 @@ ORDER OF OPERATIONS
 The Order of Operations determines the sequence used to evaluate mathematical expressions.
 
 The standard order is:
-
 1. Parentheses
 2. Exponents
 3. Multiplication and Division
 4. Addition and Subtraction
 
 Multiplication and division have equal precedence.
-
 Addition and subtraction have equal precedence.
 
 Operations with equal precedence are generally evaluated from left to right.
@@ -91,19 +81,14 @@ Operations with equal precedence are generally evaluated from left to right.
 SEQUENTIAL ARITHMETIC EXAMPLE
 
 Consider:
-
 A = 3 * B * C + 4 / (D + E) ** (F - G)
 
 Where:
-
 * means Multiplication
-
 / means Division
-
 ** means Exponentiation
 
 The calculation contains several operations that must be performed in the correct order.
-
 Temporary variables are used to store intermediate results.
 
 ------------------------------------------------------------
@@ -113,26 +98,13 @@ Expression:
 
 A = 3 * B * C + 4 / (D + E) ** (F - G)
 
-Step 1:
-T1 = F - G
-
-Step 2:
-T2 = D + E
-
-Step 3:
-T1 = T2 ** T1
-
-Step 4:
-T2 = 4 / T1
-
-Step 5:
-T1 = 3 * B
-
-Step 6:
-T1 = T1 * C
-
-Step 7:
-A = T1 + T2
+Step 1: T1 = F - G
+Step 2: T2 = D + E
+Step 3: T1 = T2 ** T1
+Step 4: T2 = 4 / T1
+Step 5: T1 = 3 * B
+Step 6: T1 = T1 * C
+Step 7: A = T1 + T2
 
 The expression requires seven sequential steps in the textbook's model.
 
@@ -142,15 +114,11 @@ TEMPORARY VARIABLES
 Temporary Variables store intermediate results during calculations.
 
 Examples:
-
 T1 = 3 * B
-
 T2 = D + E
-
 T3 = F - G
 
 These values can be reused in later calculations.
-
 Temporary variables help break complex expressions into smaller operations.
 
 ------------------------------------------------------------
@@ -159,17 +127,14 @@ PARALLEL ARITHMETIC COMPUTATION
 Independent calculations can execute simultaneously.
 
 Consider:
-
 A = 3 * B * C + 4 / (D + E) ** (F - G)
 
 The following operations are independent:
-
 • 3 * B
 • D + E
 • F - G
 
 They can execute simultaneously on three processors.
-
 Afterward, the program uses their results to perform the remaining calculations.
 
 ------------------------------------------------------------
@@ -190,11 +155,9 @@ Instructions between COBEGIN and COEND may execute simultaneously.
 CONCURRENT COMPUTATION EXAMPLE
 
 Consider the same expression:
-
 A = 3 * B * C + 4 / (D + E) ** (F - G)
 
 Concurrent version:
-
 COBEGIN
     T1 = 3 * B
     T2 = D + E
@@ -213,9 +176,7 @@ The independent calculations are grouped for concurrent execution.
 ------------------------------------------------------------
 CONCURRENT EXECUTION STEPS
 
-STAGE 1
-
-Three processors execute simultaneously.
+STAGE 1: Three processors execute simultaneously.
 
 Processor 1:
 T1 = 3 * B
@@ -223,12 +184,10 @@ T1 = 3 * B
 Processor 2:
 T2 = D + E
 
-Processor 3:
+Processor 3: 
 T3 = F - G
 
-STAGE 2
-
-Two processors execute simultaneously.
+STAGE 2: Two processors execute simultaneously.
 
 Processor 1:
 T4 = T1 * C
@@ -236,16 +195,10 @@ T4 = T1 * C
 Processor 2:
 T5 = T2 ** T3
 
-STAGE 3
-
-Calculate:
-
+STAGE 3: Calculate
 T6 = 4 / T5
 
-STAGE 4
-
-Calculate:
-
+STAGE 4: Calculate
 A = T4 + T6
 
 The textbook's concurrent version uses four execution stages instead of seven sequential steps.
@@ -283,7 +236,6 @@ The performance improvement depends on the structure of the program.
 EXPLICIT PARALLELISM
 
 Explicit Parallelism occurs when the programmer specifies which operations should execute simultaneously.
-
 The programmer identifies independent tasks and defines how they should run concurrently.
 
 Example:
@@ -294,32 +246,23 @@ COBEGIN
 COEND
 
 Both calculations are independent.
-
 Therefore, they can execute simultaneously.
 
 ------------------------------------------------------------
 IMPLICIT PARALLELISM
 
 Implicit Parallelism occurs when the compiler or runtime automatically identifies operations that can execute in parallel.
-
 The programmer does not explicitly identify every parallel operation.
 
 Example:
-
 Y = A + B * C + D
-
 A compiler may identify independent calculations.
 
 It can compute:
-
 T1 = A + D
-
 T2 = B * C
 
-Then:
-
-Y = T1 + T2
-
+Then: Y = T1 + T2
 The first two calculations can execute simultaneously if the required resources are available.
 
 ------------------------------------------------------------
@@ -345,7 +288,6 @@ APPLICATIONS OF CONCURRENT PROGRAMMING
 Concurrent programming is useful for many applications.
 
 The textbook describes four major examples:
-
 1. Array Operations
 2. Matrix Multiplication
 3. Database Searching
@@ -357,11 +299,9 @@ These operations often contain independent tasks that can execute simultaneously
 CASE 1: ARRAY OPERATIONS
 
 An Array is a collection of elements stored under one variable name.
-
 Array operations often involve performing the same calculation on different elements.
 
 Example:
-
 a[j] = b[j] + c[j]
 
 If each calculation is independent, different processors can handle different elements.
@@ -370,7 +310,6 @@ If each calculation is independent, different processors can handle different el
 SEQUENTIAL ARRAY OPERATIONS
 
 Example:
-
 for (j = 1; j <= 3; j++)
     a[j] = b[j] + c[j];
 
@@ -402,18 +341,15 @@ Processor 3:
 a[3] = b[3] + c[3]
 
 All three calculations can execute simultaneously.
-
 This is possible because each calculation works on separate array elements.
 
 ------------------------------------------------------------
 CASE 2: MATRIX MULTIPLICATION
 
 Matrix Multiplication combines two matrices using multiplication and addition.
-
 The resulting matrix contains values calculated from the rows of the first matrix and the columns of the second matrix.
 
 Many independent matrix elements can be calculated simultaneously.
-
 This makes matrix multiplication suitable for parallel processing.
 
 ------------------------------------------------------------
@@ -422,29 +358,25 @@ MATRIX MULTIPLICATION EXAMPLE
 Consider:
 
 Matrix A:
-
 A = [1  2]
     [3  4]
 
 Matrix B:
-
 B = [5  6]
     [7  8]
 
 The result is:
-
 C = A * B
 
-C[1,1] = (1*5) + (2*7) = 19
+C[1, 1] = (1*5) + (2*7) = 19
 
-C[1,2] = (1*6) + (2*8) = 22
+C[1, 2] = (1*6) + (2*8) = 22
 
-C[2,1] = (3*5) + (4*7) = 43
+C[2, 1] = (3*5) + (4*7) = 43
 
-C[2,2] = (3*6) + (4*8) = 50
+C[2, 2] = (3*6) + (4*8) = 50
 
 Final result:
-
 C = [19  22]
     [43  50]
 
@@ -454,17 +386,12 @@ PARALLEL MATRIX MULTIPLICATION
 Different processors can calculate different elements of the resulting matrix.
 
 Example:
-
-Processor 1 calculates C[1,1].
-
-Processor 2 calculates C[1,2].
-
-Processor 3 calculates C[2,1].
-
-Processor 4 calculates C[2,2].
+Processor 1 calculates C[1, 1].
+Processor 2 calculates C[1, 2].
+Processor 3 calculates C[2, 1].
+Processor 4 calculates C[2, 2].
 
 If the calculations are independent, they can execute simultaneously.
-
 This can reduce the total execution time.
 
 ------------------------------------------------------------
@@ -473,19 +400,13 @@ MATRIX MULTIPLICATION SPEED
 Parallel matrix multiplication does not always reduce execution time in direct proportion to the number of processors.
 
 The textbook gives an example:
-
-One processor:
-27 computation steps
-
-Two processors:
-18 computation steps
+One processor: 27 computation steps
+Two processors: 18 computation steps
 
 The reduction is:
-
 27 - 18 = 9 steps
 
 Percentage reduction:
-
 (9 / 27) * 100 = 33.33%
 
 Doubling the processors reduces the steps by approximately one-third in this example.
@@ -514,32 +435,21 @@ Examples:
 • Searching an inventory database
 
 Parallel processing can divide the database into sections.
-
 Each processor searches a different section.
 
 ------------------------------------------------------------
 PARALLEL DATABASE SEARCH
 
 Suppose a database contains 1,000 records.
-
 Four processors are available.
-
 The records can be divided into four sections.
 
-Processor 1:
-Records 1-250
-
-Processor 2:
-Records 251-500
-
-Processor 3:
-Records 501-750
-
-Processor 4:
-Records 751-1000
+Processor 1: Records 1-250
+Processor 2: Records 251-500
+Processor 3: Records 501-750
+Processor 4: Records 751-1000
 
 All processors search simultaneously.
-
 This can reduce the total search time.
 
 ------------------------------------------------------------
@@ -563,31 +473,21 @@ Examples:
 • Alphabetical order
 
 Merging means combining sorted sections into one sorted collection.
-
 Concurrent programming allows different sections of a file to be sorted simultaneously.
 
 ------------------------------------------------------------
 PARALLEL SORTING
 
 Consider:
-
 Data = [8, 3, 6, 1, 7, 2, 5, 4]
 
 Divide the data into two sections.
-
-Processor 1:
-[8, 3, 6, 1]
-
-Processor 2:
-[7, 2, 5, 4]
+Processor 1: [8, 3, 6, 1]
+Processor 2: [7, 2, 5, 4]
 
 Each processor sorts its section.
-
-Processor 1:
-[1, 3, 6, 8]
-
-Processor 2:
-[2, 4, 5, 7]
+Processor 1: [1, 3, 6, 8]
+Processor 2: [2, 4, 5, 7]
 
 Both sorting operations can happen simultaneously.
 
@@ -596,15 +496,9 @@ MERGING SORTED SECTIONS
 
 After sorting, the two sections must be merged.
 
-Section 1:
-[1, 3, 6, 8]
-
-Section 2:
-[2, 4, 5, 7]
-
-Merged result:
-
-[1, 2, 3, 4, 5, 6, 7, 8]
+Section 1: [1, 3, 6, 8]
+Section 2: [2, 4, 5, 7]
+Merged result: [1, 2, 3, 4, 5, 6, 7, 8]
 
 The final collection is completely sorted.
 
