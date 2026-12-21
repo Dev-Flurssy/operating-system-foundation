@@ -1,4 +1,3 @@
-------------------------------------------------------------
 PARALLEL PROCESSING
 
 Parallel Processing is a form of multiprocessing in which two or more processors execute instructions simultaneously.
