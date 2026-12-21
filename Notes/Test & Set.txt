@@ -1,8 +1,6 @@
-------------------------------------------------------------
 TEST-AND-SET (TS)
 
 Test-and-Set is an atomic machine instruction used to control access to shared resources.
-
 It was introduced by IBM for its System 360/370 multiprocessing computers.
 
 Test-and-Set performs two operations together:
@@ -10,7 +8,6 @@ Test-and-Set performs two operations together:
 2. Sets the lock to unavailable.
 
 Both operations happen as one indivisible action.
-
 This prevents two processes from acquiring the same lock simultaneously.
 
 ------------------------------------------------------------
@@ -23,13 +20,10 @@ Lock values:
 • 1 = Busy
 
 When the lock is 0, a process can acquire it.
-
 When the lock is 1, another process already holds it.
 
 Example:
-
 Lock = 0
-
 Process 1 performs Test-and-Set.
 
 The operation:
@@ -42,7 +36,6 @@ The operation:
 TEST-AND-SET EXECUTION
 
 Steps:
-
 1. Process 1 wants to enter a Critical Region.
 2. It executes Test-and-Set.
 3. If the lock is free (0), it acquires the lock.
@@ -60,9 +53,7 @@ TEST-AND-SET WHEN THE LOCK IS BUSY
 If a process attempts to acquire a busy lock, it cannot enter the Critical Region.
 
 Example:
-
 Process 1 has acquired the lock.
-
 Lock = 1
 
 Process 2 executes Test-and-Set.
@@ -78,13 +69,10 @@ This repeated checking is called Busy Waiting.
 BUSY WAITING
 
 Busy Waiting occurs when a process repeatedly checks whether a resource is available.
-
 Instead of blocking, the process continues executing instructions that test the lock.
 
 Example:
-
 Process A holds a lock.
-
 Process B repeatedly checks:
 
 Is the lock free?
@@ -97,7 +85,6 @@ Is the lock free?
 Yes.
 
 Process B can now attempt to acquire the lock.
-
 Busy Waiting wastes CPU time because the process performs no useful work while waiting.
 
 ------------------------------------------------------------
@@ -115,15 +102,11 @@ DISADVANTAGES OF TEST-AND-SET
 Test-and-Set has two major disadvantages.
 
 1. Starvation
-
 Processes may acquire locks in an arbitrary order.
-
 Some processes may repeatedly gain access while others continue waiting.
 
 2. Busy Waiting
-
 Processes repeatedly test the lock while waiting.
-
 This consumes CPU time and other system resources.
 
 ------------------------------------------------------------
@@ -132,33 +115,26 @@ STARVATION IN TEST-AND-SET
 Starvation occurs when a process waits indefinitely because other processes repeatedly receive access to a resource.
 
 Example:
-
 Processes A, B, and C are waiting for a lock.
 
 Process A releases the lock.
-
 Process C acquires it before Process B.
-
 This may happen repeatedly.
 
 Process B continues waiting.
-
 A fair scheduling policy can help prevent starvation.
 
 ------------------------------------------------------------
 WAIT AND SIGNAL
 
 WAIT and SIGNAL are synchronization operations used to coordinate processes without requiring constant busy waiting.
-
 They allow the operating system to block waiting processes and execute other work.
 
 Two operations:
-
 1. WAIT
 2. SIGNAL
 
 WAIT blocks a process when it cannot proceed.
-
 SIGNAL makes a waiting process eligible to continue when the required condition is satisfied.
 
 ------------------------------------------------------------
@@ -167,7 +143,6 @@ WAIT OPERATION
 WAIT is used when a process cannot enter a Critical Region because the required resource is unavailable.
 
 Steps:
-
 1. A process requests access.
 2. The resource is busy.
 3. WAIT blocks the process.
@@ -197,7 +172,6 @@ SIGNAL OPERATION
 SIGNAL is used to release a resource or notify waiting processes that they may proceed.
 
 Steps:
-
 1. A process finishes using a protected resource.
 2. It performs SIGNAL.
 3. The synchronization mechanism checks for waiting processes.
@@ -211,11 +185,9 @@ SIGNAL does not necessarily make the waiting process run immediately.
 WAIT AND SIGNAL EXAMPLE
 
 Process A is using a shared printer.
-
 Process B also wants to use the printer.
 
 Steps:
-
 1. Process A acquires access to the printer.
 2. Process B requests access.
 3. The printer is busy.
@@ -258,15 +230,12 @@ WAIT AND SIGNAL
 SEMAPHORE
 
 A Semaphore is a synchronization variable used to control access to shared resources.
-
 It helps coordinate processes that need to use the same resource.
 
 A semaphore stores a non-negative integer value in the usual blocking semaphore model.
-
 Its value can represent the number of available resource permits.
 
 Two main semaphore operations are:
-
 • P (WAIT)
 • V (SIGNAL)
 
@@ -276,9 +245,7 @@ ORIGIN OF SEMAPHORES
 Semaphores were introduced for process synchronization by Edsger Dijkstra in 1965.
 
 The operations were named:
-
 P = Proberen (to test)
-
 V = Verhogen (to increment)
 
 These operations became fundamental synchronization techniques in operating systems.
@@ -287,19 +254,14 @@ These operations became fundamental synchronization techniques in operating syst
 RAILROAD SEMAPHORE EXAMPLE
 
 A railroad semaphore is a signaling device used to control train movement.
-
 It indicates whether a section of railway track is available.
 
 Two conditions:
-
 1. Track Clear
 2. Track Busy
 
-If the track is clear:
-• The train can proceed.
-
-If the track is busy:
-• The train must wait.
+If the track is clear: The train can proceed.
+If the track is busy: The train must wait.
 
 Operating system semaphores use a similar concept to control access to resources.
 
@@ -328,9 +290,7 @@ P OPERATION (WAIT)
 The P Operation attempts to decrease the semaphore value by 1.
 
 Let s represent a semaphore.
-
 If s > 0:
-
 P(s): s = s - 1
 
 If s = 0:
@@ -339,11 +299,8 @@ If s = 0:
 • The process cannot continue until permission is granted.
 
 Example:
-
 s = 1
-
 Process A performs P(s).
-
 s becomes 0.
 
 Process A can use the protected resource.
@@ -354,23 +311,16 @@ V OPERATION (SIGNAL)
 The V Operation releases a permit or makes it available to a waiting process.
 
 Let s represent a semaphore.
-
 In the simple case without waiting processes:
-
 V(s): s = s + 1
 
 Example:
-
 s = 0
-
 Process A finishes using the resource.
-
 Process A performs V(s).
-
 s becomes 1.
 
 Another process can now acquire the resource.
-
 If another process is already waiting, the permit may be transferred directly to it.
 
 ------------------------------------------------------------
@@ -394,78 +344,56 @@ V OPERATION
 ATOMIC OPERATIONS IN SEMAPHORES
 
 Semaphore operations must be atomic.
-
 This means the operation must be completed without conflicting interference from another process.
 
 Example:
-
 Semaphore = 1
-
 Process A performs P.
-
 Process B also performs P.
 
 Only one process can successfully acquire the available permit.
-
 The other process must wait.
-
 Atomicity prevents both processes from acquiring the same permit.
 
 ------------------------------------------------------------
 BINARY SEMAPHORE
 
 A Binary Semaphore has two possible values:
-
 • 0
 • 1
 
 It can be used to protect a resource that allows only one process at a time.
-
 Values:
-
 1 = Permit available
-
 0 = No permit available
 
 Example:
-
 Semaphore = 1
-
 Process A performs P.
-
 Semaphore becomes 0.
 
 Process B attempts P and blocks.
-
 Process A performs V.
-
 Process B can eventually proceed.
 
 ------------------------------------------------------------
 COUNTING SEMAPHORE
 
 A Counting Semaphore allows multiple permits to be managed.
-
 Its value represents the number of available permits.
 
 Example:
-
 A system has three printers.
-
 Semaphore = 3
-
 Process A performs P.
 
 Semaphore = 2
-
 Process B performs P.
 
 Semaphore = 1
-
 Process C performs P.
 
 Semaphore = 0
-
 Process D attempts P and must wait.
 
 When a printer is released, Process D can eventually proceed.
@@ -474,21 +402,14 @@ When a printer is released, Process D can eventually proceed.
 MUTEX
 
 Mutex stands for MUTual EXclusion.
-
 A Mutex is a synchronization mechanism that ensures only one process or thread owns a particular lock at a time.
-
 It protects critical sections from conflicting access.
 
 Example:
-
 Process A acquires the mutex.
-
 Process B tries to acquire it.
-
 Process B must wait.
-
 Process A releases the mutex.
-
 Process B can acquire it.
 
 ------------------------------------------------------------
@@ -496,26 +417,14 @@ MUTUAL EXCLUSION USING A SEMAPHORE
 
 A Binary Semaphore can be used to enforce Mutual Exclusion.
 
-Initial value:
-
-mutex = 1
-
-Before entering the Critical Region:
-
-P(mutex)
-
-After leaving the Critical Region:
-
-V(mutex)
+Initial value: mutex = 1
+Before entering the Critical Region: P(mutex)
+After leaving the Critical Region: V(mutex)
 
 Example:
-
 Process A performs P(mutex).
-
 mutex becomes 0.
-
 Process B cannot enter.
-
 Process A performs V(mutex).
 
 The permit becomes available again.
@@ -524,20 +433,15 @@ The permit becomes available again.
 SEMAPHORE EXAMPLE WITH FOUR PROCESSES
 
 Consider four processes:
-
 • P1
 • P2
 • P3
 • P4
 
-Initial semaphore:
-
-s = 1
-
+Initial semaphore:s = 1
 Only one process can enter the Critical Region at a time.
 
 Steps:
-
 1. P1 performs WAIT and enters.
 2. The semaphore becomes 0.
 3. P1 finishes and performs SIGNAL.
@@ -550,9 +454,7 @@ Steps:
 10. P4 enters and completes its work.
 11. P4 releases the permit.
 
-Final semaphore:
-
-s = 1
+Final semaphore: s = 1
 
 ------------------------------------------------------------
 SEMAPHORE PROCESS SELECTION
@@ -565,7 +467,6 @@ Possible policies:
 • Other scheduling policies
 
 A semaphore does not automatically guarantee that the longest-waiting process will be selected.
-
 Without a fair policy, starvation may occur.
 
 ------------------------------------------------------------
