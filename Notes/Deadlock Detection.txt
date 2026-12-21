@@ -17,7 +17,8 @@ If a deadlock is detected, the operating system must take action to recover.
 ------------------------------------------------------------
 WHEN DEADLOCK DETECTION OCCURS
 
-Unlike Deadlock Avoidance, which checks resource requests before granting them, Deadlock Detection can be performed periodically or when necessary.
+Unlike Deadlock Avoidance, which checks resource requests before granting them, 
+Deadlock Detection can be performed periodically or when necessary.
 
 Examples:
 • Every hour.
