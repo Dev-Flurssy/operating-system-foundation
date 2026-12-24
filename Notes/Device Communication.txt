@@ -1,8 +1,6 @@
-------------------------------------------------------------
 COMMUNICATION AMONG DEVICES
 
 Communication Among Devices refers to how the CPU, I/O channels, control units, and peripheral devices exchange information.
-
 The Device Manager coordinates these components to ensure that I/O operations are performed efficiently.
 
 The system must:
@@ -16,18 +14,9 @@ The system must:
 PROBLEMS IN DEVICE COMMUNICATION
 
 The Device Manager must solve three major problems.
-
-1. Device Availability
-
-It must identify which components are busy and which are free.
-
-2. Heavy I/O Traffic
-
-It must handle many I/O requests arriving at the same time.
-
-3. Speed Differences
-
-It must manage the difference between the fast CPU and slower I/O devices.
+1. Device Availability: It must identify which components are busy and which are free.
+2. Heavy I/O Traffic: It must handle many I/O requests arriving at the same time.
+3. Speed Differences: It must manage the difference between the fast CPU and slower I/O devices.
 
 ------------------------------------------------------------
 SOLUTIONS TO DEVICE COMMUNICATION PROBLEMS
@@ -49,7 +38,6 @@ INDEPENDENT I/O OPERATIONS
 Components of the I/O subsystem can sometimes complete operations independently.
 
 Example:
-
 1. A disk begins writing data.
 2. The controller manages the operation.
 3. The CPU executes another process.
@@ -62,11 +50,9 @@ This allows CPU processing and I/O operations to overlap.
 CHANNEL STATUS WORD (CSW)
 
 The Channel Status Word is a data structure used in traditional channel-based I/O systems.
-
 It contains information about the status of an I/O channel and its operations.
 
 The textbook describes a three-bit status flag representing:
-
 • Channel
 • Control Unit
 • Device
@@ -79,13 +65,10 @@ STATUS FLAGS
 A Status Flag is a value used to indicate the current condition of a hardware component.
 
 In the textbook's simplified model:
-
 0 = Free
-
 1 = Busy
 
 Example:
-
 Channel = 0
 Control Unit = 1
 Device = 0
@@ -102,7 +85,6 @@ The requested I/O path cannot be used until the required components become avail
 POLLING
 
 Polling is a technique in which the CPU repeatedly checks the status of a device or channel.
-
 The CPU checks a status flag to determine whether an operation has completed.
 
 Example:
@@ -140,7 +122,6 @@ If polling occurs too infrequently:
 INTERRUPTS
 
 An Interrupt is a signal that causes the CPU to temporarily stop its current execution and handle an event.
-
 In I/O systems, interrupts can notify the CPU when an operation has completed or requires attention.
 
 Example:
@@ -169,7 +150,6 @@ Responsibilities:
 HOW INTERRUPTS WORK
 
 Steps:
-
 1. A device generates an interrupt.
 2. The CPU recognizes the interrupt.
 3. The CPU saves the necessary execution state.
@@ -199,17 +179,14 @@ INTERRUPTS
 INTERRUPT PRIORITY
 
 Interrupt Priority determines which interrupts should receive attention first.
-
 Some interrupts are more urgent than others.
 
 Example:
-
 • High-Priority Interrupt
 • Medium-Priority Interrupt
 • Low-Priority Interrupt
 
 A higher-priority interrupt may interrupt the handling of a lower-priority interrupt.
-
 The exact behavior depends on the operating system and hardware.
 
 ------------------------------------------------------------
@@ -226,19 +203,16 @@ Characteristics:
 ------------------------------------------------------------
 DIRECT MEMORY ACCESS (DMA)
 
-DMA stands for Direct Memory Access.
-
-DMA is a technique that allows a device controller to transfer data directly between an I/O device and main memory without requiring the CPU to move every byte.
+DMA is a technique that allows a device controller to transfer data directly 
+between an I/O device and main memory without requiring the CPU to move every byte.
 
 The CPU initiates the operation.
-
 The DMA controller manages the data transfer.
 
 ------------------------------------------------------------
 HOW DMA WORKS
 
 Steps:
-
 1. CPU prepares an I/O request.
 2. CPU sends transfer information to the DMA controller.
 3. DMA controller begins the transfer.
@@ -260,18 +234,9 @@ The CPU provides information such as:
 OPERATION TYPE
 
 READ or WRITE.
-
-DEVICE NUMBER
-
-Identifies the required device.
-
-MEMORY ADDRESS
-
-Identifies where data will be read from or written to.
-
-AMOUNT OF DATA
-
-Specifies how many bytes or words must be transferred.
+DEVICE NUMBER: Identifies the required device.
+MEMORY ADDRESS: Identifies where data will be read from or written to.
+AMOUNT OF DATA: Specifies how many bytes or words must be transferred.
 
 ------------------------------------------------------------
 ADVANTAGES OF DMA
@@ -313,20 +278,15 @@ SYSTEM BUS CONTENTION
 Bus Contention occurs when multiple components attempt to use the same communication bus.
 
 Example:
-
 CPU wants to access memory.
-
 DMA controller also wants to access memory.
-
 Both require access to shared communication resources.
-
 The system must coordinate their requests.
 
 ------------------------------------------------------------
 BUFFERING
 
 Buffering is the use of temporary storage areas to hold data during transfer.
-
 Buffers help manage speed differences between the CPU and I/O devices.
 
 Buffers may exist in:
@@ -338,7 +298,6 @@ Buffers may exist in:
 WHY BUFFERING IS IMPORTANT
 
 The CPU processes data much faster than many I/O devices.
-
 Without buffering, the CPU might have to wait frequently for data transfers.
 
 Buffering allows:
@@ -353,11 +312,8 @@ INPUT BUFFERING
 Input Buffering temporarily stores data received from an input device.
 
 Example:
-
 A disk reads data into a buffer.
-
 The CPU retrieves the data when needed.
-
 The device and CPU do not need to operate at exactly the same speed.
 
 ------------------------------------------------------------
@@ -366,63 +322,47 @@ OUTPUT BUFFERING
 Output Buffering temporarily stores data waiting to be sent to an output device.
 
 Example:
-
 A program generates data for printing.
-
 The data is stored in a buffer.
-
 The printer retrieves the data at its own speed.
 
 ------------------------------------------------------------
 BLOCKED RECORD BUFFERING
 
 A physical record may contain several logical records.
-
 When the physical record is read into memory, its logical records can be accessed from the buffer.
 
 Example:
-
 One block contains five logical records.
-
 A single physical READ loads the entire block.
-
 The application can then retrieve the five logical records from memory.
 
 ------------------------------------------------------------
 DOUBLE BUFFERING
 
 Double Buffering uses two buffers to overlap data transfer and processing.
-
 While one buffer is being processed, the other buffer is being filled.
-
 This reduces waiting time.
 
 ------------------------------------------------------------
 HOW DOUBLE BUFFERING WORKS
 
 Assume two buffers:
-
 Buffer 1
 Buffer 2
 
 STEP 1
-
 The CPU processes data from Buffer 1.
-
 The I/O device fills Buffer 2.
 
 STEP 2
-
 Buffer 2 becomes full.
-
 The CPU begins processing Buffer 2.
 
 STEP 3
-
 The I/O device refills Buffer 1.
 
 STEP 4
-
 The process continues by alternating between the buffers.
 
 ------------------------------------------------------------
@@ -454,7 +394,6 @@ DOUBLE BUFFERING
 CIRCULAR BUFFER
 
 A Circular Buffer is a fixed-size buffer in which the end connects logically to the beginning.
-
 When the last position is reached, the next position is the first position.
 
 It is commonly used for:
@@ -478,7 +417,6 @@ Each performs a different function.
 I/O TRAFFIC CONTROLLER
 
 The I/O Traffic Controller monitors the availability of devices, control units, and channels.
-
 Its main responsibilities are:
 
 1. Determine whether a path is available.
@@ -493,11 +431,8 @@ I/O Path Selection determines which communication route should be used for an I/
 Example:
 
 A disk can be accessed through two controllers.
-
 Controller A is busy.
-
 Controller B is available.
-
 The traffic controller selects the available path through Controller B.
 
 ------------------------------------------------------------
@@ -506,7 +441,6 @@ I/O CONTROL BLOCKS
 The I/O Traffic Controller maintains information about the components of the I/O subsystem.
 
 The textbook describes three control blocks:
-
 1. Channel Control Block
 2. Control Unit Control Block
 3. Device Control Block
@@ -553,24 +487,18 @@ I/O WAITING QUEUES
 An I/O Waiting Queue contains processes waiting for access to an I/O resource.
 
 Example:
-
 Process A requests Disk 1.
-
 Disk 1 is busy.
-
 Process A enters a waiting queue.
-
 When an appropriate path becomes available, the system selects an eligible waiting process.
 
 ------------------------------------------------------------
 PROCESS CONTROL BLOCK IN I/O
 
 PCB stands for Process Control Block.
-
 When a process must wait for an I/O resource, the operating system records its waiting state.
 
 The process may be linked to an I/O waiting queue.
-
 When the requested operation can proceed, the process can be handled according to the scheduling policy.
 
 ------------------------------------------------------------
@@ -620,13 +548,10 @@ NONPREEMPTIVE I/O REQUESTS
 Nonpreemptive I/O Scheduling means that an active I/O operation is normally allowed to finish before another request takes its place.
 
 Example:
-
 Disk begins processing Request A.
-
 Request B arrives with higher priority.
 
 Request A completes before Request B begins.
-
 Some systems support interruption or reordering at specific stages.
 
 ------------------------------------------------------------
