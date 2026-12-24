@@ -1,3 +1,126 @@
+PHYSICAL STORAGE ALLOCATION
+
+Physical Storage Allocation determines where file data is placed on a storage device.
+
+The File Manager works with the Device Manager to allocate and retrieve storage blocks.
+
+The textbook introduces:
+
+1. Contiguous Storage
+2. Noncontiguous Storage
+3. Indexed Storage
+
+------------------------------------------------------------
+CONTIGUOUS STORAGE
+
+Contiguous Storage stores a file in consecutive storage locations.
+
+Example:
+
+File A occupies:
+
+Block 1
+Block 2
+Block 3
+Block 4
+
+All blocks are next to one another.
+
+------------------------------------------------------------
+ADVANTAGES OF CONTIGUOUS STORAGE
+
+• Simple allocation
+• Easy file location
+• Efficient sequential access
+• Fast direct access
+• Minimal location information required
+
+------------------------------------------------------------
+DISADVANTAGES OF CONTIGUOUS STORAGE
+
+• Difficult file expansion
+• External fragmentation
+• May require moving files
+• Free space may be divided into small sections
+• Compaction may be necessary
+
+------------------------------------------------------------
+FILE EXPANSION PROBLEM
+
+A file stored contiguously needs adjacent free space to grow.
+
+Example:
+
+File A:
+Blocks 1-4
+
+File B:
+Blocks 5-8
+
+File A needs two more blocks.
+
+However, File B occupies the next available positions.
+
+File A may need to be moved to a larger free area.
+
+------------------------------------------------------------
+FRAGMENTATION
+
+Fragmentation occurs when available storage space becomes divided into smaller pieces.
+
+External Fragmentation means free space exists but is separated into nonadjacent areas.
+
+Example:
+
+Free Block
+File A
+Free Block
+File B
+Free Block
+
+The total free space may be sufficient, but it is not contiguous.
+
+------------------------------------------------------------
+COMPACTION
+
+Compaction is the process of moving stored data to combine scattered free space into larger contiguous areas.
+
+Example:
+
+Before:
+
+File A | Free | File B | Free | File C
+
+After:
+
+File A | File B | File C | Free | Free
+
+Compaction can improve contiguous free-space availability.
+
+------------------------------------------------------------
+DISADVANTAGES OF COMPACTION
+
+• Requires data movement
+• Consumes processing time
+• Can interrupt file access
+• May require additional temporary resources
+• Adds storage management overhead
+
+------------------------------------------------------------
+FREE SPACE MANAGEMENT
+
+Free Space Management tracks unused storage locations.
+
+The File Manager must know which blocks are available for new files or file expansion.
+
+Common techniques include:
+• Free-Space Lists
+• Bitmaps
+• Extent Tracking
+
+------------------------------------------------------------
+
+
 ------------------------------------------------------------
 NONCONTIGUOUS STORAGE
 
@@ -775,901 +898,7 @@ INDEXED SEQUENTIAL ACCESS
 • Suitable for mixed workloads.
 
 ------------------------------------------------------------
-LEVELS OF FILE MANAGEMENT SYSTEM
 
-The textbook describes several modules that work together to manage file operations.
-
-1. Basic File System
-2. Access Control Verification Module
-3. Logical File System
-4. Physical File System
-5. Device Interface Module
-6. Device Manager
-
-Each module performs a specific function.
-
-------------------------------------------------------------
-FILE MANAGEMENT HIERARCHY
-
-The textbook's simplified hierarchy is:
-
-Basic File System
-        ↓
-Access Control Verification
-        ↓
-Logical File System
-        ↓
-Physical File System
-        ↓
-Device Interface Module
-        ↓
-Device Manager
-        ↓
-Storage Device
-
-Information passes through the modules to complete a file operation.
-
-------------------------------------------------------------
-BASIC FILE SYSTEM
-
-The Basic File System receives and coordinates file requests.
-
-Responsibilities:
-• Process file commands
-• Access file information
-• Coordinate file operations
-• Pass requests to other modules
-
-------------------------------------------------------------
-ACCESS CONTROL VERIFICATION MODULE
-
-The Access Control Verification Module checks whether a user or process has permission to access a file.
-
-It determines whether operations such as reading, writing, or executing are allowed.
-
-If permission is denied, the operation is rejected.
-
-------------------------------------------------------------
-LOGICAL FILE SYSTEM
-
-The Logical File System handles logical file information.
-
-Responsibilities:
-• Manage logical record positions
-• Interpret record numbers
-• Calculate byte addresses
-• Coordinate logical file access
-
-------------------------------------------------------------
-PHYSICAL FILE SYSTEM
-
-The Physical File System determines where requested data is stored physically.
-
-Responsibilities:
-• Locate storage blocks
-• Translate logical locations
-• Manage physical storage information
-• Coordinate block access
-
-------------------------------------------------------------
-DEVICE INTERFACE MODULE
-
-The Device Interface Module connects file-system operations with device-specific operations.
-
-Responsibilities:
-• Translate storage requests
-• Communicate with device drivers
-• Identify device locations
-• Coordinate physical I/O operations
-
-------------------------------------------------------------
-DEVICE MANAGER
-
-The Device Manager controls the hardware devices used to store and retrieve files.
-
-Responsibilities:
-• Manage storage devices
-• Schedule I/O operations
-• Allocate device resources
-• Handle device requests
-• Coordinate data transfers
-
-------------------------------------------------------------
-FILE READ OPERATION
-
-Example Command:
-
-READ RECORD 7 FROM FILE CLASSES INTO STUDENT
-
-Meaning:
-
-CLASSES = File containing the records
-
-7 = Requested Record Number
-
-STUDENT = Memory location where the record will be stored
-
-The file is assumed to have already been opened.
-
-------------------------------------------------------------
-STEPS IN FILE READ OPERATION
-
-1. Basic File System receives the READ request.
-
-2. Access Control Module checks permissions.
-
-3. Logical File System calculates the record's byte address.
-
-4. Physical File System determines the storage block.
-
-5. Device Interface Module identifies the device location.
-
-6. Device Manager performs the I/O operation.
-
-7. Data is transferred into memory.
-
-8. The operation reports completion.
-
-------------------------------------------------------------
-LOGICAL BYTE ADDRESS CALCULATION
-
-For fixed-length records:
-
-CBA = (RN - 1) * RL
-
-Example:
-
-Record Number = 7
-
-Record Length = 50 bytes
-
-Calculation:
-
-CBA = (7 - 1) * 50
-
-CBA = 6 * 50
-
-Answer:
-
-CBA = 300 bytes
-
-------------------------------------------------------------
-PHYSICAL BLOCK NUMBER
-
-The Physical Block Number identifies the block containing the requested data.
-
-For a file beginning at a block boundary:
-
-Relative Block Number = floor(CBA / Block Size)
-
-Where:
-
-floor means to keep only the whole-number part.
-
-The relative block number is then mapped to the actual physical storage location.
-
-------------------------------------------------------------
-BLOCK NUMBER EXAMPLE
-
-Given:
-
-CBA = 300 bytes
-
-Block Size = 128 bytes
-
-Formula:
-
-Relative Block Number = floor(CBA / Block Size)
-
-Calculation:
-
-300 / 128 = 2.34375
-
-Keep the whole-number part:
-
-Relative Block Number = 2
-
-The requested byte is in relative Block 2.
-
-------------------------------------------------------------
-OFFSET
-
-An Offset is the position of data within a storage block.
-
-Formula:
-
-Offset = CBA % Block Size
-
-Where:
-
-% means remainder.
-
-Example:
-
-CBA = 300
-
-Block Size = 128
-
-Calculation:
-
-300 % 128 = 44
-
-Answer:
-
-Offset = 44 bytes
-
-------------------------------------------------------------
-BLOCK NUMBER AND OFFSET EXAMPLE
-
-Given:
-
-CBA = 300 bytes
-
-Block Size = 128 bytes
-
-STEP 1: Calculate Block Number.
-
-300 / 128 = 2 remainder 44
-
-Relative Block Number = 2
-
-STEP 2: Calculate Offset.
-
-Offset = 44
-
-Answer:
-
-The requested data begins at Byte 44 inside relative Block 2.
-
-------------------------------------------------------------
-FILE SYSTEM VERIFICATION
-
-The File Manager performs checks at different stages.
-
-1. File Existence Check
-2. Access Permission Check
-3. File Boundary Check
-4. Device Availability Check
-
-These checks help prevent invalid file operations.
-
-------------------------------------------------------------
-FILE EXISTENCE CHECK
-
-The system checks whether the requested file exists.
-
-Example:
-
-A user requests:
-
-OPEN Student.txt
-
-If the file does not exist, the system returns an error.
-
-------------------------------------------------------------
-ACCESS PERMISSION CHECK
-
-The system checks whether the user is allowed to perform the requested operation.
-
-Example:
-
-A user requests WRITE access.
-
-The file allows only READ access.
-
-The system rejects the WRITE request.
-
-------------------------------------------------------------
-FILE BOUNDARY CHECK
-
-The system checks whether the requested record or byte position is valid.
-
-Example:
-
-A file contains 10 records.
-
-A user requests Record 15.
-
-The requested record is outside the file's valid range.
-
-------------------------------------------------------------
-DEVICE AVAILABILITY CHECK
-
-The system verifies that the required storage device exists and can be accessed.
-
-Example:
-
-A file is stored on a removable USB drive.
-
-The USB drive has been disconnected.
-
-The requested operation cannot proceed normally.
-
-------------------------------------------------------------
-FILE ACCESS CONTROL
-
-File Access Control determines who can access files and what operations they can perform.
-
-Its purpose is to protect:
-• Confidentiality
-• Integrity
-• Availability
-
-------------------------------------------------------------
-FILE ACCESS RIGHTS
-
-The textbook describes four basic access rights.
-
-R = READ
-
-W = WRITE
-
-E = EXECUTE
-
-D = DELETE
-
-A user may receive one or several permissions.
-
-------------------------------------------------------------
-READ ACCESS
-
-READ permission allows a user to retrieve file contents.
-
-Example:
-
-A student can open and read lecture notes.
-
-The student cannot necessarily modify the file.
-
-------------------------------------------------------------
-WRITE ACCESS
-
-WRITE permission allows a user to modify file contents.
-
-Example:
-
-A user can update a document.
-
-The exact operations permitted depend on the file system.
-
-------------------------------------------------------------
-EXECUTE ACCESS
-
-EXECUTE permission allows a user to run an executable file or program.
-
-Example:
-
-A user has permission to execute a script.
-
-------------------------------------------------------------
-DELETE ACCESS
-
-DELETE permission allows a user to remove a file.
-
-The rules for deletion depend on the operating system and directory permissions.
-
-------------------------------------------------------------
-ACCESS CONTROL MATRIX
-
-An Access Control Matrix represents permissions for users and files.
-
-Each row represents a file.
-
-Each column represents a user.
-
-Each intersection contains the permissions granted to that user for that file.
-
-------------------------------------------------------------
-ACCESS CONTROL MATRIX EXAMPLE
-
-Suppose:
-
-User 1 has all permissions for File A.
-
-User 2 can only read File A.
-
-User 3 cannot access File A.
-
-Permissions:
-
-User 1 = RWED
-
-User 2 = R---
-
-User 3 = ----
-
-The matrix records these permissions.
-
-------------------------------------------------------------
-BINARY ACCESS CODES
-
-Access permissions can be represented using binary digits.
-
-1 = Permission Allowed
-
-0 = Permission Denied
-
-Permission Order:
-
-R W E D
-
-Example:
-
-R-E-
-
-Binary:
-
-1 0 1 0
-
-Result:
-
-1010
-
-------------------------------------------------------------
-ACCESS CODE EXAMPLES
-
-RWED = 1111
-
-R-E- = 1010
-
-R--- = 1000
-
--W-- = 0100
-
---E- = 0010
-
----D = 0001
-
----- = 0000
-
-------------------------------------------------------------
-ADVANTAGES OF ACCESS CONTROL MATRIX
-
-• Simple to understand
-• Clearly shows permissions
-• Easy to check user-file relationships
-• Suitable for small systems
-
-------------------------------------------------------------
-DISADVANTAGES OF ACCESS CONTROL MATRIX
-
-• Requires large storage space
-• Many entries may be empty
-• Difficult to manage with many users and files
-• Can become inefficient in large systems
-
-------------------------------------------------------------
-ACCESS CONTROL LIST (ACL)
-
-An Access Control List stores permissions associated with a file or resource.
-
-It identifies which users or groups can access the file.
-
-Example:
-
-File A:
-
-User 1 = RWED
-
-User 2 = R-E-
-
-User 3 = R---
-
-Other Users = No Access
-
-------------------------------------------------------------
-ADVANTAGES OF ACCESS CONTROL LISTS
-
-• Requires less space than a full matrix in many systems
-• Stores permissions for relevant users
-• Supports user and group permissions
-• Easy to inspect access to a particular file
-
-------------------------------------------------------------
-DISADVANTAGES OF ACCESS CONTROL LISTS
-
-• Large lists may become difficult to manage
-• Permission changes require maintenance
-• Checking one user's permissions across many files may be inconvenient
-
-------------------------------------------------------------
-USER ACCESS CATEGORIES
-
-The textbook describes four access categories.
-
-1. SYSTEM
-2. OWNER
-3. GROUP
-4. WORLD
-
-------------------------------------------------------------
-SYSTEM ACCESS
-
-SYSTEM refers to privileged operating system accounts or administrators.
-
-These accounts may have extensive permissions required for system management.
-
-However, actual privileges depend on the operating system.
-
-------------------------------------------------------------
-OWNER ACCESS
-
-OWNER identifies the user associated with a file.
-
-The owner may have permission to:
-• Read
-• Modify
-• Execute
-• Manage access rights
-
-The exact permissions depend on the file system.
-
-------------------------------------------------------------
-GROUP ACCESS
-
-GROUP represents users who belong to a particular group.
-
-Example:
-
-A university creates a group called AI_STUDENTS.
-
-Members may be allowed to read shared lecture notes.
-
-------------------------------------------------------------
-WORLD ACCESS
-
-WORLD refers to users outside the specifically named users or groups.
-
-It is often called Others.
-
-Example:
-
-A public document may allow WORLD read access.
-
-------------------------------------------------------------
-CAPABILITY LIST
-
-A Capability List organizes access information by user or process.
-
-It identifies the resources that the user can access and the permitted operations.
-
-Example:
-
-User 1:
-
-File A = RWED
-
-File B = R---
-
-File C = R-E-
-
-------------------------------------------------------------
-ACCESS CONTROL LIST VS CAPABILITY LIST
-
-ACCESS CONTROL LIST
-
-• Organized around resources.
-• Shows who can access a file.
-• Useful for checking permissions on one file.
-
-CAPABILITY LIST
-
-• Organized around users or processes.
-• Shows which resources can be accessed.
-• Useful for identifying a user's available resources.
-
-------------------------------------------------------------
-ACCESS CONTROL MATRIX VS ACL VS CAPABILITY LIST
-
-ACCESS CONTROL MATRIX
-
-• Rows represent files.
-• Columns represent users.
-• Stores permission combinations.
-• Can require large storage space.
-
-ACCESS CONTROL LIST
-
-• Organized by file.
-• Lists authorized users and permissions.
-• Common in file systems.
-
-CAPABILITY LIST
-
-• Organized by user or process.
-• Lists accessible resources and rights.
-• Supports capability-based security.
-
-------------------------------------------------------------
-FILE SHARING
-
-File Sharing allows multiple users or processes to access the same file.
-
-Benefits:
-• Saves storage space
-• Reduces duplicate files
-• Supports collaboration
-• Allows shared information
-• Can reduce repeated I/O operations
-
-------------------------------------------------------------
-RISKS OF FILE SHARING
-
-• Unauthorized access
-• Accidental modification
-• Conflicting updates
-• Data corruption
-• Security problems
-
-Access control and synchronization help protect shared files.
-
-------------------------------------------------------------
-DATA COMPRESSION
-
-Data Compression reduces the amount of storage space required to represent information.
-
-Compression uses algorithms to encode data more efficiently.
-
-Two main types:
-
-1. Lossless Compression
-2. Lossy Compression
-
-------------------------------------------------------------
-LOSSLESS COMPRESSION
-
-Lossless Compression reduces file size without permanently removing information.
-
-The original data can be reconstructed exactly.
-
-Examples:
-• ZIP
-• PNG
-• Lossless Text Compression
-
-Suitable for:
-• Text Files
-• Program Files
-• Database Records
-• Documents requiring exact recovery
-
-------------------------------------------------------------
-LOSSY COMPRESSION
-
-Lossy Compression reduces file size by permanently removing some information.
-
-The original file cannot be reconstructed exactly.
-
-Examples:
-• JPEG
-• MP3
-• Many MPEG-based media formats
-
-Suitable for:
-• Images
-• Audio
-• Video
-
-------------------------------------------------------------
-LOSSLESS VS LOSSY COMPRESSION
-
-LOSSLESS
-
-• Preserves all original information.
-• Fully reversible.
-• Suitable for text and programs.
-• Often produces less compression than lossy methods for media.
-
-LOSSY
-
-• Permanently removes some information.
-• Not exactly reversible.
-• Suitable for images, audio, and video.
-• Can achieve greater compression.
-
-------------------------------------------------------------
-TEXT COMPRESSION
-
-Text Compression reduces the storage required for text information.
-
-The textbook describes three methods.
-
-1. Repeated Character Compression
-2. Repeated Term Compression
-3. Front-End Compression
-
-------------------------------------------------------------
-REPEATED CHARACTER COMPRESSION
-
-Repeated Character Compression replaces long sequences of repeated characters with shorter representations.
-
-Example:
-
-Original:
-
-ADAMS followed by 10 blank spaces
-
-Compressed:
-
-ADAMSb10
-
-Where:
-
-b10 represents ten blank spaces.
-
-------------------------------------------------------------
-REPEATED ZERO COMPRESSION
-
-Repeated zeros can be represented using a special symbol and count.
-
-Example:
-
-Original:
-
-300000000
-
-Compressed:
-
-3#8
-
-Meaning:
-
-3 followed by eight zeros.
-
-------------------------------------------------------------
-REPEATED TERM COMPRESSION
-
-Repeated Term Compression replaces frequently used words with shorter codes.
-
-Example:
-
-Common database terms:
-
-Student
-Course
-Teacher
-Department
-
-Each term may be assigned a shorter code.
-
-The decompression system uses a dictionary to restore the original terms.
-
-------------------------------------------------------------
-FRONT-END COMPRESSION
-
-Front-End Compression stores the common beginning of consecutive strings only once.
-
-It is useful when records are sorted alphabetically.
-
-Each new entry stores:
-• Number of characters shared with the previous entry
-• Remaining unique characters
-
-------------------------------------------------------------
-FRONT-END COMPRESSION EXAMPLE
-
-Original:
-
-Smith, Betty
-
-Smith, Donald
-
-Smith, Gino
-
-Compressed:
-
-Smith, Betty
-
-7Donald
-
-7Gino
-
-Explanation:
-
-"Smith, " contains seven characters.
-
-The second entry reuses those seven characters and adds "Donald".
-
-The third entry reuses the same seven-character prefix and adds "Gino".
-
-------------------------------------------------------------
-FRONT-END COMPRESSION WORKED EXAMPLE
-
-Previous Entry:
-
-Smithberger, John
-
-New Entry:
-
-Smithbren, Ali
-
-Common Prefix:
-
-Smithb
-
-Number of Shared Characters:
-
-6
-
-Remaining Characters:
-
-ren, Ali
-
-Compressed Entry:
-
-6ren, Ali
-
-------------------------------------------------------------
-ADVANTAGES OF TEXT COMPRESSION
-
-• Reduces storage requirements
-• Reduces repeated information
-• Can improve data transfer efficiency
-• Supports efficient storage of large text collections
-
-------------------------------------------------------------
-DISADVANTAGES OF TEXT COMPRESSION
-
-• Requires compression processing
-• Requires decompression processing
-• Adds software complexity
-• May increase CPU usage
-• Some compressed data cannot be accessed directly without additional structures
-
-------------------------------------------------------------
-COMPRESSION TRADE-OFF
-
-Compression reduces storage space but requires additional processing.
-
-Trade-off:
-
-Less Storage Space
-
-More Compression and Decompression Work
-
-The best compression method depends on the type of data and performance requirements.
-
-------------------------------------------------------------
-JPEG
-
-JPEG is a commonly used image compression format.
-
-It typically uses lossy compression.
-
-Characteristics:
-• Reduces image file size
-• Suitable for photographs
-• Can remove some image information
-• Higher compression may reduce image quality
-
-------------------------------------------------------------
-MPEG
-
-MPEG refers to a family of standards for encoding and compressing digital media.
-
-It is commonly associated with:
-• Video Compression
-• Audio Compression
-• Multimedia Encoding
-
-Many MPEG-based formats use lossy compression.
-
-------------------------------------------------------------
-FILE MANAGEMENT CONCLUSION
-
-The File Manager controls the creation, storage, access, modification, and deletion of files.
-
-It must support:
-• Different File Organizations
-• Different Storage Allocation Methods
-• Different Record Structures
-• Different Access Methods
-• File Protection
-• Data Compression
-
-Efficient file management requires cooperation between the File Manager and Device Manager.
-
-------------------------------------------------------------
 KEY EXAM POINTS
 
 • Noncontiguous Storage allows files to occupy separate disk locations.
