@@ -1,0 +1,708 @@
+DIRECT ACCESS STORAGE DEVICES (DASD)
+
+DASD stands for Direct Access Storage Device.
+
+A DASD allows data to be read or written at a specific storage location.
+
+The textbook identifies three categories:
+
+1. Magnetic Disks
+2. Optical Discs
+3. Flash Memory
+
+------------------------------------------------------------
+MAGNETIC DISKS
+
+Magnetic Disks store data using magnetic recording surfaces.
+
+Examples:
+• Hard Disk Drives
+• Traditional Magnetic Disk Systems
+
+Data is organized into tracks and sectors.
+
+Two traditional magnetic disk configurations are:
+
+1. Fixed-Head Disks
+2. Movable-Head Disks
+
+------------------------------------------------------------
+FIXED-HEAD MAGNETIC DISK
+
+A Fixed-Head Magnetic Disk has read/write heads permanently positioned over individual tracks.
+
+The heads do not need to move between tracks.
+
+Characteristics:
+• Very fast track access
+• No mechanical seek movement between tracks
+• Requires many read/write heads
+• Expensive to manufacture
+• Less storage-efficient than movable-head designs
+
+------------------------------------------------------------
+ADVANTAGES OF FIXED-HEAD DISKS
+
+• Fast access to tracks
+• No head movement between tracks
+• Reduced mechanical positioning delays
+• Suitable for specialized high-speed applications
+
+------------------------------------------------------------
+DISADVANTAGES OF FIXED-HEAD DISKS
+
+• High manufacturing cost
+• Requires many read/write heads
+• More complex hardware
+• Lower storage density in traditional designs
+
+------------------------------------------------------------
+MOVABLE-HEAD MAGNETIC DISK
+
+A Movable-Head Magnetic Disk uses read/write heads that move across disk surfaces.
+
+A hard disk drive is a common example.
+
+Characteristics:
+• Uses rotating magnetic platters
+• Read/write heads move between tracks
+• Stores data in tracks and sectors
+• Supports direct access
+• Provides high storage capacity
+
+------------------------------------------------------------
+DISK PLATTER
+
+A Platter is a circular disk coated with magnetic material.
+
+It stores data on its recording surfaces.
+
+A hard disk may contain:
+• One platter
+• Multiple platters
+
+Multiple platters can be stacked together.
+
+------------------------------------------------------------
+DISK PACK
+
+A Disk Pack is a collection of magnetic platters mounted on a common spindle.
+
+Characteristics:
+• Multiple platters
+• Multiple recording surfaces
+• Read/write heads
+• Common rotating spindle
+
+The platters rotate together.
+
+------------------------------------------------------------
+READ/WRITE HEAD
+
+A Read/Write Head is a component used to read data from or write data to a storage surface.
+
+READ OPERATION
+
+Retrieves stored data.
+
+WRITE OPERATION
+
+Records data onto the storage medium.
+
+In a hard disk, the head operates extremely close to the rotating platter surface.
+
+------------------------------------------------------------
+DISK TRACK
+
+A Track is a circular path on a magnetic disk where data is stored.
+
+Tracks are arranged as concentric circles.
+
+In the textbook's traditional disk model:
+
+Track 0 = Outermost Track
+
+Higher-numbered tracks are closer to the center.
+
+------------------------------------------------------------
+DISK SECTOR
+
+A Sector is a subdivision of a disk track.
+
+It represents a unit of addressable storage.
+
+A track contains multiple sectors.
+
+Data is stored and retrieved through these sectors.
+
+------------------------------------------------------------
+DISK CYLINDER
+
+A Cylinder is a collection of tracks located at the same radial position on different recording surfaces.
+
+Example:
+
+Track 10 on Surface 1
+
+Track 10 on Surface 2
+
+Track 10 on Surface 3
+
+Together, these tracks form Cylinder 10.
+
+------------------------------------------------------------
+WHY CYLINDERS ARE IMPORTANT
+
+In traditional disk packs, the read/write heads move together.
+
+When the heads are positioned at a particular track number, they can access corresponding tracks on different surfaces.
+
+This reduces the need for repeated head movement.
+
+------------------------------------------------------------
+DISK ADDRESSING
+
+Traditional magnetic disk addressing uses three pieces of information:
+
+1. Cylinder Number
+2. Head or Surface Number
+3. Sector Number
+
+This is called CHS Addressing.
+
+CHS = Cylinder, Head, Sector
+
+------------------------------------------------------------
+CYLINDER NUMBER
+
+The Cylinder Number identifies the radial track position.
+
+It tells the disk mechanism where the read/write heads should be positioned.
+
+Example:
+
+Cylinder = 20
+
+The heads move to the track position corresponding to Cylinder 20.
+
+------------------------------------------------------------
+HEAD OR SURFACE NUMBER
+
+The Head Number identifies the recording surface to access.
+
+Example:
+
+Cylinder = 20
+
+Head = 2
+
+The system selects the appropriate head for Surface 2 at Cylinder 20.
+
+------------------------------------------------------------
+SECTOR NUMBER
+
+The Sector Number identifies the required sector on the selected track.
+
+Example:
+
+Cylinder = 20
+
+Head = 2
+
+Sector = 5
+
+The system locates Sector 5 on the selected surface and cylinder.
+
+------------------------------------------------------------
+CHS ADDRESSING EXAMPLE
+
+Given:
+
+Cylinder = 12
+
+Head = 1
+
+Sector = 8
+
+The disk system:
+
+1. Positions the heads at Cylinder 12.
+2. Selects Head 1.
+3. Waits for Sector 8 to rotate into position.
+4. Reads or writes the requested data.
+
+Modern storage systems commonly use Logical Block Addressing instead of exposing physical CHS locations.
+
+------------------------------------------------------------
+OPTICAL DISC STORAGE
+
+Optical Disc Storage uses laser technology to read and sometimes write data.
+
+Examples:
+• Compact Disc (CD)
+• Digital Versatile Disc (DVD)
+• Blu-ray Disc
+
+Optical discs store information along tracks that are read using laser light.
+
+------------------------------------------------------------
+MAGNETIC DISK VS OPTICAL DISC
+
+MAGNETIC DISK
+
+• Uses magnetic recording.
+• Typically contains concentric tracks.
+• Uses magnetic read/write heads.
+• Commonly found in hard disk drives.
+
+OPTICAL DISC
+
+• Uses laser technology.
+• Typically contains a spiral data track.
+• Uses optical reading mechanisms.
+• Examples include CDs, DVDs, and Blu-ray discs.
+
+------------------------------------------------------------
+CONSTANT ANGULAR VELOCITY (CAV)
+
+Constant Angular Velocity means a disk rotates at a constant number of revolutions per minute.
+
+The rotational speed remains constant.
+
+Traditional hard disk drives use CAV.
+
+Example:
+
+A disk rotates at 7200 RPM.
+
+The rotational speed remains approximately 7200 revolutions per minute.
+
+------------------------------------------------------------
+CONSTANT LINEAR VELOCITY (CLV)
+
+Constant Linear Velocity means the rotational speed changes to maintain a relatively constant linear speed of the track passing the read head.
+
+The disc spins:
+• Faster near the center
+• Slower near the outer edge
+
+Traditional optical disc systems commonly use CLV.
+
+------------------------------------------------------------
+CAV VS CLV
+
+CONSTANT ANGULAR VELOCITY
+
+• Constant rotational speed
+• Measured in RPM
+• Common in magnetic hard disks
+• Linear speed varies with distance from the center
+
+CONSTANT LINEAR VELOCITY
+
+• Rotational speed changes
+• Maintains approximately constant linear speed
+• Used in traditional optical disc systems
+• Spins faster near the center
+
+------------------------------------------------------------
+OPTICAL DISC PERFORMANCE
+
+Three important performance characteristics are:
+
+1. Data Transfer Rate
+2. Average Access Time
+3. Cache Size
+
+Each affects how quickly data can be retrieved.
+
+------------------------------------------------------------
+DATA TRANSFER RATE
+
+Data Transfer Rate measures how much data can be transferred per second.
+
+It is commonly measured in:
+
+• Bytes per second
+• Megabytes per second
+• Gigabytes per second
+
+A higher transfer rate allows more data to be transferred in less time.
+
+------------------------------------------------------------
+SUSTAINED DATA TRANSFER RATE
+
+Sustained Data Transfer Rate is the rate at which data can be transferred continuously.
+
+It is important for:
+• Video Playback
+• Audio Playback
+• Large File Transfers
+• Sequential Data Reading
+
+A sufficient sustained transfer rate helps prevent interruptions during continuous playback.
+
+------------------------------------------------------------
+AVERAGE ACCESS TIME
+
+Average Access Time measures the average time required to locate and begin accessing requested data.
+
+It is commonly measured in milliseconds.
+
+A lower access time means faster access.
+
+It is especially important when retrieving data from different locations.
+
+------------------------------------------------------------
+CACHE SIZE
+
+Cache Size is the amount of temporary storage available for frequently or recently accessed data.
+
+A cache stores data so that it can be retrieved quickly without repeatedly accessing the slower storage medium.
+
+Benefits:
+• Faster repeated access
+• Reduced device operations
+• Improved perceived performance
+
+------------------------------------------------------------
+READ-AHEAD CACHE
+
+Read-Ahead Cache is a technique that loads data before it is explicitly requested.
+
+The system predicts which data may be needed next.
+
+Example:
+
+A user is reading an electronic book.
+
+While the current page is displayed, the system loads upcoming data into the cache.
+
+This can reduce waiting time.
+
+------------------------------------------------------------
+TYPES OF OPTICAL DISCS
+
+Three common optical disc technologies are:
+
+1. CD
+2. DVD
+3. Blu-ray
+
+They differ in:
+• Storage Capacity
+• Laser Technology
+• Data Density
+• Recording Methods
+• Supported Formats
+
+------------------------------------------------------------
+COMPACT DISC (CD)
+
+CD stands for Compact Disc.
+
+It is an optical storage medium used for audio and digital data.
+
+Characteristics:
+• Uses laser technology
+• Stores data along a spiral track
+• Commonly uses an infrared laser
+• Lower capacity than DVDs and Blu-ray discs
+
+------------------------------------------------------------
+DIGITAL VERSATILE DISC (DVD)
+
+DVD stands for Digital Versatile Disc.
+
+DVDs provide greater storage capacity than CDs.
+
+Characteristics:
+• Uses red laser technology
+• Stores data more densely than CDs
+• Supports multiple recording layers
+• Commonly used for video and data storage
+
+------------------------------------------------------------
+BLU-RAY DISC
+
+Blu-ray is an optical storage technology designed for high-capacity data storage.
+
+It uses a blue-violet laser.
+
+Characteristics:
+• Higher data density
+• Smaller recording features
+• Supports multiple layers
+• Suitable for high-definition video
+• Larger storage capacity than standard CDs and DVDs
+
+------------------------------------------------------------
+LASER TECHNOLOGY
+
+Optical discs use lasers to read or record data.
+
+Different disc technologies use different laser wavelengths.
+
+Examples:
+
+CD:
+Approximately 780 nm infrared laser
+
+DVD:
+Approximately 650 nm red laser
+
+Blu-ray:
+Approximately 405 nm blue-violet laser
+
+Shorter wavelengths help support smaller recording features and higher data density.
+
+------------------------------------------------------------
+PITS AND LANDS
+
+Pits and Lands are physical features used to encode information on pressed optical discs.
+
+PIT
+
+A small indentation in the recording surface.
+
+LAND
+
+A relatively flat area between pits.
+
+The optical drive detects changes in reflected light to recover encoded data.
+
+Note:
+
+Pits and lands do not universally correspond directly to individual binary 0s and 1s.
+
+------------------------------------------------------------
+HOW OPTICAL DISCS ARE READ
+
+Steps:
+
+1. A laser beam is directed toward the disc.
+2. Light interacts with the recording surface.
+3. Reflected light reaches a photodetector.
+4. The photodetector converts light variations into electrical signals.
+5. The drive decodes the signals into digital data.
+
+------------------------------------------------------------
+PHOTODETECTOR
+
+A Photodetector is a component that detects light and converts it into an electrical signal.
+
+In an optical disc drive, it detects variations in reflected laser light.
+
+These variations are used to recover stored information.
+
+------------------------------------------------------------
+CD-R
+
+CD-R stands for Compact Disc Recordable.
+
+It allows data to be recorded onto the disc.
+
+Characteristics:
+• Data can be recorded.
+• Recorded information is not normally erasable.
+• Uses a recording layer that changes when exposed to a writing laser.
+• Suitable for permanent recording of files.
+
+------------------------------------------------------------
+CD-RW
+
+CD-RW stands for Compact Disc Rewritable.
+
+It allows data to be written, erased, and rewritten.
+
+Characteristics:
+• Reusable recording medium
+• Uses phase-change technology
+• Supports multiple recording cycles
+• More flexible than CD-R
+
+------------------------------------------------------------
+CD-R VS CD-RW
+
+CD-R
+
+• Recordable
+• Not normally erasable
+• Suitable for permanent recording
+• Uses a write-once recording layer
+
+CD-RW
+
+• Rewritable
+• Data can be erased
+• Supports repeated recording
+• Uses phase-change technology
+
+------------------------------------------------------------
+PHASE-CHANGE TECHNOLOGY
+
+Phase-Change Technology is used in rewritable optical discs.
+
+It changes the physical state of a recording material using laser energy.
+
+Two important states:
+
+1. Amorphous
+2. Crystalline
+
+These states have different optical properties.
+
+------------------------------------------------------------
+AMORPHOUS STATE
+
+The Amorphous State is a less-ordered arrangement of atoms in the recording material.
+
+Characteristics:
+• Lower reflectivity in the described recording system
+• Created using controlled laser heating and cooling
+• Used to represent recorded information
+
+------------------------------------------------------------
+CRYSTALLINE STATE
+
+The Crystalline State has a more ordered atomic structure.
+
+Characteristics:
+• Higher reflectivity in the described recording system
+• Can be restored using controlled heating
+• Allows data to be rewritten
+
+------------------------------------------------------------
+HOW CD-RW RECORDING WORKS
+
+Steps:
+
+1. The drive directs laser energy onto the recording layer.
+2. The material changes between amorphous and crystalline states.
+3. The states produce different reflectivity levels.
+4. The drive detects these differences when reading.
+5. Controlled heating allows the recorded pattern to be changed.
+
+------------------------------------------------------------
+DVD STORAGE CAPACITY
+
+DVDs store more data than CDs because they use smaller recording features and tighter track spacing.
+
+Typical capacities:
+
+Single-Layer DVD:
+Approximately 4.7 GB
+
+Dual-Layer DVD:
+Approximately 8.5 GB
+
+Dual-layer discs store information in two recording layers.
+
+------------------------------------------------------------
+BLU-RAY TECHNOLOGY
+
+Blu-ray uses a blue-violet laser with a wavelength of approximately 405 nm.
+
+The shorter wavelength supports smaller recording features.
+
+This allows more data to fit on the disc.
+
+Blu-ray technology also supports multiple recording layers.
+
+------------------------------------------------------------
+BLU-RAY STORAGE CAPACITY
+
+Common Blu-ray capacities:
+
+Single-Layer Blu-ray:
+25 GB
+
+Dual-Layer Blu-ray:
+50 GB
+
+Higher-capacity Blu-ray formats also exist.
+
+------------------------------------------------------------
+BLU-RAY FORMATS
+
+Three common Blu-ray formats are:
+
+1. BD-ROM
+2. BD-R
+3. BD-RE
+
+------------------------------------------------------------
+BD-ROM
+
+BD-ROM stands for Blu-ray Disc Read-Only Memory.
+
+Characteristics:
+• Data is prerecorded.
+• Intended for reading.
+• Cannot normally be rewritten by the user.
+
+Examples:
+• Commercial Movies
+• Games
+• Published Software
+
+------------------------------------------------------------
+BD-R
+
+BD-R stands for Blu-ray Disc Recordable.
+
+Characteristics:
+• Allows data recording
+• Designed for write-once use
+• Recorded data is not normally erasable
+
+------------------------------------------------------------
+BD-RE
+
+BD-RE stands for Blu-ray Disc Rewritable.
+
+Characteristics:
+• Allows data recording
+• Supports erasing data
+• Supports rewriting
+• Suitable for reusable storage
+
+------------------------------------------------------------
+CD VS DVD VS BLU-RAY
+
+CD
+
+• Laser: Approximately 780 nm
+• Typical Capacity: 700 MB
+• Lower storage density
+
+DVD
+
+• Laser: Approximately 650 nm
+• Typical Capacity: 4.7 GB
+• Dual-Layer Capacity: 8.5 GB
+
+BLU-RAY
+
+• Laser: Approximately 405 nm
+• Typical Capacity: 25 GB
+• Dual-Layer Capacity: 50 GB
+
+------------------------------------------------------------
+ADVANTAGES OF OPTICAL STORAGE
+
+• Portable storage medium
+• Suitable for distributing software and media
+• Available in read-only and recordable formats
+• Does not require continuous electrical power to retain data
+• Useful for offline storage and distribution
+
+------------------------------------------------------------
+DISADVANTAGES OF OPTICAL STORAGE
+
+• Slower access than many modern solid-state devices
+• Limited capacity compared with large hard drives
+• Discs may be scratched or damaged
+• Requires a compatible optical drive
+• Some formats cannot be rewritten
+
