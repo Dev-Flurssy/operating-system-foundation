@@ -1,0 +1,820 @@
+FILE ORGANIZATION
+
+File Organization describes how records are logically arranged within a file.
+
+The textbook identifies three main methods:
+
+1. Sequential Organization
+2. Direct Organization
+3. Indexed Sequential Organization
+
+Each method affects how records are stored and retrieved.
+
+------------------------------------------------------------
+RECORD FORMAT
+
+Record Format describes the structure and size of records within a file.
+
+Two main types:
+
+1. Fixed-Length Records
+2. Variable-Length Records
+
+Records may also be:
+• Blocked
+• Unblocked
+
+------------------------------------------------------------
+FIXED-LENGTH RECORDS
+
+Fixed-Length Records have the same predefined size.
+
+Example:
+
+Every student record occupies 100 bytes.
+
+Characteristics:
+• Easy to locate
+• Supports direct access
+• Simple record management
+• May waste storage space
+• May truncate data if fields are too small
+
+------------------------------------------------------------
+ADVANTAGES OF FIXED-LENGTH RECORDS
+
+• Simple record structure
+• Easy direct access
+• Predictable storage requirements
+• Faster calculation of record positions
+
+------------------------------------------------------------
+DISADVANTAGES OF FIXED-LENGTH RECORDS
+
+1. Wasted Space
+
+Unused space remains when data is shorter than the allocated record size.
+
+2. Truncation
+
+Data may be cut off when it exceeds the allocated field size.
+
+------------------------------------------------------------
+VARIABLE-LENGTH RECORDS
+
+Variable-Length Records can occupy different amounts of storage.
+
+Their size depends on the data stored.
+
+Example:
+
+Record 1 = 50 bytes
+
+Record 2 = 100 bytes
+
+Record 3 = 75 bytes
+
+Characteristics:
+• Flexible record sizes
+• Less unused space
+• Supports different data lengths
+• More difficult direct positioning
+
+------------------------------------------------------------
+ADVANTAGES OF VARIABLE-LENGTH RECORDS
+
+• Flexible storage
+• Less unused record space
+• Supports different data sizes
+• Avoids fixed-field truncation when sufficient space is allocated
+
+------------------------------------------------------------
+DISADVANTAGES OF VARIABLE-LENGTH RECORDS
+
+• More complex record management
+• Direct access may require indexes
+• Record boundaries must be identified
+• Additional metadata may be needed
+
+------------------------------------------------------------
+FIXED-LENGTH VS VARIABLE-LENGTH RECORDS
+
+FIXED-LENGTH
+
+• Same size for every record
+• Easy direct access
+• Simple management
+• May waste storage
+• May truncate oversized data
+
+VARIABLE-LENGTH
+
+• Different record sizes
+• Flexible storage
+• More complex access
+• Requires record boundary information
+• Often suitable for sequential or indexed access
+
+------------------------------------------------------------
+BLOCKED RECORDS
+
+Blocked Records are multiple logical records grouped into one physical storage block.
+
+Example:
+
+Block 1:
+R1, R2, R3, R4
+
+Block 2:
+R5, R6, R7, R8
+
+Blocking can reduce the number of physical I/O operations.
+
+------------------------------------------------------------
+UNBLOCKED RECORDS
+
+Unblocked Records are stored without grouping multiple logical records into one larger application-level block.
+
+Example:
+
+R1 | R2 | R3 | R4
+
+Each record is handled separately in the textbook's model.
+
+------------------------------------------------------------
+FIGURE 8.8: RECORD FORMATS
+
+The figure shows five record formats.
+
+(a) Unblocked Fixed-Length Records
+
+(b) Blocked Fixed-Length Records
+
+(c) Unblocked Variable-Length Records with Length Fields
+
+(d) Unblocked Variable-Length Records with Delimiters
+
+(e) Blocked Variable-Length Records
+
+------------------------------------------------------------
+FIGURE 8.8(a): UNBLOCKED FIXED-LENGTH
+
+Records have equal sizes.
+
+Example:
+
+R1 | R2 | R3 | R4 | R5
+
+Each record occupies the same amount of storage.
+
+No application-level grouping into larger blocks is shown.
+
+------------------------------------------------------------
+FIGURE 8.8(b): BLOCKED FIXED-LENGTH
+
+Multiple fixed-length records are grouped into blocks.
+
+Example:
+
+Block 1:
+R1, R2, R3, R4, R5
+
+Block 2:
+R6, R7, R8, R9, R10
+
+Block information may include:
+• Block Identifier
+• Number of Records
+
+------------------------------------------------------------
+FIGURE 8.8(c): VARIABLE-LENGTH WITH LENGTH FIELD
+
+Each record is preceded by information indicating its length.
+
+Example:
+
+Length = 5
+Record = HELLO
+
+Length = 3
+Record = CAT
+
+The length field tells the system how many bytes belong to the record.
+
+------------------------------------------------------------
+FIGURE 8.8(d): VARIABLE-LENGTH WITH DELIMITER
+
+A Delimiter is a special character or sequence used to separate records.
+
+Example:
+
+HELLO#CAT#DOG#
+
+Here:
+
+# = Record Delimiter
+
+The system identifies the end of each record by detecting the delimiter.
+
+------------------------------------------------------------
+FIGURE 8.8(e): BLOCKED VARIABLE-LENGTH
+
+Multiple variable-length records are grouped into a physical block.
+
+The block may contain:
+• Block Identifier
+• Block Size
+• Number of Records
+• Individual Record Lengths
+• Record Data
+
+This allows records of different sizes to be stored together.
+
+------------------------------------------------------------
+RECORD LENGTH FIELD
+
+A Record Length Field stores the size of a record.
+
+Example:
+
+Record Length = 8
+
+Record Data = COMPUTER
+
+The system reads the length first.
+
+It then knows how much data belongs to the record.
+
+------------------------------------------------------------
+DELIMITER
+
+A Delimiter is a character or sequence used to separate data items or records.
+
+Examples:
+• Comma
+• Semicolon
+• Newline
+• Special Marker
+
+Example:
+
+Apple,Orange,Banana
+
+The comma separates the data values.
+
+------------------------------------------------------------
+PHYSICAL FILE ORGANIZATION
+
+Physical File Organization describes how records are arranged on a storage medium.
+
+The textbook identifies:
+
+1. Sequential Organization
+2. Direct Organization
+3. Indexed Sequential Organization
+
+The best choice depends on how the file will be used.
+
+------------------------------------------------------------
+FACTORS AFFECTING FILE ORGANIZATION
+
+Four important factors are:
+
+1. Data Volatility
+2. File Activity
+3. File Size
+4. Response Time
+
+------------------------------------------------------------
+DATA VOLATILITY
+
+Data Volatility refers to how frequently records are added, deleted, or modified.
+
+HIGH VOLATILITY
+
+Records change frequently.
+
+LOW VOLATILITY
+
+Records rarely change.
+
+Example:
+
+A live inventory file may have high volatility.
+
+An archived historical file may have low volatility.
+
+------------------------------------------------------------
+FILE ACTIVITY
+
+File Activity refers to the percentage of records processed during a particular operation or run.
+
+Example:
+
+Total Records = 1000
+
+Records Processed = 200
+
+Formula:
+
+File Activity = (Records Processed / Total Records) * 100
+
+Calculation:
+
+(200 / 1000) * 100 = 20%
+
+Answer:
+
+File Activity = 20%
+
+------------------------------------------------------------
+FILE SIZE
+
+File Size is the amount of data contained in a file.
+
+Large files may require more efficient indexing and storage methods.
+
+Small files may be easier to manage using simpler structures.
+
+------------------------------------------------------------
+RESPONSE TIME
+
+Response Time is the time between requesting an operation and receiving its result.
+
+Example:
+
+A user searches for a customer record.
+
+The system returns the result after 2 seconds.
+
+Response Time = 2 seconds
+
+------------------------------------------------------------
+SEQUENTIAL FILE ORGANIZATION
+
+Sequential File Organization stores records in a logical sequence.
+
+Records are commonly processed one after another.
+
+Example:
+
+Record 1 → Record 2 → Record 3 → Record 4
+
+To find a record using a linear search, the system checks records in sequence.
+
+------------------------------------------------------------
+ADVANTAGES OF SEQUENTIAL ORGANIZATION
+
+• Simple to implement
+• Easy to maintain for sequential processing
+• Efficient when most records are processed
+• Suitable for batch operations
+
+------------------------------------------------------------
+DISADVANTAGES OF SEQUENTIAL ORGANIZATION
+
+• Slow random searching
+• Insertions may require reorganizing records
+• Deletions may require updates
+• Maintaining sorted order can be expensive
+
+------------------------------------------------------------
+SORTED SEQUENTIAL FILE
+
+A Sorted Sequential File stores records in order according to a key field.
+
+Example:
+
+Student IDs:
+
+1001
+1002
+1003
+1004
+
+The records are arranged according to Student ID.
+
+------------------------------------------------------------
+KEY FIELD
+
+A Key Field is a field used to identify or organize records.
+
+Example:
+
+Student Record:
+
+Student ID = 1001
+
+Name = Bisola
+
+Department = AI
+
+Student ID can be used as the key field.
+
+A unique key identifies one record.
+
+------------------------------------------------------------
+SEQUENTIAL SEARCH
+
+Sequential Search checks records one after another until the required record is found.
+
+Example:
+
+Records:
+
+10, 20, 30, 40, 50
+
+Search for 40.
+
+Steps:
+
+1. Check 10.
+2. Check 20.
+3. Check 30.
+4. Check 40.
+5. Record found.
+
+------------------------------------------------------------
+DIRECT FILE ORGANIZATION
+
+Direct File Organization allows records to be accessed without searching sequentially from the beginning.
+
+It is also called Random File Organization in the textbook.
+
+Records are located using calculated addresses or other direct-access mechanisms.
+
+------------------------------------------------------------
+ADVANTAGES OF DIRECT ORGANIZATION
+
+• Fast access to individual records
+• Supports random access
+• Efficient record updates
+• Suitable for interactive applications
+• Does not require searching every preceding record
+
+------------------------------------------------------------
+DISADVANTAGES OF DIRECT ORGANIZATION
+
+• Requires address calculation or mapping
+• Collisions may occur with hashing
+• Overflow management may be necessary
+• Reorganization may be required
+
+------------------------------------------------------------
+HASHING
+
+Hashing is a technique that transforms a key into a value used to locate stored information.
+
+A Hash Function calculates a hash value from the key.
+
+Example:
+
+Student ID = 1234
+
+Hash Function:
+
+h(key) = key % 10
+
+Calculation:
+
+1234 % 10 = 4
+
+The record is assigned to Bucket 4.
+
+------------------------------------------------------------
+HASH FUNCTION
+
+A Hash Function converts a key into a hash value.
+
+Example:
+
+h(key) = key % 10
+
+Where:
+
+key = Record Identifier
+
+% = Remainder Operator
+
+Example:
+
+key = 27
+
+27 % 10 = 7
+
+Hash Value = 7
+
+------------------------------------------------------------
+HASH COLLISION
+
+A Hash Collision occurs when two different keys produce the same hash value.
+
+Example:
+
+Hash Function:
+
+h(key) = key % 10
+
+Key 1 = 27
+
+27 % 10 = 7
+
+Key 2 = 37
+
+37 % 10 = 7
+
+Both keys map to Bucket 7.
+
+This is a Collision.
+
+------------------------------------------------------------
+COLLISION HANDLING
+
+Collision Handling determines how records are stored when multiple keys produce the same hash location.
+
+Common methods include:
+• Separate Chaining
+• Open Addressing
+• Overflow Areas
+
+The textbook focuses on overflow storage.
+
+------------------------------------------------------------
+OVERFLOW AREA
+
+An Overflow Area is additional storage used when records cannot be placed in their intended location.
+
+Example:
+
+Bucket 7 already contains a record.
+
+Another record maps to Bucket 7.
+
+The additional record is stored in an overflow area.
+
+The system maintains information needed to retrieve it.
+
+------------------------------------------------------------
+DISADVANTAGES OF OVERFLOW AREAS
+
+• Additional storage is required.
+• Searching may become slower.
+• More records may accumulate in overflow.
+• File reorganization may eventually be necessary.
+
+------------------------------------------------------------
+FILE REORGANIZATION
+
+File Reorganization rearranges stored records to improve efficiency.
+
+It may be required when:
+• Overflow areas become too large
+• Storage becomes fragmented
+• Record retrieval slows down
+• File structures become inefficient
+
+------------------------------------------------------------
+INDEXED SEQUENTIAL ORGANIZATION
+
+Indexed Sequential Organization combines sequential record ordering with index-based access.
+
+It allows:
+• Sequential Processing
+• Faster Direct Searching
+• Organized Record Storage
+
+The textbook describes ISAM as an example.
+
+------------------------------------------------------------
+ISAM
+
+ISAM stands for Indexed Sequential Access Method.
+
+It organizes records sequentially while maintaining an index.
+
+The index helps locate the block containing a requested record.
+
+------------------------------------------------------------
+INDEX FILE
+
+An Index File contains entries that help locate records in a data file.
+
+It may store:
+• Key Values
+• Block Addresses
+• Record Location Information
+
+The index acts as a guide to the stored data.
+
+------------------------------------------------------------
+HOW INDEXED SEQUENTIAL ACCESS WORKS
+
+Steps:
+
+1. A user requests a record.
+2. The system searches the index.
+3. The index identifies the appropriate data block.
+4. The system accesses that block.
+5. The requested record is located.
+
+------------------------------------------------------------
+INDEXED SEQUENTIAL EXAMPLE
+
+Suppose records are organized into blocks.
+
+Block 1:
+1001, 1002, 1003
+
+Block 2:
+1004, 1005, 1006
+
+Block 3:
+1007, 1008, 1009
+
+Index:
+
+1003 → Block 1
+
+1006 → Block 2
+
+1009 → Block 3
+
+To find Record 1005:
+
+1. Search the index.
+2. Identify Block 2.
+3. Access Block 2.
+4. Locate Record 1005.
+
+------------------------------------------------------------
+INDEXED SEQUENTIAL OVERFLOW
+
+Indexed Sequential Files may use overflow areas for newly inserted records.
+
+These areas allow records to be added without immediately reorganizing the entire file.
+
+However, excessive overflow records can slow retrieval.
+
+------------------------------------------------------------
+ADVANTAGES OF INDEXED SEQUENTIAL ORGANIZATION
+
+• Supports sequential access
+• Supports indexed searching
+• Faster retrieval of selected records
+• Suitable for files with both sequential and random access needs
+
+------------------------------------------------------------
+DISADVANTAGES OF INDEXED SEQUENTIAL ORGANIZATION
+
+• Requires additional index storage
+• More complex than sequential files
+• Overflow areas may develop
+• Index maintenance adds overhead
+• Periodic reorganization may be necessary
+
+------------------------------------------------------------
+SEQUENTIAL VS DIRECT VS INDEXED SEQUENTIAL
+
+SEQUENTIAL
+
+• Records processed in order
+• Simple organization
+• Slow random searching
+• Suitable for batch processing
+
+DIRECT
+
+• Records accessed using calculated locations
+• Fast individual retrieval
+• Hash collisions may occur
+• Suitable for interactive applications
+
+INDEXED SEQUENTIAL
+
+• Uses an index
+• Supports sequential and direct-style access
+• Requires index maintenance
+• Suitable for mixed workloads
+
+------------------------------------------------------------
+PHYSICAL STORAGE ALLOCATION
+
+Physical Storage Allocation determines where file data is placed on a storage device.
+
+The File Manager works with the Device Manager to allocate and retrieve storage blocks.
+
+The textbook introduces:
+
+1. Contiguous Storage
+2. Noncontiguous Storage
+3. Indexed Storage
+
+------------------------------------------------------------
+CONTIGUOUS STORAGE
+
+Contiguous Storage stores a file in consecutive storage locations.
+
+Example:
+
+File A occupies:
+
+Block 1
+Block 2
+Block 3
+Block 4
+
+All blocks are next to one another.
+
+------------------------------------------------------------
+ADVANTAGES OF CONTIGUOUS STORAGE
+
+• Simple allocation
+• Easy file location
+• Efficient sequential access
+• Fast direct access
+• Minimal location information required
+
+------------------------------------------------------------
+DISADVANTAGES OF CONTIGUOUS STORAGE
+
+• Difficult file expansion
+• External fragmentation
+• May require moving files
+• Free space may be divided into small sections
+• Compaction may be necessary
+
+------------------------------------------------------------
+FILE EXPANSION PROBLEM
+
+A file stored contiguously needs adjacent free space to grow.
+
+Example:
+
+File A:
+Blocks 1-4
+
+File B:
+Blocks 5-8
+
+File A needs two more blocks.
+
+However, File B occupies the next available positions.
+
+File A may need to be moved to a larger free area.
+
+------------------------------------------------------------
+FRAGMENTATION
+
+Fragmentation occurs when available storage space becomes divided into smaller pieces.
+
+External Fragmentation means free space exists but is separated into nonadjacent areas.
+
+Example:
+
+Free Block
+File A
+Free Block
+File B
+Free Block
+
+The total free space may be sufficient, but it is not contiguous.
+
+------------------------------------------------------------
+COMPACTION
+
+Compaction is the process of moving stored data to combine scattered free space into larger contiguous areas.
+
+Example:
+
+Before:
+
+File A | Free | File B | Free | File C
+
+After:
+
+File A | File B | File C | Free | Free
+
+Compaction can improve contiguous free-space availability.
+
+------------------------------------------------------------
+DISADVANTAGES OF COMPACTION
+
+• Requires data movement
+• Consumes processing time
+• Can interrupt file access
+• May require additional temporary resources
+• Adds storage management overhead
+
+------------------------------------------------------------
+FREE SPACE MANAGEMENT
+
+Free Space Management tracks unused storage locations.
+
+The File Manager must know which blocks are available for new files or file expansion.
+
+Common techniques include:
+• Free-Space Lists
+• Bitmaps
+• Extent Tracking
+
+------------------------------------------------------------
