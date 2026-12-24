@@ -1,0 +1,720 @@
+------------------------------------------------------------
+COMMUNICATION AMONG DEVICES
+
+Communication Among Devices refers to how the CPU, I/O channels, control units, and peripheral devices exchange information.
+
+The Device Manager coordinates these components to ensure that I/O operations are performed efficiently.
+
+The system must:
+• Monitor device availability
+• Handle multiple I/O requests
+• Coordinate data transfers
+• Manage differences in device speeds
+• Detect completed operations
+
+------------------------------------------------------------
+PROBLEMS IN DEVICE COMMUNICATION
+
+The Device Manager must solve three major problems.
+
+1. Device Availability
+
+It must identify which components are busy and which are free.
+
+2. Heavy I/O Traffic
+
+It must handle many I/O requests arriving at the same time.
+
+3. Speed Differences
+
+It must manage the difference between the fast CPU and slower I/O devices.
+
+------------------------------------------------------------
+SOLUTIONS TO DEVICE COMMUNICATION PROBLEMS
+
+The operating system uses several techniques.
+
+• Status Flags
+• Polling
+• Interrupts
+• Direct Memory Access (DMA)
+• Buffering
+• Queuing
+
+These techniques improve communication between the CPU and peripheral devices.
+
+------------------------------------------------------------
+INDEPENDENT I/O OPERATIONS
+
+Components of the I/O subsystem can sometimes complete operations independently.
+
+Example:
+
+1. A disk begins writing data.
+2. The controller manages the operation.
+3. The CPU executes another process.
+4. The disk finishes writing.
+5. The system receives a completion signal.
+
+This allows CPU processing and I/O operations to overlap.
+
+------------------------------------------------------------
+CHANNEL STATUS WORD (CSW)
+
+The Channel Status Word is a data structure used in traditional channel-based I/O systems.
+
+It contains information about the status of an I/O channel and its operations.
+
+The textbook describes a three-bit status flag representing:
+
+• Channel
+• Control Unit
+• Device
+
+Each bit indicates whether the corresponding component is available.
+
+------------------------------------------------------------
+STATUS FLAGS
+
+A Status Flag is a value used to indicate the current condition of a hardware component.
+
+In the textbook's simplified model:
+
+0 = Free
+
+1 = Busy
+
+Example:
+
+Channel = 0
+Control Unit = 1
+Device = 0
+
+Meaning:
+
+• Channel is free.
+• Control Unit is busy.
+• Device is free.
+
+The requested I/O path cannot be used until the required components become available.
+
+------------------------------------------------------------
+POLLING
+
+Polling is a technique in which the CPU repeatedly checks the status of a device or channel.
+
+The CPU checks a status flag to determine whether an operation has completed.
+
+Example:
+
+1. CPU checks the device.
+2. Device is busy.
+3. CPU performs other work.
+4. CPU checks again.
+5. Device is available.
+6. The next I/O operation begins.
+
+------------------------------------------------------------
+ADVANTAGES OF POLLING
+
+• Simple to implement
+• Easy to understand
+• Provides direct status checking
+• Useful for predictable or short operations
+
+------------------------------------------------------------
+DISADVANTAGES OF POLLING
+
+The main disadvantage is additional CPU overhead.
+
+If polling occurs too frequently:
+• CPU time is wasted.
+• The same status may be checked repeatedly.
+• System efficiency decreases.
+
+If polling occurs too infrequently:
+• Devices may remain idle unnecessarily.
+• Completed operations may not be handled promptly.
+
+------------------------------------------------------------
+INTERRUPTS
+
+An Interrupt is a signal that causes the CPU to temporarily stop its current execution and handle an event.
+
+In I/O systems, interrupts can notify the CPU when an operation has completed or requires attention.
+
+Example:
+
+1. CPU requests data from disk.
+2. Disk begins processing.
+3. CPU executes another task.
+4. Disk completes the operation.
+5. Disk controller generates an interrupt.
+6. CPU handles the interrupt.
+
+------------------------------------------------------------
+INTERRUPT HANDLER
+
+An Interrupt Handler is an operating system routine that responds to an interrupt.
+
+Responsibilities:
+• Identify the interrupt source
+• Determine the cause
+• Check device status
+• Handle errors
+• Start another operation when appropriate
+• Allow interrupted processing to continue
+
+------------------------------------------------------------
+HOW INTERRUPTS WORK
+
+Steps:
+
+1. A device generates an interrupt.
+2. The CPU recognizes the interrupt.
+3. The CPU saves the necessary execution state.
+4. Control transfers to the Interrupt Handler.
+5. The handler processes the event.
+6. The saved execution state is restored when appropriate.
+7. Normal execution continues.
+
+------------------------------------------------------------
+POLLING VS INTERRUPTS
+
+POLLING
+
+• CPU checks device status.
+• Requires repeated checking.
+• Can waste CPU time.
+• Simple to implement.
+
+INTERRUPTS
+
+• Device or controller signals the CPU.
+• CPU does not need to continuously check.
+• Often reduces unnecessary CPU work.
+• Requires interrupt-handling mechanisms.
+
+------------------------------------------------------------
+INTERRUPT PRIORITY
+
+Interrupt Priority determines which interrupts should receive attention first.
+
+Some interrupts are more urgent than others.
+
+Example:
+
+• High-Priority Interrupt
+• Medium-Priority Interrupt
+• Low-Priority Interrupt
+
+A higher-priority interrupt may interrupt the handling of a lower-priority interrupt.
+
+The exact behavior depends on the operating system and hardware.
+
+------------------------------------------------------------
+MULTIPLE-PRIORITY INTERRUPTS
+
+A Multiple-Priority Interrupt System assigns different priority levels to interrupts.
+
+Characteristics:
+• Important interrupts receive priority.
+• Lower-priority interrupts may be delayed.
+• Interrupts can be handled according to urgency.
+• System responsiveness may improve.
+
+------------------------------------------------------------
+DIRECT MEMORY ACCESS (DMA)
+
+DMA stands for Direct Memory Access.
+
+DMA is a technique that allows a device controller to transfer data directly between an I/O device and main memory without requiring the CPU to move every byte.
+
+The CPU initiates the operation.
+
+The DMA controller manages the data transfer.
+
+------------------------------------------------------------
+HOW DMA WORKS
+
+Steps:
+
+1. CPU prepares an I/O request.
+2. CPU sends transfer information to the DMA controller.
+3. DMA controller begins the transfer.
+4. CPU continues executing other instructions.
+5. DMA controller transfers data.
+6. DMA controller signals completion.
+7. CPU handles the completion interrupt.
+
+------------------------------------------------------------
+INFORMATION REQUIRED FOR DMA
+
+The CPU provides information such as:
+
+• Operation Type
+• Device Number
+• Memory Address
+• Amount of Data
+
+OPERATION TYPE
+
+READ or WRITE.
+
+DEVICE NUMBER
+
+Identifies the required device.
+
+MEMORY ADDRESS
+
+Identifies where data will be read from or written to.
+
+AMOUNT OF DATA
+
+Specifies how many bytes or words must be transferred.
+
+------------------------------------------------------------
+ADVANTAGES OF DMA
+
+• Reduces CPU involvement in data transfer
+• Improves CPU utilization
+• Supports high-speed devices
+• Allows CPU and I/O operations to overlap
+• Reduces repeated data-transfer instructions
+
+------------------------------------------------------------
+DISADVANTAGES OF DMA
+
+• Requires additional hardware or controller support
+• May compete with the CPU for memory bandwidth
+• Requires careful coordination
+• Introduces setup and completion overhead
+
+------------------------------------------------------------
+DMA VS CPU-CONTROLLED TRANSFER
+
+CPU-CONTROLLED TRANSFER
+
+• CPU manages data movement.
+• Requires more CPU instructions.
+• Can increase overhead.
+• Suitable for some small transfers.
+
+DMA TRANSFER
+
+• CPU initializes the transfer.
+• DMA controller moves the data.
+• CPU can perform other work.
+• Useful for large or high-speed transfers.
+
+------------------------------------------------------------
+SYSTEM BUS CONTENTION
+
+Bus Contention occurs when multiple components attempt to use the same communication bus.
+
+Example:
+
+CPU wants to access memory.
+
+DMA controller also wants to access memory.
+
+Both require access to shared communication resources.
+
+The system must coordinate their requests.
+
+------------------------------------------------------------
+BUFFERING
+
+Buffering is the use of temporary storage areas to hold data during transfer.
+
+Buffers help manage speed differences between the CPU and I/O devices.
+
+Buffers may exist in:
+• Main Memory
+• I/O Channels
+• Control Units
+
+------------------------------------------------------------
+WHY BUFFERING IS IMPORTANT
+
+The CPU processes data much faster than many I/O devices.
+
+Without buffering, the CPU might have to wait frequently for data transfers.
+
+Buffering allows:
+• Temporary data storage
+• Smoother data transfer
+• Reduced waiting time
+• Better CPU and device coordination
+
+------------------------------------------------------------
+INPUT BUFFERING
+
+Input Buffering temporarily stores data received from an input device.
+
+Example:
+
+A disk reads data into a buffer.
+
+The CPU retrieves the data when needed.
+
+The device and CPU do not need to operate at exactly the same speed.
+
+------------------------------------------------------------
+OUTPUT BUFFERING
+
+Output Buffering temporarily stores data waiting to be sent to an output device.
+
+Example:
+
+A program generates data for printing.
+
+The data is stored in a buffer.
+
+The printer retrieves the data at its own speed.
+
+------------------------------------------------------------
+BLOCKED RECORD BUFFERING
+
+A physical record may contain several logical records.
+
+When the physical record is read into memory, its logical records can be accessed from the buffer.
+
+Example:
+
+One block contains five logical records.
+
+A single physical READ loads the entire block.
+
+The application can then retrieve the five logical records from memory.
+
+------------------------------------------------------------
+DOUBLE BUFFERING
+
+Double Buffering uses two buffers to overlap data transfer and processing.
+
+While one buffer is being processed, the other buffer is being filled.
+
+This reduces waiting time.
+
+------------------------------------------------------------
+HOW DOUBLE BUFFERING WORKS
+
+Assume two buffers:
+
+Buffer 1
+Buffer 2
+
+STEP 1
+
+The CPU processes data from Buffer 1.
+
+The I/O device fills Buffer 2.
+
+STEP 2
+
+Buffer 2 becomes full.
+
+The CPU begins processing Buffer 2.
+
+STEP 3
+
+The I/O device refills Buffer 1.
+
+STEP 4
+
+The process continues by alternating between the buffers.
+
+------------------------------------------------------------
+ADVANTAGES OF DOUBLE BUFFERING
+
+• Reduces CPU waiting time
+• Reduces device idle time
+• Allows overlapping operations
+• Improves data transfer efficiency
+• Increases throughput when processing and I/O can overlap
+
+------------------------------------------------------------
+SINGLE BUFFERING VS DOUBLE BUFFERING
+
+SINGLE BUFFERING
+
+• Uses one buffer.
+• Processing and refilling may compete for the same buffer.
+• May cause additional waiting.
+
+DOUBLE BUFFERING
+
+• Uses two buffers.
+• One buffer can be processed while the other is filled.
+• Reduces unnecessary waiting.
+• Improves overlapping of CPU and I/O operations.
+
+------------------------------------------------------------
+CIRCULAR BUFFER
+
+A Circular Buffer is a fixed-size buffer in which the end connects logically to the beginning.
+
+When the last position is reached, the next position is the first position.
+
+It is commonly used for:
+• Streaming Data
+• Audio Processing
+• Communication Systems
+• Producer-Consumer Applications
+
+------------------------------------------------------------
+MANAGEMENT OF I/O REQUESTS
+
+The Device Manager divides I/O request management into three major software components.
+
+1. I/O Traffic Controller
+2. I/O Scheduler
+3. I/O Device Handler
+
+Each performs a different function.
+
+------------------------------------------------------------
+I/O TRAFFIC CONTROLLER
+
+The I/O Traffic Controller monitors the availability of devices, control units, and channels.
+
+Its main responsibilities are:
+
+1. Determine whether a path is available.
+2. Select a path when multiple paths exist.
+3. Determine when a busy path becomes available.
+
+------------------------------------------------------------
+I/O PATH SELECTION
+
+I/O Path Selection determines which communication route should be used for an I/O request.
+
+Example:
+
+A disk can be accessed through two controllers.
+
+Controller A is busy.
+
+Controller B is available.
+
+The traffic controller selects the available path through Controller B.
+
+------------------------------------------------------------
+I/O CONTROL BLOCKS
+
+The I/O Traffic Controller maintains information about the components of the I/O subsystem.
+
+The textbook describes three control blocks:
+
+1. Channel Control Block
+2. Control Unit Control Block
+3. Device Control Block
+
+These store status and connection information.
+
+------------------------------------------------------------
+CHANNEL CONTROL BLOCK
+
+A Channel Control Block stores information about an I/O channel.
+
+Contents:
+• Channel Identification
+• Channel Status
+• Connected Control Units
+• Waiting Processes
+
+------------------------------------------------------------
+CONTROL UNIT CONTROL BLOCK
+
+A Control Unit Control Block stores information about a control unit.
+
+Contents:
+• Control Unit Identification
+• Control Unit Status
+• Connected Channels
+• Connected Devices
+• Waiting Processes
+
+------------------------------------------------------------
+DEVICE CONTROL BLOCK
+
+A Device Control Block stores information about a peripheral device.
+
+Contents:
+• Device Identification
+• Device Status
+• Connected Control Units
+• Waiting Processes
+
+------------------------------------------------------------
+I/O WAITING QUEUES
+
+An I/O Waiting Queue contains processes waiting for access to an I/O resource.
+
+Example:
+
+Process A requests Disk 1.
+
+Disk 1 is busy.
+
+Process A enters a waiting queue.
+
+When an appropriate path becomes available, the system selects an eligible waiting process.
+
+------------------------------------------------------------
+PROCESS CONTROL BLOCK IN I/O
+
+PCB stands for Process Control Block.
+
+When a process must wait for an I/O resource, the operating system records its waiting state.
+
+The process may be linked to an I/O waiting queue.
+
+When the requested operation can proceed, the process can be handled according to the scheduling policy.
+
+------------------------------------------------------------
+I/O SCHEDULER
+
+The I/O Scheduler determines the order in which I/O requests are serviced.
+
+Responsibilities:
+• Allocate I/O resources
+• Select waiting requests
+• Apply scheduling policies
+• Coordinate with the Traffic Controller
+• Improve device utilization
+
+------------------------------------------------------------
+I/O SCHEDULING
+
+I/O Scheduling determines which request should receive device access next.
+
+Scheduling decisions may depend on:
+• Request Priority
+• Arrival Time
+• Device Availability
+• Current Device Position
+• Scheduling Algorithm
+
+------------------------------------------------------------
+I/O SCHEDULING VS PROCESS SCHEDULING
+
+I/O SCHEDULING
+
+• Allocates I/O resources.
+• Selects device requests.
+• Manages device access.
+• Often allows active operations to finish.
+
+PROCESS SCHEDULING
+
+• Allocates CPU time.
+• Selects ready processes or threads.
+• Manages CPU execution.
+• May interrupt running processes.
+
+------------------------------------------------------------
+NONPREEMPTIVE I/O REQUESTS
+
+Nonpreemptive I/O Scheduling means that an active I/O operation is normally allowed to finish before another request takes its place.
+
+Example:
+
+Disk begins processing Request A.
+
+Request B arrives with higher priority.
+
+Request A completes before Request B begins.
+
+Some systems support interruption or reordering at specific stages.
+
+------------------------------------------------------------
+I/O DEVICE HANDLER
+
+The I/O Device Handler is responsible for carrying out device-specific operations.
+
+Responsibilities:
+• Process I/O interrupts
+• Handle device errors
+• Execute device-specific operations
+• Apply device scheduling algorithms
+• Coordinate data transfers
+
+------------------------------------------------------------
+
+
+
+
+
+DEVICE MANAGEMENT CONCLUSION
+
+The Device Manager controls and coordinates computer hardware devices.
+
+It must manage devices with different:
+• Speeds
+• Storage capacities
+• Access methods
+• Sharing capabilities
+• Hardware characteristics
+
+Efficient device management requires proper scheduling, buffering, communication, and resource allocation.
+
+------------------------------------------------------------
+I/O SUBSYSTEM CONCLUSION
+
+The I/O Subsystem coordinates communication between:
+
+• CPU
+• I/O Channels
+• Control Units
+• Peripheral Devices
+
+Important techniques include:
+• Polling
+• Interrupts
+• DMA
+• Buffering
+• Queuing
+• I/O Scheduling
+
+These techniques improve device utilization and reduce unnecessary CPU waiting.
+
+------------------------------------------------------------
+DISK SCHEDULING CONCLUSION
+
+Disk scheduling algorithms determine the order in which disk requests are processed.
+
+Important algorithms:
+• FCFS
+• SSTF
+• SCAN
+• LOOK
+• N-Step SCAN
+• C-SCAN
+• C-LOOK
+
+The goal is to reduce seek time while maintaining reasonable fairness.
+
+------------------------------------------------------------
+RAID CONCLUSION
+
+RAID combines multiple disks into one logical storage unit.
+
+Different RAID levels provide different combinations of:
+• Performance
+• Redundancy
+• Fault Tolerance
+• Storage Efficiency
+
+RAID 0 focuses on performance.
+
+RAID 1 uses mirroring.
+
+RAID 5 uses distributed parity.
+
+RAID 6 uses dual parity.
+
+RAID 10 combines striping and mirroring.
+
+------------------------------------------------------------
