@@ -40,3 +40,4 @@
 - RAID
 - File Management
 - File Organization
+- Storage Allocation
