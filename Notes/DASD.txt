@@ -706,3 +706,4 @@ DISADVANTAGES OF OPTICAL STORAGE
 • Requires a compatible optical drive
 • Some formats cannot be rewritten
 
+------------------------------------------------------------
