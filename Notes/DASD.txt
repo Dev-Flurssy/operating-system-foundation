@@ -1,11 +1,8 @@
 DIRECT ACCESS STORAGE DEVICES (DASD)
 
-DASD stands for Direct Access Storage Device.
-
 A DASD allows data to be read or written at a specific storage location.
 
 The textbook identifies three categories:
-
 1. Magnetic Disks
 2. Optical Discs
 3. Flash Memory
@@ -22,7 +19,6 @@ Examples:
 Data is organized into tracks and sectors.
 
 Two traditional magnetic disk configurations are:
-
 1. Fixed-Head Disks
 2. Movable-Head Disks
 
@@ -30,7 +26,6 @@ Two traditional magnetic disk configurations are:
 FIXED-HEAD MAGNETIC DISK
 
 A Fixed-Head Magnetic Disk has read/write heads permanently positioned over individual tracks.
-
 The heads do not need to move between tracks.
 
 Characteristics:
@@ -60,7 +55,6 @@ DISADVANTAGES OF FIXED-HEAD DISKS
 MOVABLE-HEAD MAGNETIC DISK
 
 A Movable-Head Magnetic Disk uses read/write heads that move across disk surfaces.
-
 A hard disk drive is a common example.
 
 Characteristics:
@@ -74,7 +68,6 @@ Characteristics:
 DISK PLATTER
 
 A Platter is a circular disk coated with magnetic material.
-
 It stores data on its recording surfaces.
 
 A hard disk may contain:
@@ -101,13 +94,8 @@ READ/WRITE HEAD
 
 A Read/Write Head is a component used to read data from or write data to a storage surface.
 
-READ OPERATION
-
-Retrieves stored data.
-
-WRITE OPERATION
-
-Records data onto the storage medium.
+READ OPERATION: Retrieves stored data.
+WRITE OPERATION: Records data onto the storage medium.
 
 In a hard disk, the head operates extremely close to the rotating platter surface.
 
@@ -115,24 +103,18 @@ In a hard disk, the head operates extremely close to the rotating platter surfac
 DISK TRACK
 
 A Track is a circular path on a magnetic disk where data is stored.
-
 Tracks are arranged as concentric circles.
 
 In the textbook's traditional disk model:
-
 Track 0 = Outermost Track
-
 Higher-numbered tracks are closer to the center.
 
 ------------------------------------------------------------
 DISK SECTOR
 
 A Sector is a subdivision of a disk track.
-
 It represents a unit of addressable storage.
-
 A track contains multiple sectors.
-
 Data is stored and retrieved through these sectors.
 
 ------------------------------------------------------------
@@ -141,48 +123,37 @@ DISK CYLINDER
 A Cylinder is a collection of tracks located at the same radial position on different recording surfaces.
 
 Example:
-
 Track 10 on Surface 1
-
 Track 10 on Surface 2
-
 Track 10 on Surface 3
-
 Together, these tracks form Cylinder 10.
 
 ------------------------------------------------------------
 WHY CYLINDERS ARE IMPORTANT
 
 In traditional disk packs, the read/write heads move together.
-
 When the heads are positioned at a particular track number, they can access corresponding tracks on different surfaces.
-
 This reduces the need for repeated head movement.
 
 ------------------------------------------------------------
 DISK ADDRESSING
 
 Traditional magnetic disk addressing uses three pieces of information:
-
 1. Cylinder Number
 2. Head or Surface Number
 3. Sector Number
 
 This is called CHS Addressing.
-
 CHS = Cylinder, Head, Sector
 
 ------------------------------------------------------------
 CYLINDER NUMBER
 
 The Cylinder Number identifies the radial track position.
-
 It tells the disk mechanism where the read/write heads should be positioned.
 
 Example:
-
 Cylinder = 20
-
 The heads move to the track position corresponding to Cylinder 20.
 
 ------------------------------------------------------------
@@ -191,9 +162,7 @@ HEAD OR SURFACE NUMBER
 The Head Number identifies the recording surface to access.
 
 Example:
-
 Cylinder = 20
-
 Head = 2
 
 The system selects the appropriate head for Surface 2 at Cylinder 20.
@@ -204,11 +173,8 @@ SECTOR NUMBER
 The Sector Number identifies the required sector on the selected track.
 
 Example:
-
 Cylinder = 20
-
 Head = 2
-
 Sector = 5
 
 The system locates Sector 5 on the selected surface and cylinder.
@@ -217,15 +183,11 @@ The system locates Sector 5 on the selected surface and cylinder.
 CHS ADDRESSING EXAMPLE
 
 Given:
-
 Cylinder = 12
-
 Head = 1
-
 Sector = 8
 
 The disk system:
-
 1. Positions the heads at Cylinder 12.
 2. Selects Head 1.
 3. Waits for Sector 8 to rotate into position.
@@ -266,21 +228,18 @@ OPTICAL DISC
 CONSTANT ANGULAR VELOCITY (CAV)
 
 Constant Angular Velocity means a disk rotates at a constant number of revolutions per minute.
-
 The rotational speed remains constant.
-
 Traditional hard disk drives use CAV.
 
 Example:
-
 A disk rotates at 7200 RPM.
-
 The rotational speed remains approximately 7200 revolutions per minute.
 
 ------------------------------------------------------------
 CONSTANT LINEAR VELOCITY (CLV)
 
-Constant Linear Velocity means the rotational speed changes to maintain a relatively constant linear speed of the track passing the read head.
+Constant Linear Velocity means the rotational speed changes to maintain a relatively 
+constant linear speed of the track passing the read head.
 
 The disc spins:
 • Faster near the center
@@ -322,7 +281,6 @@ DATA TRANSFER RATE
 Data Transfer Rate measures how much data can be transferred per second.
 
 It is commonly measured in:
-
 • Bytes per second
 • Megabytes per second
 • Gigabytes per second
@@ -348,7 +306,6 @@ AVERAGE ACCESS TIME
 Average Access Time measures the average time required to locate and begin accessing requested data.
 
 It is commonly measured in milliseconds.
-
 A lower access time means faster access.
 
 It is especially important when retrieving data from different locations.
@@ -357,7 +314,6 @@ It is especially important when retrieving data from different locations.
 CACHE SIZE
 
 Cache Size is the amount of temporary storage available for frequently or recently accessed data.
-
 A cache stores data so that it can be retrieved quickly without repeatedly accessing the slower storage medium.
 
 Benefits:
@@ -369,22 +325,17 @@ Benefits:
 READ-AHEAD CACHE
 
 Read-Ahead Cache is a technique that loads data before it is explicitly requested.
-
 The system predicts which data may be needed next.
 
 Example:
-
 A user is reading an electronic book.
-
 While the current page is displayed, the system loads upcoming data into the cache.
-
 This can reduce waiting time.
 
 ------------------------------------------------------------
 TYPES OF OPTICAL DISCS
 
 Three common optical disc technologies are:
-
 1. CD
 2. DVD
 3. Blu-ray
@@ -400,7 +351,6 @@ They differ in:
 COMPACT DISC (CD)
 
 CD stands for Compact Disc.
-
 It is an optical storage medium used for audio and digital data.
 
 Characteristics:
@@ -413,7 +363,6 @@ Characteristics:
 DIGITAL VERSATILE DISC (DVD)
 
 DVD stands for Digital Versatile Disc.
-
 DVDs provide greater storage capacity than CDs.
 
 Characteristics:
@@ -426,7 +375,6 @@ Characteristics:
 BLU-RAY DISC
 
 Blu-ray is an optical storage technology designed for high-capacity data storage.
-
 It uses a blue-violet laser.
 
 Characteristics:
@@ -440,19 +388,12 @@ Characteristics:
 LASER TECHNOLOGY
 
 Optical discs use lasers to read or record data.
-
 Different disc technologies use different laser wavelengths.
 
 Examples:
-
-CD:
-Approximately 780 nm infrared laser
-
-DVD:
-Approximately 650 nm red laser
-
-Blu-ray:
-Approximately 405 nm blue-violet laser
+CD: Approximately 780 nm infrared laser
+DVD: Approximately 650 nm red laser
+Blu-ray: Approximately 405 nm blue-violet laser
 
 Shorter wavelengths help support smaller recording features and higher data density.
 
@@ -461,25 +402,16 @@ PITS AND LANDS
 
 Pits and Lands are physical features used to encode information on pressed optical discs.
 
-PIT
-
-A small indentation in the recording surface.
-
-LAND
-
-A relatively flat area between pits.
+PIT: A small indentation in the recording surface.
+LAND: A relatively flat area between pits.
 
 The optical drive detects changes in reflected light to recover encoded data.
-
-Note:
-
-Pits and lands do not universally correspond directly to individual binary 0s and 1s.
+Note: Pits and lands do not universally correspond directly to individual binary 0s and 1s.
 
 ------------------------------------------------------------
 HOW OPTICAL DISCS ARE READ
 
 Steps:
-
 1. A laser beam is directed toward the disc.
 2. Light interacts with the recording surface.
 3. Reflected light reaches a photodetector.
@@ -490,16 +422,13 @@ Steps:
 PHOTODETECTOR
 
 A Photodetector is a component that detects light and converts it into an electrical signal.
-
 In an optical disc drive, it detects variations in reflected laser light.
-
 These variations are used to recover stored information.
 
 ------------------------------------------------------------
 CD-R
 
 CD-R stands for Compact Disc Recordable.
-
 It allows data to be recorded onto the disc.
 
 Characteristics:
@@ -512,7 +441,6 @@ Characteristics:
 CD-RW
 
 CD-RW stands for Compact Disc Rewritable.
-
 It allows data to be written, erased, and rewritten.
 
 Characteristics:
@@ -542,11 +470,9 @@ CD-RW
 PHASE-CHANGE TECHNOLOGY
 
 Phase-Change Technology is used in rewritable optical discs.
-
 It changes the physical state of a recording material using laser energy.
 
 Two important states:
-
 1. Amorphous
 2. Crystalline
 
@@ -576,7 +502,6 @@ Characteristics:
 HOW CD-RW RECORDING WORKS
 
 Steps:
-
 1. The drive directs laser energy onto the recording layer.
 2. The material changes between amorphous and crystalline states.
 3. The states produce different reflectivity levels.
@@ -589,12 +514,8 @@ DVD STORAGE CAPACITY
 DVDs store more data than CDs because they use smaller recording features and tighter track spacing.
 
 Typical capacities:
-
-Single-Layer DVD:
-Approximately 4.7 GB
-
-Dual-Layer DVD:
-Approximately 8.5 GB
+Single-Layer DVD: Approximately 4.7 GB
+Dual-Layer DVD: Approximately 8.5 GB
 
 Dual-layer discs store information in two recording layers.
 
@@ -602,23 +523,17 @@ Dual-layer discs store information in two recording layers.
 BLU-RAY TECHNOLOGY
 
 Blu-ray uses a blue-violet laser with a wavelength of approximately 405 nm.
-
 The shorter wavelength supports smaller recording features.
 
 This allows more data to fit on the disc.
-
 Blu-ray technology also supports multiple recording layers.
 
 ------------------------------------------------------------
 BLU-RAY STORAGE CAPACITY
 
 Common Blu-ray capacities:
-
-Single-Layer Blu-ray:
-25 GB
-
-Dual-Layer Blu-ray:
-50 GB
+Single-Layer Blu-ray: 25 GB
+Dual-Layer Blu-ray: 50 GB
 
 Higher-capacity Blu-ray formats also exist.
 
