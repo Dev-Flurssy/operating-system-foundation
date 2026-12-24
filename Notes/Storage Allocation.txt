@@ -1,0 +1,1718 @@
+------------------------------------------------------------
+NONCONTIGUOUS STORAGE
+
+Noncontiguous Storage is a file allocation method that allows a file to be stored in different locations on a disk.
+
+The file does not need to occupy consecutive storage blocks.
+
+If enough adjacent space is available, some records may be stored together.
+
+The remaining records can be stored in other available locations.
+
+------------------------------------------------------------
+HOW NONCONTIGUOUS STORAGE WORKS
+
+Example:
+
+A file requires four storage blocks.
+
+Available disk locations:
+
+2, 8, 20, 18
+
+The File Manager stores the file in these locations.
+
+File 1:
+
+Block 2 → Block 8 → Block 20 → Block 18
+
+The blocks are connected using pointers or other location information.
+
+------------------------------------------------------------
+EXTENT
+
+An Extent is a group of one or more storage blocks allocated to a file.
+
+Extents allow a file to occupy different areas of a disk.
+
+Example:
+
+File A contains:
+
+Extent 1 → Blocks 2-4
+
+Extent 2 → Blocks 10-12
+
+Extent 3 → Blocks 20-22
+
+The file occupies three separate storage areas.
+
+------------------------------------------------------------
+POINTER
+
+A Pointer stores information identifying another memory or storage location.
+
+In noncontiguous storage, pointers can connect different parts of a file.
+
+Example:
+
+Block 2 contains a pointer to Block 8.
+
+Block 8 contains a pointer to Block 20.
+
+Block 20 contains a pointer to Block 18.
+
+This allows the system to follow the file's storage sequence.
+
+------------------------------------------------------------
+TYPES OF NONCONTIGUOUS LINKING
+
+The textbook describes two linking methods.
+
+1. Storage-Level Linking
+2. Directory-Level Linking
+
+Both methods connect file blocks stored in different locations.
+
+------------------------------------------------------------
+STORAGE-LEVEL LINKING
+
+Storage-Level Linking stores a pointer inside each allocated block or extent.
+
+Each block points to the next part of the file.
+
+Example:
+
+File 1:
+
+2 → 8 → 20 → 18
+
+Block 2 points to Block 8.
+
+Block 8 points to Block 20.
+
+Block 20 points to Block 18.
+
+Block 18 marks the end of the file.
+
+------------------------------------------------------------
+DIRECTORY INFORMATION IN STORAGE-LEVEL LINKING
+
+The textbook's directory entry contains:
+
+• Filename
+• Starting Address
+• Ending Address
+• Number of Additional Extents
+
+Example:
+
+File = File 1
+
+Starting Address = 2
+
+Ending Address = 18
+
+Additional Extents = 3
+
+Total Extents = 4
+
+------------------------------------------------------------
+FIGURE 8.10: STORAGE-LEVEL LINKING
+
+Figure 8.10 shows two files stored in nonadjacent disk locations.
+
+FILE 1
+
+Starting Address = 2
+
+Storage Sequence:
+
+2 → 8 → 20 → 18
+
+Ending Address = 18
+
+FILE 2
+
+Starting Address = 3
+
+Storage Sequence:
+
+3 → 6 → 11
+
+Ending Address = 11
+
+Each block contains a pointer to the next block in its file.
+
+------------------------------------------------------------
+DIRECTORY-LEVEL LINKING
+
+Directory-Level Linking stores the links between file extents in directory-related metadata rather than inside the data blocks.
+
+Each entry contains:
+• Physical Address
+• Extent Size
+• Pointer to Next Extent
+
+The File Manager follows these entries to locate the file's data.
+
+------------------------------------------------------------
+FIGURE 8.11: DIRECTORY-LEVEL LINKING
+
+Figure 8.11 uses the same file locations as Figure 8.10.
+
+FILE 1
+
+2 → 8 → 20 → 18
+
+FILE 2
+
+3 → 6 → 11
+
+The directory contains the addresses and links connecting the file extents.
+
+A null pointer indicates the end of the file.
+
+------------------------------------------------------------
+NULL POINTER
+
+A Null Pointer indicates that no next location exists.
+
+In linked file allocation, it identifies the final block or extent.
+
+Example:
+
+2 → 8 → 20 → 18 → NULL
+
+Block 18 is the last block.
+
+------------------------------------------------------------
+STORAGE-LEVEL VS DIRECTORY-LEVEL LINKING
+
+STORAGE-LEVEL LINKING
+
+• Pointers are stored with the data blocks.
+• Each block identifies the next block.
+• The directory identifies the beginning of the file.
+• Following the file requires reading its links.
+
+DIRECTORY-LEVEL LINKING
+
+• Pointers are stored in directory-related metadata.
+• Data blocks do not need to contain the links.
+• File locations are managed separately.
+• Metadata can be used to locate the next extent.
+
+------------------------------------------------------------
+ADVANTAGES OF NONCONTIGUOUS STORAGE
+
+• Files can use separated free spaces.
+• Files can grow without requiring adjacent free space.
+• External fragmentation is reduced.
+• Compaction is generally unnecessary.
+• Storage space can be used more flexibly.
+
+------------------------------------------------------------
+DISADVANTAGES OF NONCONTIGUOUS STORAGE
+
+• Requires additional pointer information.
+• File blocks may be scattered.
+• Sequential reading may involve extra disk movement.
+• Simple linked allocation makes direct access difficult.
+• Damaged pointers can make file data inaccessible.
+
+------------------------------------------------------------
+WHY DIRECT ACCESS IS DIFFICULT
+
+In simple linked allocation, the location of a record cannot be calculated directly.
+
+Example:
+
+File 1:
+
+2 → 8 → 20 → 18
+
+To access the fourth block:
+
+1. Start at Block 2.
+2. Follow the pointer to Block 8.
+3. Follow the pointer to Block 20.
+4. Follow the pointer to Block 18.
+
+The system must follow the links to reach the requested block.
+
+------------------------------------------------------------
+CONTIGUOUS VS NONCONTIGUOUS STORAGE
+
+CONTIGUOUS STORAGE
+
+• Blocks are stored together.
+• Supports fast direct access.
+• Simple location calculations.
+• File expansion may be difficult.
+• External fragmentation may occur.
+
+NONCONTIGUOUS STORAGE
+
+• Blocks can be stored separately.
+• Supports flexible file expansion.
+• Reduces external fragmentation.
+• Requires additional location information.
+• Simple linked allocation makes direct access slower.
+
+------------------------------------------------------------
+INDEXED STORAGE
+
+Indexed Storage is a file allocation method that uses an index block to store the addresses of a file's data blocks.
+
+Instead of following pointers from one data block to another, the File Manager uses an index.
+
+This supports both sequential and direct access.
+
+------------------------------------------------------------
+INDEX BLOCK
+
+An Index Block is a storage block containing pointers to the data blocks belonging to a file.
+
+Example:
+
+File 1 Index:
+
+Entry 1 = Block 2
+
+Entry 2 = Block 8
+
+Entry 3 = Block 20
+
+Entry 4 = Block 18
+
+The index identifies the physical location of each file block.
+
+------------------------------------------------------------
+HOW INDEXED STORAGE WORKS
+
+Steps:
+
+1. A file is created.
+2. An index block is allocated.
+3. Index entries are initially empty.
+4. Data blocks are allocated as the file grows.
+5. Their addresses are stored in the index.
+6. The File Manager uses the index to locate requested blocks.
+
+------------------------------------------------------------
+FIGURE 8.12: INDEXED STORAGE
+
+Figure 8.12 shows two files using index blocks.
+
+FILE 1
+
+Index Block Location = 12
+
+Data Block Addresses:
+
+2, 8, 20, 18
+
+FILE 2
+
+Index Block Location = 4
+
+Data Block Addresses:
+
+3, 6, 11
+
+The index blocks contain pointers to the data blocks.
+
+------------------------------------------------------------
+INDEXED STORAGE EXAMPLE
+
+Suppose File A contains four blocks.
+
+Index:
+
+Entry 1 → Block 5
+
+Entry 2 → Block 12
+
+Entry 3 → Block 8
+
+Entry 4 → Block 20
+
+A user requests the third block.
+
+Steps:
+
+1. Open File A's index.
+2. Find Entry 3.
+3. Read the address stored there.
+4. Address = Block 8.
+5. Access Block 8.
+
+------------------------------------------------------------
+ADVANTAGES OF INDEXED STORAGE
+
+• Supports direct access.
+• Supports sequential access.
+• Files can grow using nonadjacent blocks.
+• Reduces external fragmentation.
+• Does not require following every previous data block.
+• Provides organized block location information.
+
+------------------------------------------------------------
+DISADVANTAGES OF INDEXED STORAGE
+
+• Requires additional index storage.
+• Small files may waste index space.
+• Index management introduces overhead.
+• Large files may require multiple index blocks.
+• Index corruption can affect access to file data.
+
+------------------------------------------------------------
+MULTILEVEL INDEXING
+
+Multilevel Indexing uses several levels of index blocks.
+
+It is useful when a file contains more blocks than one index can reference.
+
+Example:
+
+Level 1 Index
+    ↓
+Level 2 Index
+    ↓
+Data Block
+
+The File Manager follows the indexes until it reaches the requested data block.
+
+------------------------------------------------------------
+HOW MULTILEVEL INDEXING WORKS
+
+Steps:
+
+1. Locate the first-level index.
+2. Find the pointer to the appropriate lower-level index.
+3. Access the lower-level index.
+4. Locate the required data block address.
+5. Retrieve the data.
+
+------------------------------------------------------------
+SINGLE-LEVEL VS MULTILEVEL INDEXING
+
+SINGLE-LEVEL INDEXING
+
+• Uses one index level.
+• Simple to manage.
+• Suitable when one index can reference all required blocks.
+
+MULTILEVEL INDEXING
+
+• Uses multiple index levels.
+• Supports larger files.
+• Requires additional index lookups.
+• More complex to manage.
+
+------------------------------------------------------------
+NONCONTIGUOUS VS INDEXED STORAGE
+
+NONCONTIGUOUS LINKED STORAGE
+
+• File blocks are stored separately.
+• Blocks are connected using pointers.
+• Direct access may require following links.
+• Suitable for sequential access.
+
+INDEXED STORAGE
+
+• File blocks are stored separately.
+• Block addresses are collected in an index.
+• Supports direct access.
+• Requires additional index space.
+
+------------------------------------------------------------
+FILE ACCESS METHODS
+
+File Access Methods determine how records are retrieved from a file.
+
+The textbook discusses:
+
+1. Sequential Access
+2. Direct Access
+3. Indexed Sequential Access
+
+The access method depends on the file organization and record structure.
+
+------------------------------------------------------------
+SEQUENTIAL ACCESS
+
+Sequential Access retrieves records in order.
+
+Example:
+
+Record 1 → Record 2 → Record 3 → Record 4
+
+To reach Record 4 using a sequential read, the system processes the preceding records.
+
+Sequential access can be used with fixed-length or variable-length records.
+
+------------------------------------------------------------
+CURRENT BYTE ADDRESS (CBA)
+
+CBA stands for Current Byte Address.
+
+It represents a byte position used by the File Manager when accessing records.
+
+The CBA is updated as records are processed.
+
+It helps identify where the next record begins.
+
+------------------------------------------------------------
+RECORD LENGTH (RL)
+
+RL stands for Record Length.
+
+It represents the number of bytes occupied by a record.
+
+Example:
+
+Record Length = 25 bytes
+
+RL = 25
+
+For fixed-length records, RL remains constant.
+
+For variable-length records, RL can change.
+
+------------------------------------------------------------
+SEQUENTIAL ACCESS WITH FIXED-LENGTH RECORDS
+
+Fixed-length records occupy the same number of bytes.
+
+Formula:
+
+CBA = CBA + RL
+
+Where:
+
+CBA = Current Byte Address
+
+RL = Record Length
+
+The formula moves the current position forward by one record.
+
+------------------------------------------------------------
+FIXED-LENGTH SEQUENTIAL ACCESS EXAMPLE
+
+Given:
+
+Initial CBA = 0
+
+Record Length = 25 bytes
+
+Formula:
+
+CBA = CBA + RL
+
+After Record 1:
+
+CBA = 0 + 25 = 25
+
+After Record 2:
+
+CBA = 25 + 25 = 50
+
+After Record 3:
+
+CBA = 50 + 25 = 75
+
+The CBA identifies the next record's starting position.
+
+------------------------------------------------------------
+SEQUENTIAL ACCESS WITH VARIABLE-LENGTH RECORDS
+
+Variable-length records do not all occupy the same number of bytes.
+
+The File Manager must account for:
+
+1. Record Length
+2. Bytes used to store the Record Length
+
+Formula:
+
+CBA = CBA + N + RL
+
+Where:
+
+CBA = Current Byte Address
+
+N = Bytes used to store the record length
+
+RL = Actual Record Length
+
+------------------------------------------------------------
+VARIABLE-LENGTH SEQUENTIAL ACCESS EXAMPLE
+
+Given:
+
+Initial CBA = 0
+
+Record Length = 20 bytes
+
+Length Field Size = 2 bytes
+
+Formula:
+
+CBA = CBA + N + RL
+
+Calculation:
+
+CBA = 0 + 2 + 20
+
+Answer:
+
+CBA = 22
+
+The next record begins at Byte 22.
+
+------------------------------------------------------------
+FIGURE 8.13: FIXED VS VARIABLE LENGTH
+
+Figure 8.13 compares two record structures.
+
+(a) FIXED-LENGTH RECORDS
+
+• Every record has the same size.
+• Record Length is constant.
+• Record positions are easy to calculate.
+
+(b) VARIABLE-LENGTH RECORDS
+
+• Records have different sizes.
+• Each record has its own length.
+• Length information is stored before the record.
+• The next position depends on the previous record's size.
+
+------------------------------------------------------------
+DIRECT ACCESS
+
+Direct Access allows a program to retrieve a particular record without reading every preceding record.
+
+The system calculates or looks up the required location.
+
+Direct access is especially simple with fixed-length records.
+
+------------------------------------------------------------
+DIRECT ACCESS WITH FIXED-LENGTH RECORDS
+
+Formula:
+
+CBA = (RN - 1) * RL
+
+Where:
+
+CBA = Starting Byte Address
+
+RN = Record Number
+
+RL = Record Length
+
+This assumes record numbering begins at 1 and the first record begins at Byte 0.
+
+------------------------------------------------------------
+DIRECT ACCESS WORKED EXAMPLE
+
+Given:
+
+Record Number = 11
+
+Record Length = 25 bytes
+
+Formula:
+
+CBA = (RN - 1) * RL
+
+STEP 1:
+
+RN - 1 = 11 - 1 = 10
+
+STEP 2:
+
+10 * 25 = 250
+
+Answer:
+
+CBA = 250 bytes
+
+Record 11 begins at Byte 250.
+
+------------------------------------------------------------
+WHY WE SUBTRACT 1
+
+Formula:
+
+CBA = (RN - 1) * RL
+
+We subtract 1 because the first record begins at Byte 0.
+
+Example:
+
+Record Length = 10 bytes
+
+Record 1:
+
+(1 - 1) * 10 = 0
+
+Record 2:
+
+(2 - 1) * 10 = 10
+
+Record 3:
+
+(3 - 1) * 10 = 20
+
+Therefore, the starting addresses are:
+
+0, 10, 20, 30, ...
+
+------------------------------------------------------------
+DIRECT ACCESS WITH VARIABLE-LENGTH RECORDS
+
+Direct access is more difficult when records have different lengths.
+
+Example:
+
+Record 1 = 10 bytes
+
+Record 2 = 25 bytes
+
+Record 3 = 15 bytes
+
+The system cannot calculate Record 3's location using one constant record length.
+
+It must examine earlier record lengths or use an index.
+
+------------------------------------------------------------
+SEMI-SEQUENTIAL ACCESS
+
+Semi-Sequential Access uses the last known record position to reduce unnecessary searching.
+
+Example:
+
+The File Manager recently accessed Record 10.
+
+The next request is for Record 12.
+
+Instead of starting at Record 1, the system may continue searching from Record 10.
+
+This can reduce search time.
+
+------------------------------------------------------------
+RECORD ADDRESS TABLE
+
+A Record Address Table stores record numbers and their corresponding byte addresses.
+
+Example:
+
+Record 1 → Byte 0
+
+Record 2 → Byte 20
+
+Record 3 → Byte 45
+
+Record 4 → Byte 70
+
+To access Record 3:
+
+1. Search the table.
+2. Find Record 3.
+3. Retrieve Byte Address 45.
+4. Access the record.
+
+------------------------------------------------------------
+INDEXED SEQUENTIAL ACCESS
+
+Indexed Sequential Access supports both sequential and direct-style record retrieval.
+
+It uses an index to locate the block containing a requested record.
+
+Steps:
+
+1. Search the index.
+2. Locate the required block.
+3. Read the block.
+4. Locate the requested record.
+
+------------------------------------------------------------
+ADVANTAGES OF INDEXED SEQUENTIAL ACCESS
+
+• Supports sequential processing.
+• Supports faster individual record access.
+• Reduces unnecessary searching.
+• Suitable for large files.
+• Provides flexibility in record retrieval.
+
+------------------------------------------------------------
+FILE ACCESS COMPARISON
+
+SEQUENTIAL ACCESS
+
+• Reads records in order.
+• Simple to implement.
+• Suitable for sequential workloads.
+• Random retrieval may be slow.
+
+DIRECT ACCESS
+
+• Accesses specific records.
+• Fast with fixed-length records.
+• Requires address calculation or lookup.
+• Suitable for interactive applications.
+
+INDEXED SEQUENTIAL ACCESS
+
+• Uses an index.
+• Supports sequential and direct-style access.
+• Requires index maintenance.
+• Suitable for mixed workloads.
+
+------------------------------------------------------------
+LEVELS OF FILE MANAGEMENT SYSTEM
+
+The textbook describes several modules that work together to manage file operations.
+
+1. Basic File System
+2. Access Control Verification Module
+3. Logical File System
+4. Physical File System
+5. Device Interface Module
+6. Device Manager
+
+Each module performs a specific function.
+
+------------------------------------------------------------
+FILE MANAGEMENT HIERARCHY
+
+The textbook's simplified hierarchy is:
+
+Basic File System
+        ↓
+Access Control Verification
+        ↓
+Logical File System
+        ↓
+Physical File System
+        ↓
+Device Interface Module
+        ↓
+Device Manager
+        ↓
+Storage Device
+
+Information passes through the modules to complete a file operation.
+
+------------------------------------------------------------
+BASIC FILE SYSTEM
+
+The Basic File System receives and coordinates file requests.
+
+Responsibilities:
+• Process file commands
+• Access file information
+• Coordinate file operations
+• Pass requests to other modules
+
+------------------------------------------------------------
+ACCESS CONTROL VERIFICATION MODULE
+
+The Access Control Verification Module checks whether a user or process has permission to access a file.
+
+It determines whether operations such as reading, writing, or executing are allowed.
+
+If permission is denied, the operation is rejected.
+
+------------------------------------------------------------
+LOGICAL FILE SYSTEM
+
+The Logical File System handles logical file information.
+
+Responsibilities:
+• Manage logical record positions
+• Interpret record numbers
+• Calculate byte addresses
+• Coordinate logical file access
+
+------------------------------------------------------------
+PHYSICAL FILE SYSTEM
+
+The Physical File System determines where requested data is stored physically.
+
+Responsibilities:
+• Locate storage blocks
+• Translate logical locations
+• Manage physical storage information
+• Coordinate block access
+
+------------------------------------------------------------
+DEVICE INTERFACE MODULE
+
+The Device Interface Module connects file-system operations with device-specific operations.
+
+Responsibilities:
+• Translate storage requests
+• Communicate with device drivers
+• Identify device locations
+• Coordinate physical I/O operations
+
+------------------------------------------------------------
+DEVICE MANAGER
+
+The Device Manager controls the hardware devices used to store and retrieve files.
+
+Responsibilities:
+• Manage storage devices
+• Schedule I/O operations
+• Allocate device resources
+• Handle device requests
+• Coordinate data transfers
+
+------------------------------------------------------------
+FILE READ OPERATION
+
+Example Command:
+
+READ RECORD 7 FROM FILE CLASSES INTO STUDENT
+
+Meaning:
+
+CLASSES = File containing the records
+
+7 = Requested Record Number
+
+STUDENT = Memory location where the record will be stored
+
+The file is assumed to have already been opened.
+
+------------------------------------------------------------
+STEPS IN FILE READ OPERATION
+
+1. Basic File System receives the READ request.
+
+2. Access Control Module checks permissions.
+
+3. Logical File System calculates the record's byte address.
+
+4. Physical File System determines the storage block.
+
+5. Device Interface Module identifies the device location.
+
+6. Device Manager performs the I/O operation.
+
+7. Data is transferred into memory.
+
+8. The operation reports completion.
+
+------------------------------------------------------------
+LOGICAL BYTE ADDRESS CALCULATION
+
+For fixed-length records:
+
+CBA = (RN - 1) * RL
+
+Example:
+
+Record Number = 7
+
+Record Length = 50 bytes
+
+Calculation:
+
+CBA = (7 - 1) * 50
+
+CBA = 6 * 50
+
+Answer:
+
+CBA = 300 bytes
+
+------------------------------------------------------------
+PHYSICAL BLOCK NUMBER
+
+The Physical Block Number identifies the block containing the requested data.
+
+For a file beginning at a block boundary:
+
+Relative Block Number = floor(CBA / Block Size)
+
+Where:
+
+floor means to keep only the whole-number part.
+
+The relative block number is then mapped to the actual physical storage location.
+
+------------------------------------------------------------
+BLOCK NUMBER EXAMPLE
+
+Given:
+
+CBA = 300 bytes
+
+Block Size = 128 bytes
+
+Formula:
+
+Relative Block Number = floor(CBA / Block Size)
+
+Calculation:
+
+300 / 128 = 2.34375
+
+Keep the whole-number part:
+
+Relative Block Number = 2
+
+The requested byte is in relative Block 2.
+
+------------------------------------------------------------
+OFFSET
+
+An Offset is the position of data within a storage block.
+
+Formula:
+
+Offset = CBA % Block Size
+
+Where:
+
+% means remainder.
+
+Example:
+
+CBA = 300
+
+Block Size = 128
+
+Calculation:
+
+300 % 128 = 44
+
+Answer:
+
+Offset = 44 bytes
+
+------------------------------------------------------------
+BLOCK NUMBER AND OFFSET EXAMPLE
+
+Given:
+
+CBA = 300 bytes
+
+Block Size = 128 bytes
+
+STEP 1: Calculate Block Number.
+
+300 / 128 = 2 remainder 44
+
+Relative Block Number = 2
+
+STEP 2: Calculate Offset.
+
+Offset = 44
+
+Answer:
+
+The requested data begins at Byte 44 inside relative Block 2.
+
+------------------------------------------------------------
+FILE SYSTEM VERIFICATION
+
+The File Manager performs checks at different stages.
+
+1. File Existence Check
+2. Access Permission Check
+3. File Boundary Check
+4. Device Availability Check
+
+These checks help prevent invalid file operations.
+
+------------------------------------------------------------
+FILE EXISTENCE CHECK
+
+The system checks whether the requested file exists.
+
+Example:
+
+A user requests:
+
+OPEN Student.txt
+
+If the file does not exist, the system returns an error.
+
+------------------------------------------------------------
+ACCESS PERMISSION CHECK
+
+The system checks whether the user is allowed to perform the requested operation.
+
+Example:
+
+A user requests WRITE access.
+
+The file allows only READ access.
+
+The system rejects the WRITE request.
+
+------------------------------------------------------------
+FILE BOUNDARY CHECK
+
+The system checks whether the requested record or byte position is valid.
+
+Example:
+
+A file contains 10 records.
+
+A user requests Record 15.
+
+The requested record is outside the file's valid range.
+
+------------------------------------------------------------
+DEVICE AVAILABILITY CHECK
+
+The system verifies that the required storage device exists and can be accessed.
+
+Example:
+
+A file is stored on a removable USB drive.
+
+The USB drive has been disconnected.
+
+The requested operation cannot proceed normally.
+
+------------------------------------------------------------
+FILE ACCESS CONTROL
+
+File Access Control determines who can access files and what operations they can perform.
+
+Its purpose is to protect:
+• Confidentiality
+• Integrity
+• Availability
+
+------------------------------------------------------------
+FILE ACCESS RIGHTS
+
+The textbook describes four basic access rights.
+
+R = READ
+
+W = WRITE
+
+E = EXECUTE
+
+D = DELETE
+
+A user may receive one or several permissions.
+
+------------------------------------------------------------
+READ ACCESS
+
+READ permission allows a user to retrieve file contents.
+
+Example:
+
+A student can open and read lecture notes.
+
+The student cannot necessarily modify the file.
+
+------------------------------------------------------------
+WRITE ACCESS
+
+WRITE permission allows a user to modify file contents.
+
+Example:
+
+A user can update a document.
+
+The exact operations permitted depend on the file system.
+
+------------------------------------------------------------
+EXECUTE ACCESS
+
+EXECUTE permission allows a user to run an executable file or program.
+
+Example:
+
+A user has permission to execute a script.
+
+------------------------------------------------------------
+DELETE ACCESS
+
+DELETE permission allows a user to remove a file.
+
+The rules for deletion depend on the operating system and directory permissions.
+
+------------------------------------------------------------
+ACCESS CONTROL MATRIX
+
+An Access Control Matrix represents permissions for users and files.
+
+Each row represents a file.
+
+Each column represents a user.
+
+Each intersection contains the permissions granted to that user for that file.
+
+------------------------------------------------------------
+ACCESS CONTROL MATRIX EXAMPLE
+
+Suppose:
+
+User 1 has all permissions for File A.
+
+User 2 can only read File A.
+
+User 3 cannot access File A.
+
+Permissions:
+
+User 1 = RWED
+
+User 2 = R---
+
+User 3 = ----
+
+The matrix records these permissions.
+
+------------------------------------------------------------
+BINARY ACCESS CODES
+
+Access permissions can be represented using binary digits.
+
+1 = Permission Allowed
+
+0 = Permission Denied
+
+Permission Order:
+
+R W E D
+
+Example:
+
+R-E-
+
+Binary:
+
+1 0 1 0
+
+Result:
+
+1010
+
+------------------------------------------------------------
+ACCESS CODE EXAMPLES
+
+RWED = 1111
+
+R-E- = 1010
+
+R--- = 1000
+
+-W-- = 0100
+
+--E- = 0010
+
+---D = 0001
+
+---- = 0000
+
+------------------------------------------------------------
+ADVANTAGES OF ACCESS CONTROL MATRIX
+
+• Simple to understand
+• Clearly shows permissions
+• Easy to check user-file relationships
+• Suitable for small systems
+
+------------------------------------------------------------
+DISADVANTAGES OF ACCESS CONTROL MATRIX
+
+• Requires large storage space
+• Many entries may be empty
+• Difficult to manage with many users and files
+• Can become inefficient in large systems
+
+------------------------------------------------------------
+ACCESS CONTROL LIST (ACL)
+
+An Access Control List stores permissions associated with a file or resource.
+
+It identifies which users or groups can access the file.
+
+Example:
+
+File A:
+
+User 1 = RWED
+
+User 2 = R-E-
+
+User 3 = R---
+
+Other Users = No Access
+
+------------------------------------------------------------
+ADVANTAGES OF ACCESS CONTROL LISTS
+
+• Requires less space than a full matrix in many systems
+• Stores permissions for relevant users
+• Supports user and group permissions
+• Easy to inspect access to a particular file
+
+------------------------------------------------------------
+DISADVANTAGES OF ACCESS CONTROL LISTS
+
+• Large lists may become difficult to manage
+• Permission changes require maintenance
+• Checking one user's permissions across many files may be inconvenient
+
+------------------------------------------------------------
+USER ACCESS CATEGORIES
+
+The textbook describes four access categories.
+
+1. SYSTEM
+2. OWNER
+3. GROUP
+4. WORLD
+
+------------------------------------------------------------
+SYSTEM ACCESS
+
+SYSTEM refers to privileged operating system accounts or administrators.
+
+These accounts may have extensive permissions required for system management.
+
+However, actual privileges depend on the operating system.
+
+------------------------------------------------------------
+OWNER ACCESS
+
+OWNER identifies the user associated with a file.
+
+The owner may have permission to:
+• Read
+• Modify
+• Execute
+• Manage access rights
+
+The exact permissions depend on the file system.
+
+------------------------------------------------------------
+GROUP ACCESS
+
+GROUP represents users who belong to a particular group.
+
+Example:
+
+A university creates a group called AI_STUDENTS.
+
+Members may be allowed to read shared lecture notes.
+
+------------------------------------------------------------
+WORLD ACCESS
+
+WORLD refers to users outside the specifically named users or groups.
+
+It is often called Others.
+
+Example:
+
+A public document may allow WORLD read access.
+
+------------------------------------------------------------
+CAPABILITY LIST
+
+A Capability List organizes access information by user or process.
+
+It identifies the resources that the user can access and the permitted operations.
+
+Example:
+
+User 1:
+
+File A = RWED
+
+File B = R---
+
+File C = R-E-
+
+------------------------------------------------------------
+ACCESS CONTROL LIST VS CAPABILITY LIST
+
+ACCESS CONTROL LIST
+
+• Organized around resources.
+• Shows who can access a file.
+• Useful for checking permissions on one file.
+
+CAPABILITY LIST
+
+• Organized around users or processes.
+• Shows which resources can be accessed.
+• Useful for identifying a user's available resources.
+
+------------------------------------------------------------
+ACCESS CONTROL MATRIX VS ACL VS CAPABILITY LIST
+
+ACCESS CONTROL MATRIX
+
+• Rows represent files.
+• Columns represent users.
+• Stores permission combinations.
+• Can require large storage space.
+
+ACCESS CONTROL LIST
+
+• Organized by file.
+• Lists authorized users and permissions.
+• Common in file systems.
+
+CAPABILITY LIST
+
+• Organized by user or process.
+• Lists accessible resources and rights.
+• Supports capability-based security.
+
+------------------------------------------------------------
+FILE SHARING
+
+File Sharing allows multiple users or processes to access the same file.
+
+Benefits:
+• Saves storage space
+• Reduces duplicate files
+• Supports collaboration
+• Allows shared information
+• Can reduce repeated I/O operations
+
+------------------------------------------------------------
+RISKS OF FILE SHARING
+
+• Unauthorized access
+• Accidental modification
+• Conflicting updates
+• Data corruption
+• Security problems
+
+Access control and synchronization help protect shared files.
+
+------------------------------------------------------------
+DATA COMPRESSION
+
+Data Compression reduces the amount of storage space required to represent information.
+
+Compression uses algorithms to encode data more efficiently.
+
+Two main types:
+
+1. Lossless Compression
+2. Lossy Compression
+
+------------------------------------------------------------
+LOSSLESS COMPRESSION
+
+Lossless Compression reduces file size without permanently removing information.
+
+The original data can be reconstructed exactly.
+
+Examples:
+• ZIP
+• PNG
+• Lossless Text Compression
+
+Suitable for:
+• Text Files
+• Program Files
+• Database Records
+• Documents requiring exact recovery
+
+------------------------------------------------------------
+LOSSY COMPRESSION
+
+Lossy Compression reduces file size by permanently removing some information.
+
+The original file cannot be reconstructed exactly.
+
+Examples:
+• JPEG
+• MP3
+• Many MPEG-based media formats
+
+Suitable for:
+• Images
+• Audio
+• Video
+
+------------------------------------------------------------
+LOSSLESS VS LOSSY COMPRESSION
+
+LOSSLESS
+
+• Preserves all original information.
+• Fully reversible.
+• Suitable for text and programs.
+• Often produces less compression than lossy methods for media.
+
+LOSSY
+
+• Permanently removes some information.
+• Not exactly reversible.
+• Suitable for images, audio, and video.
+• Can achieve greater compression.
+
+------------------------------------------------------------
+TEXT COMPRESSION
+
+Text Compression reduces the storage required for text information.
+
+The textbook describes three methods.
+
+1. Repeated Character Compression
+2. Repeated Term Compression
+3. Front-End Compression
+
+------------------------------------------------------------
+REPEATED CHARACTER COMPRESSION
+
+Repeated Character Compression replaces long sequences of repeated characters with shorter representations.
+
+Example:
+
+Original:
+
+ADAMS followed by 10 blank spaces
+
+Compressed:
+
+ADAMSb10
+
+Where:
+
+b10 represents ten blank spaces.
+
+------------------------------------------------------------
+REPEATED ZERO COMPRESSION
+
+Repeated zeros can be represented using a special symbol and count.
+
+Example:
+
+Original:
+
+300000000
+
+Compressed:
+
+3#8
+
+Meaning:
+
+3 followed by eight zeros.
+
+------------------------------------------------------------
+REPEATED TERM COMPRESSION
+
+Repeated Term Compression replaces frequently used words with shorter codes.
+
+Example:
+
+Common database terms:
+
+Student
+Course
+Teacher
+Department
+
+Each term may be assigned a shorter code.
+
+The decompression system uses a dictionary to restore the original terms.
+
+------------------------------------------------------------
+FRONT-END COMPRESSION
+
+Front-End Compression stores the common beginning of consecutive strings only once.
+
+It is useful when records are sorted alphabetically.
+
+Each new entry stores:
+• Number of characters shared with the previous entry
+• Remaining unique characters
+
+------------------------------------------------------------
+FRONT-END COMPRESSION EXAMPLE
+
+Original:
+
+Smith, Betty
+
+Smith, Donald
+
+Smith, Gino
+
+Compressed:
+
+Smith, Betty
+
+7Donald
+
+7Gino
+
+Explanation:
+
+"Smith, " contains seven characters.
+
+The second entry reuses those seven characters and adds "Donald".
+
+The third entry reuses the same seven-character prefix and adds "Gino".
+
+------------------------------------------------------------
+FRONT-END COMPRESSION WORKED EXAMPLE
+
+Previous Entry:
+
+Smithberger, John
+
+New Entry:
+
+Smithbren, Ali
+
+Common Prefix:
+
+Smithb
+
+Number of Shared Characters:
+
+6
+
+Remaining Characters:
+
+ren, Ali
+
+Compressed Entry:
+
+6ren, Ali
+
+------------------------------------------------------------
+ADVANTAGES OF TEXT COMPRESSION
+
+• Reduces storage requirements
+• Reduces repeated information
+• Can improve data transfer efficiency
+• Supports efficient storage of large text collections
+
+------------------------------------------------------------
+DISADVANTAGES OF TEXT COMPRESSION
+
+• Requires compression processing
+• Requires decompression processing
+• Adds software complexity
+• May increase CPU usage
+• Some compressed data cannot be accessed directly without additional structures
+
+------------------------------------------------------------
+COMPRESSION TRADE-OFF
+
+Compression reduces storage space but requires additional processing.
+
+Trade-off:
+
+Less Storage Space
+
+More Compression and Decompression Work
+
+The best compression method depends on the type of data and performance requirements.
+
+------------------------------------------------------------
+JPEG
+
+JPEG is a commonly used image compression format.
+
+It typically uses lossy compression.
+
+Characteristics:
+• Reduces image file size
+• Suitable for photographs
+• Can remove some image information
+• Higher compression may reduce image quality
+
+------------------------------------------------------------
+MPEG
+
+MPEG refers to a family of standards for encoding and compressing digital media.
+
+It is commonly associated with:
+• Video Compression
+• Audio Compression
+• Multimedia Encoding
+
+Many MPEG-based formats use lossy compression.
+
+------------------------------------------------------------
+FILE MANAGEMENT CONCLUSION
+
+The File Manager controls the creation, storage, access, modification, and deletion of files.
+
+It must support:
+• Different File Organizations
+• Different Storage Allocation Methods
+• Different Record Structures
+• Different Access Methods
+• File Protection
+• Data Compression
+
+Efficient file management requires cooperation between the File Manager and Device Manager.
+
+------------------------------------------------------------
+KEY EXAM POINTS
+
+• Noncontiguous Storage allows files to occupy separate disk locations.
+• Extents are groups of allocated storage blocks.
+• Pointers connect file blocks or extents.
+• Storage-Level Linking stores pointers with data blocks.
+• Directory-Level Linking stores links in metadata.
+• Null Pointers indicate the end of a linked sequence.
+• Noncontiguous Storage reduces external fragmentation.
+• Simple linked allocation makes direct access difficult.
+• Indexed Storage uses an index block.
+• Index Blocks contain addresses of file data blocks.
+• Indexed Storage supports direct and sequential access.
+• Multilevel Indexing supports large files.
+• CBA stands for Current Byte Address.
+• RL stands for Record Length.
+• RN stands for Record Number.
+• Sequential Fixed-Length Formula: CBA = CBA + RL.
+• Sequential Variable-Length Formula: CBA = CBA + N + RL.
+• Direct Fixed-Length Formula: CBA = (RN - 1) * RL.
+• Variable-Length Records are harder to access directly without an index.
+• Indexed Sequential Access uses an index to locate records.
+• The Basic File System coordinates file requests.
+• Access Control Verification checks permissions.
+• The Logical File System handles logical record locations.
+• The Physical File System locates physical storage blocks.
+• The Device Interface Module communicates with storage devices.
+• The Device Manager controls hardware operations.
+• Access Control protects files from unauthorized operations.
+• R means Read.
+• W means Write.
+• E means Execute.
+• D means Delete.
+• An Access Control Matrix represents permissions by user and file.
+• ACL stands for Access Control List.
+• ACLs show who can access a resource.
+• Capability Lists show accessible resources for users or processes.
+• File Sharing allows multiple users to access common files.
+• Data Compression reduces storage requirements.
+• Lossless Compression preserves all original information.
+• Lossy Compression permanently removes some information.
+• Repeated Character Compression replaces repeated characters with shorter codes.
+• Repeated Term Compression replaces common terms with shorter codes.
+• Front-End Compression reuses common prefixes.
+• JPEG commonly uses lossy image compression.
+• MPEG includes standards for digital audio and video encoding.
