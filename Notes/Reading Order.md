@@ -29,3 +29,4 @@
 - Concurrent Programming
 - Threads & Concurrent Programming
 - Concurrent Programming Languages
+- Device Management

@@ -372,7 +372,6 @@ PARALLEL PROCESSING
 TYPICAL MULTIPROCESSING CONFIGURATIONS
 
 Three typical configurations:
-
 1. Master/Slave Configuration
 2. Loosely Coupled Configuration
 3. Symmetric Configuration
