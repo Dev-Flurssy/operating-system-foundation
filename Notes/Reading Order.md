@@ -34,3 +34,4 @@
 - Flash Memory
 - IO Subsystem
 - Device Communication
+- Seek Strategy
