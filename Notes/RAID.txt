@@ -1,0 +1,779 @@
+RAID
+
+RAID stands for Redundant Array of Independent Disks.
+
+It is a storage technology that combines multiple physical disks into one logical storage unit.
+
+The operating system can view the array as one storage device.
+
+RAID can improve:
+• Performance
+• Reliability
+• Availability
+• Data recovery after certain disk failures
+
+The benefits depend on the RAID level.
+
+------------------------------------------------------------
+WHY RAID WAS DEVELOPED
+
+RAID was developed to improve storage performance and reliability.
+
+Processors became faster, but mechanical disk access remained relatively slow.
+
+RAID allows multiple disks to cooperate.
+
+This can:
+• Increase data transfer performance
+• Distribute storage workloads
+• Provide redundancy
+• Improve fault tolerance
+
+------------------------------------------------------------
+RAID CONTROLLER
+
+A RAID Controller manages the disks in a RAID array.
+
+Responsibilities:
+• Distribute data across disks
+• Coordinate read and write operations
+• Manage redundancy
+• Detect disk failures
+• Reconstruct recoverable data
+
+------------------------------------------------------------
+RAID ARRAY
+
+A RAID Array is a group of physical disks configured to operate as one logical storage unit.
+
+Example:
+
+RAID Array:
+• Disk 1
+• Disk 2
+• Disk 3
+• Disk 4
+
+The RAID controller coordinates access to these disks.
+
+------------------------------------------------------------
+STRIPING
+
+Striping is the process of dividing data into smaller segments and distributing them across multiple disks.
+
+The segments are called Strips.
+
+Example:
+
+Data is divided into:
+
+Strip 1
+Strip 2
+Strip 3
+Strip 4
+
+Each strip is stored on a different disk.
+
+------------------------------------------------------------
+STRIP
+
+A Strip is a portion of data stored on one disk in a RAID array.
+
+Example:
+
+Disk 1 stores Strip 1.
+
+Disk 2 stores Strip 2.
+
+Disk 3 stores Strip 3.
+
+Disk 4 stores Strip 4.
+
+------------------------------------------------------------
+STRIPE
+
+A Stripe is a set of corresponding strips distributed across the disks in a RAID array.
+
+Example:
+
+Stripe 1 contains:
+
+Strip 1, Strip 2, Strip 3, Strip 4
+
+Stripe 2 contains:
+
+Strip 5, Strip 6, Strip 7, Strip 8
+
+------------------------------------------------------------
+ADVANTAGES OF STRIPING
+
+• Distributes data across multiple disks
+• Supports parallel data access
+• Can improve transfer performance
+• Reduces dependence on one disk for performance
+
+However, striping alone does not provide fault tolerance.
+
+------------------------------------------------------------
+REDUNDANCY
+
+Redundancy means storing additional information that allows data to be recovered after certain failures.
+
+RAID may use:
+• Mirroring
+• Parity
+• Error-Correcting Codes
+
+Redundancy improves fault tolerance but requires additional storage capacity.
+
+------------------------------------------------------------
+RAID LEVELS
+
+The textbook describes seven standard RAID levels:
+
+1. RAID 0
+2. RAID 1
+3. RAID 2
+4. RAID 3
+5. RAID 4
+6. RAID 5
+7. RAID 6
+
+Each level uses a different method of storing data and providing redundancy.
+
+The numbers identify configurations, not a ranking from worst to best.
+
+------------------------------------------------------------
+RAID LEVEL 0
+
+RAID 0 uses Data Striping without redundancy.
+
+Data is divided into strips and distributed across multiple disks.
+
+Characteristics:
+• High performance potential
+• No parity
+• No mirroring
+• No fault tolerance
+• All disks contribute usable storage capacity
+
+------------------------------------------------------------
+RAID 0 EXAMPLE
+
+Four disks are available.
+
+Data is divided into strips.
+
+Disk 1:
+Strip 1, Strip 5, Strip 9
+
+Disk 2:
+Strip 2, Strip 6, Strip 10
+
+Disk 3:
+Strip 3, Strip 7, Strip 11
+
+Disk 4:
+Strip 4, Strip 8, Strip 12
+
+The disks can transfer different strips in parallel.
+
+------------------------------------------------------------
+ADVANTAGES OF RAID 0
+
+• High data transfer performance
+• Uses all disk capacity for data
+• Simple striping arrangement
+• Suitable for noncritical high-performance workloads
+
+------------------------------------------------------------
+DISADVANTAGES OF RAID 0
+
+• No redundancy
+• No parity protection
+• No mirroring
+• Failure of one disk can cause loss of the array's data
+
+RAID 0 is unsuitable when fault tolerance is required.
+
+------------------------------------------------------------
+RAID LEVEL 1
+
+RAID 1 uses Mirroring.
+
+Mirroring means storing duplicate copies of data on separate disks.
+
+Example:
+
+Disk 1 stores Data A.
+
+Disk 2 stores an identical copy of Data A.
+
+If one disk fails, the data can be read from the other disk.
+
+------------------------------------------------------------
+MIRRORING
+
+Mirroring is a technique that stores identical copies of data on multiple disks.
+
+Benefits:
+• Improved data availability
+• Recovery from certain disk failures
+• Read requests may be distributed
+• Simple redundancy model
+
+------------------------------------------------------------
+ADVANTAGES OF RAID 1
+
+• High reliability
+• Data duplication
+• Can survive failure of one disk in a two-disk mirror
+• Read performance may improve
+• Simple recovery from a failed mirror member
+
+------------------------------------------------------------
+DISADVANTAGES OF RAID 1
+
+• Requires duplicate storage capacity
+• Higher storage cost
+• Every write must update the mirrored copies
+• Does not protect against accidental deletion or all forms of corruption
+
+------------------------------------------------------------
+RAID 0 VS RAID 1
+
+RAID 0
+
+• Uses striping.
+• No redundancy.
+• High performance potential.
+• All capacity is usable.
+• Disk failure can destroy the array's data.
+
+RAID 1
+
+• Uses mirroring.
+• Provides redundancy.
+• Stores duplicate copies.
+• Requires additional capacity.
+• Can continue after certain disk failures.
+
+------------------------------------------------------------
+RAID LEVEL 2
+
+RAID 2 uses bit-level striping and Hamming Code for error detection and correction.
+
+Characteristics:
+• Data is divided into very small units.
+• Extra error-correcting bits are stored.
+• Requires multiple synchronized disks.
+• Complex and expensive.
+• Rarely used in practical systems.
+
+------------------------------------------------------------
+HAMMING CODE
+
+Hamming Code is an error-correcting code that adds redundant bits to data.
+
+These bits help detect and correct certain errors.
+
+A standard single-error-correcting Hamming code can correct one-bit errors.
+
+With an additional overall parity bit, it can also detect double-bit errors.
+
+------------------------------------------------------------
+RAID 2 EXAMPLE
+
+Suppose four data bits must be stored.
+
+A Hamming (7,4) code adds three check bits.
+
+Total Bits:
+
+4 + 3 = 7 bits
+
+In the textbook's example:
+
+• Four disks store data bits.
+• Three disks store check bits.
+
+Total:
+
+7 disks
+
+------------------------------------------------------------
+ADVANTAGES OF RAID 2
+
+• Provides error correction
+• Can detect and correct certain bit errors
+• Supports parallel data transfers
+
+------------------------------------------------------------
+DISADVANTAGES OF RAID 2
+
+• Complex implementation
+• Requires synchronized disks
+• Additional disks are needed
+• Expensive compared with common RAID levels
+• Rarely used
+
+------------------------------------------------------------
+RAID LEVEL 3
+
+RAID 3 uses byte-level striping with a dedicated parity disk.
+
+Data is distributed across several disks.
+
+One additional disk stores parity information.
+
+Example:
+
+• Disk 1 stores data.
+• Disk 2 stores data.
+• Disk 3 stores data.
+• Disk 4 stores data.
+• Disk 5 stores parity.
+
+------------------------------------------------------------
+PARITY
+
+Parity is redundant information calculated from stored data.
+
+It allows missing data to be reconstructed after certain failures.
+
+In RAID systems, parity is commonly calculated using XOR operations.
+
+Example:
+
+A XOR B XOR C = P
+
+Where:
+
+P = Parity
+
+If one data value is missing, it can be reconstructed using the remaining data and parity.
+
+------------------------------------------------------------
+ADVANTAGES OF RAID 3
+
+• Supports large sequential transfers
+• Provides redundancy
+• Can recover from one disk failure
+• Uses less redundancy capacity than mirroring
+
+------------------------------------------------------------
+DISADVANTAGES OF RAID 3
+
+• Requires a dedicated parity disk
+• Disks must operate in a coordinated manner
+• Poor performance for some independent small requests
+• Rarely used in modern systems
+
+------------------------------------------------------------
+RAID LEVEL 4
+
+RAID 4 uses block-level striping with a dedicated parity disk.
+
+Data blocks are distributed across multiple disks.
+
+One disk stores parity blocks.
+
+Characteristics:
+• Block-level striping
+• Dedicated parity disk
+• Supports independent reads
+• Can recover from one disk failure
+
+------------------------------------------------------------
+RAID 4 EXAMPLE
+
+Four disks are available.
+
+Disk 1:
+Data Blocks
+
+Disk 2:
+Data Blocks
+
+Disk 3:
+Data Blocks
+
+Disk 4:
+Parity Blocks
+
+The parity disk stores information needed to reconstruct data after a disk failure.
+
+------------------------------------------------------------
+ADVANTAGES OF RAID 4
+
+• Good independent read performance
+• Provides fault tolerance
+• Can recover from one disk failure
+• Uses block-level striping
+
+------------------------------------------------------------
+DISADVANTAGES OF RAID 4
+
+The main disadvantage is the Dedicated Parity Disk Bottleneck.
+
+Every small write may require updating parity.
+
+Because parity is stored on one disk, that disk may become heavily used.
+
+This can reduce write performance.
+
+------------------------------------------------------------
+PARITY DISK BOTTLENECK
+
+A Parity Disk Bottleneck occurs when many write operations require access to the same parity disk.
+
+Example:
+
+Process A updates data.
+
+Process B updates different data.
+
+Both operations require updates to the dedicated parity disk.
+
+The parity disk may become overloaded.
+
+------------------------------------------------------------
+RAID LEVEL 5
+
+RAID 5 uses block-level striping with distributed parity.
+
+Unlike RAID 4, parity information is spread across the disks.
+
+Characteristics:
+• Distributed parity
+• No single dedicated parity disk
+• Good read performance
+• Can survive one disk failure
+• Requires at least three disks
+
+------------------------------------------------------------
+DISTRIBUTED PARITY
+
+Distributed Parity means parity blocks are stored across different disks rather than on one dedicated disk.
+
+Example:
+
+Stripe 1:
+Parity stored on Disk 4.
+
+Stripe 2:
+Parity stored on Disk 3.
+
+Stripe 3:
+Parity stored on Disk 2.
+
+Stripe 4:
+Parity stored on Disk 1.
+
+This distributes parity-related work.
+
+------------------------------------------------------------
+ADVANTAGES OF RAID 5
+
+• Good read performance
+• Distributed parity
+• Better write-load distribution than RAID 4
+• Can survive one disk failure
+• Efficient use of storage capacity
+
+------------------------------------------------------------
+DISADVANTAGES OF RAID 5
+
+• Write operations require parity updates
+• Rebuilding a failed disk can be slow
+• Performance may decrease during rebuilding
+• A second disk failure during rebuilding can cause data loss
+
+------------------------------------------------------------
+RAID 4 VS RAID 5
+
+RAID 4
+
+• Block-level striping
+• Dedicated parity disk
+• Can survive one disk failure
+• Parity disk may become a bottleneck
+
+RAID 5
+
+• Block-level striping
+• Distributed parity
+• Can survive one disk failure
+• Avoids a single dedicated parity disk bottleneck
+
+------------------------------------------------------------
+RAID LEVEL 6
+
+RAID 6 uses block-level striping with two independent parity calculations.
+
+The additional redundancy allows the array to recover from two disk failures.
+
+Characteristics:
+• Dual parity
+• Distributed redundancy
+• Can survive two disk failures
+• Requires at least four disks
+• Higher write overhead than RAID 5
+
+------------------------------------------------------------
+DUAL PARITY
+
+Dual Parity means storing two independent sets of redundancy information.
+
+These allow missing data to be reconstructed even when two disks fail.
+
+RAID 6 uses dual parity to provide stronger fault tolerance than RAID 5.
+
+------------------------------------------------------------
+ADVANTAGES OF RAID 6
+
+• Can survive two disk failures
+• Provides stronger fault tolerance than RAID 5
+• Suitable for larger disk arrays
+• Reduces the risk of data loss during rebuilding
+
+------------------------------------------------------------
+DISADVANTAGES OF RAID 6
+
+• Requires additional storage capacity
+• Higher write overhead
+• More complex parity calculations
+• Rebuilding can take significant time
+• More complex than RAID 5
+
+------------------------------------------------------------
+RAID 5 VS RAID 6
+
+RAID 5
+
+• Single distributed parity
+• Can survive one disk failure
+• Lower redundancy overhead
+• Generally lower write overhead
+
+RAID 6
+
+• Dual distributed parity
+• Can survive two disk failures
+• Higher redundancy overhead
+• Generally higher write overhead
+
+------------------------------------------------------------
+RAID LEVEL COMPARISON
+
+RAID 0
+• Striping
+• No redundancy
+• High performance potential
+
+RAID 1
+• Mirroring
+• Duplicate data
+• High reliability
+
+RAID 2
+• Hamming Code
+• Bit-level striping
+• Error correction
+
+RAID 3
+• Byte-level striping
+• Dedicated parity disk
+• One-disk fault tolerance
+
+RAID 4
+• Block-level striping
+• Dedicated parity disk
+• One-disk fault tolerance
+
+RAID 5
+• Block-level striping
+• Distributed parity
+• One-disk fault tolerance
+
+RAID 6
+• Block-level striping
+• Dual distributed parity
+• Two-disk fault tolerance
+
+------------------------------------------------------------
+NESTED RAID LEVELS
+
+Nested RAID combines two or more RAID configurations.
+
+The purpose is to combine advantages such as:
+• Performance
+• Redundancy
+• Reliability
+• Fault Tolerance
+
+Examples:
+• RAID 01
+• RAID 10
+• RAID 03
+• RAID 30
+• RAID 50
+• RAID 60
+
+------------------------------------------------------------
+RAID 01
+
+RAID 01 is also written as RAID 0+1.
+
+It combines striping and mirroring.
+
+A RAID 0 array is mirrored to another RAID 0 array.
+
+Structure:
+
+RAID 1 containing two RAID 0 arrays.
+
+------------------------------------------------------------
+RAID 10
+
+RAID 10 is also written as RAID 1+0.
+
+It combines mirroring and striping.
+
+Data is mirrored across disk pairs.
+
+The mirrored pairs are then striped together.
+
+Structure:
+
+RAID 0 containing multiple RAID 1 groups.
+
+------------------------------------------------------------
+RAID 10 EXAMPLE
+
+Four disks are available.
+
+Mirror Pair 1:
+• Disk 1
+• Disk 2
+
+Mirror Pair 2:
+• Disk 3
+• Disk 4
+
+Each pair stores duplicate data.
+
+Data is striped across the two mirrored pairs.
+
+This combines performance and redundancy.
+
+------------------------------------------------------------
+ADVANTAGES OF RAID 10
+
+• Good read performance
+• Good write performance
+• Mirrored redundancy
+• Fast recovery compared with many parity RAID configurations
+• Suitable for demanding workloads
+
+------------------------------------------------------------
+DISADVANTAGES OF RAID 10
+
+• Requires significant additional storage capacity
+• Higher hardware cost
+• At least four disks are commonly required
+• Fault tolerance depends on which disks fail
+
+------------------------------------------------------------
+RAID 01 VS RAID 10
+
+RAID 01
+
+• Mirroring of striped arrays
+• RAID 1 over RAID 0
+• Can be vulnerable after certain disk failures
+
+RAID 10
+
+• Striping across mirrored groups
+• RAID 0 over RAID 1
+• Often provides better fault tolerance than RAID 01
+
+------------------------------------------------------------
+RAID 03 AND RAID 30
+
+RAID 03
+
+Combines RAID 0 and RAID 3.
+
+It uses RAID 3-style parity protection across striped groups.
+
+RAID 30
+
+Uses RAID 0 striping across multiple RAID 3 groups.
+
+These are less common nested RAID configurations.
+
+------------------------------------------------------------
+RAID 50
+
+RAID 50 combines RAID 5 and RAID 0.
+
+It uses striping across multiple RAID 5 groups.
+
+Advantages:
+• Improved performance potential
+• Distributed parity protection
+• Can tolerate certain multiple-disk failure combinations
+
+------------------------------------------------------------
+RAID 60
+
+RAID 60 combines RAID 6 and RAID 0.
+
+It uses striping across multiple RAID 6 groups.
+
+Advantages:
+• Strong fault tolerance
+• Can tolerate up to two disk failures per RAID 6 group
+• Suitable for large storage arrays
+
+------------------------------------------------------------
+ADVANTAGES OF NESTED RAID
+
+• Combines performance and redundancy
+• Supports larger storage arrays
+• Can improve fault tolerance
+• Provides flexible storage configurations
+
+------------------------------------------------------------
+DISADVANTAGES OF NESTED RAID
+
+• More complex configuration
+• Higher hardware costs
+• Additional storage overhead
+• More complicated management
+• Fault tolerance depends on the arrangement of disks
+
+------------------------------------------------------------
+RAID IS NOT A BACKUP
+
+RAID improves availability and protects against certain hardware failures.
+
+However, RAID does not replace regular backups.
+
+RAID may not protect against:
+• Accidental deletion
+• Malware
+• File corruption
+• Theft
+• Fire
+• Complete system destruction
+
+Important:
+
+RAID provides redundancy.
+
+Backups provide separate recoverable copies of data.
+
+------------------------------------------------------------
