@@ -1,0 +1,1611 @@
+DEVICE MANAGEMENT
+
+Device Management is the process of controlling and coordinating peripheral devices connected to a computer system.
+
+The Device Manager is responsible for managing these devices.
+
+Examples:
+• Printers
+• Storage Drives
+• Keyboards
+• Scanners
+• Cameras
+• USB Devices
+
+The Device Manager must balance the limited number of available devices with the demands of users and processes.
+
+------------------------------------------------------------
+DEVICE MANAGER
+
+The Device Manager is the part of the operating system responsible for controlling peripheral devices.
+
+It ensures that devices are allocated and used efficiently.
+
+Its responsibilities include:
+• Monitoring device status
+• Managing device requests
+• Allocating devices
+• Deallocating devices
+• Resolving device conflicts
+• Enforcing device allocation policies
+
+------------------------------------------------------------
+FUNCTIONS OF DEVICE MANAGEMENT
+
+Device Management involves four basic functions:
+
+1. Monitoring Device Status
+2. Enforcing Allocation Policies
+3. Allocating Devices
+4. Deallocating Devices
+
+These functions help the operating system manage limited hardware resources.
+
+------------------------------------------------------------
+MONITORING DEVICE STATUS
+
+The Device Manager monitors the condition of peripheral devices.
+
+It determines whether a device is:
+• Available
+• Busy
+• In use
+• Waiting for a request
+• Experiencing an error
+
+Example:
+
+A printer is currently printing a document.
+
+The Device Manager records that the printer is busy.
+
+Other print requests must wait or be queued.
+
+------------------------------------------------------------
+DEVICE ALLOCATION POLICIES
+
+Device Allocation Policies are rules used to determine which process receives a device and for how long.
+
+The Device Manager considers:
+• Device availability
+• Process priority
+• Order of requests
+• Device requirements
+• Allocation policies
+
+Example:
+
+Process A and Process B request the same printer.
+
+The Device Manager decides which request should be handled first.
+
+------------------------------------------------------------
+DEVICE ALLOCATION
+
+Device Allocation is the process of assigning a device to a job or process.
+
+Example:
+
+Process A requests a printer.
+
+The Device Manager checks whether the printer is available.
+
+If available, the printer is allocated to Process A.
+
+If unavailable, the request may be placed in a waiting queue.
+
+------------------------------------------------------------
+DEVICE DEALLOCATION
+
+Device Deallocation is the process of releasing a device after it is no longer needed.
+
+Deallocation occurs at two levels:
+
+1. Process Level
+2. Job Level
+
+PROCESS LEVEL
+
+A device is temporarily released after an I/O operation is completed.
+
+JOB LEVEL
+
+A device is permanently released from the job's allocation when the job finishes.
+
+------------------------------------------------------------
+TYPES OF DEVICES
+
+Peripheral devices are divided into three categories:
+
+1. Dedicated Devices
+2. Shared Devices
+3. Virtual Devices
+
+The classification depends on how the Device Manager allocates and manages them.
+
+------------------------------------------------------------
+DEDICATED DEVICES
+
+A Dedicated Device is assigned to only one job at a time.
+
+The device remains allocated to that job until it is released.
+
+Examples in traditional systems:
+• Tape Drives
+• Printers
+• Plotters
+
+Characteristics:
+• Used by one job at a time
+• Provides exclusive access
+• Prevents conflicting operations
+• May remain allocated even when temporarily idle
+
+------------------------------------------------------------
+ADVANTAGES OF DEDICATED DEVICES
+
+• Simple device allocation
+• Exclusive access to resources
+• Reduced conflicts between jobs
+• Predictable device usage
+
+------------------------------------------------------------
+DISADVANTAGES OF DEDICATED DEVICES
+
+The main disadvantage is inefficient resource utilization.
+
+A device may remain allocated even when the job is not actively using it.
+
+Example:
+
+Process A owns a printer.
+
+Process A is performing calculations.
+
+The printer remains reserved even though it is idle.
+
+Other processes cannot use it until it is released.
+
+------------------------------------------------------------
+SHARED DEVICES
+
+A Shared Device can serve requests from multiple processes.
+
+The Device Manager coordinates access to prevent conflicts.
+
+Examples:
+• Hard Disks
+• Shared Storage Devices
+• Direct Access Storage Devices
+
+Characteristics:
+• Multiple processes can request access.
+• Requests are coordinated.
+• Device utilization may improve.
+• Scheduling is required to prevent conflicts.
+
+------------------------------------------------------------
+DEVICE SHARING
+
+Device Sharing allows multiple processes to use the same device.
+
+Example:
+
+Process A requests data from a disk.
+
+Process B also requests data from the same disk.
+
+The Device Manager determines the order in which the requests are handled.
+
+This prevents conflicting device operations.
+
+------------------------------------------------------------
+ADVANTAGES OF SHARED DEVICES
+
+• Better resource utilization
+• Multiple processes can access a device
+• Reduced unnecessary device reservation
+• Improved system efficiency
+
+------------------------------------------------------------
+DISADVANTAGES OF SHARED DEVICES
+
+• Require careful scheduling
+• May experience resource conflicts
+• Processes may wait for access
+• Synchronization may be necessary
+
+------------------------------------------------------------
+VIRTUAL DEVICES
+
+A Virtual Device is a logical device created through software to provide an alternative way of accessing physical hardware.
+
+In the textbook, virtual devices are described as dedicated devices made shareable through software.
+
+Example:
+
+A printer is normally used by one print job at a time.
+
+Spooling allows multiple processes to submit print requests.
+
+The requests are stored and printed in sequence.
+
+------------------------------------------------------------
+SPOOLING
+
+Spooling is a technique that temporarily stores I/O requests or data before sending them to a slower device.
+
+It is commonly used for printing.
+
+Instead of sending output directly to the printer, the operating system stores print jobs in a queue.
+
+The printer processes them when ready.
+
+------------------------------------------------------------
+HOW SPOOLING WORKS
+
+Example:
+
+Three processes want to print documents.
+
+Steps:
+
+1. Process A submits a print request.
+2. Process B submits a print request.
+3. Process C submits a print request.
+4. The requests are stored in a print queue.
+5. The printer processes one job at a time.
+6. Completed jobs are removed from the queue.
+
+The processes do not need to wait while the printer physically prints every page.
+
+------------------------------------------------------------
+ADVANTAGES OF SPOOLING
+
+• Allows multiple processes to submit I/O requests
+• Improves device utilization
+• Reduces application waiting time
+• Organizes device requests
+• Allows slow devices to operate independently of faster processes
+
+------------------------------------------------------------
+DEDICATED VS SHARED VS VIRTUAL DEVICES
+
+DEDICATED DEVICE
+
+• Assigned to one job at a time
+• Provides exclusive access
+• May waste resources when idle
+
+SHARED DEVICE
+
+• Serves requests from multiple processes
+• Requires scheduling
+• Improves resource utilization
+
+VIRTUAL DEVICE
+
+• Provides logical access to physical hardware
+• May use spooling
+• Allows multiple requests to be queued
+• Makes some dedicated devices appear shareable
+
+------------------------------------------------------------
+USB CONTROLLER
+
+USB stands for Universal Serial Bus.
+
+A USB Controller manages communication between the computer and connected USB devices.
+
+Examples:
+• Flash Drives
+• Keyboards
+• Cameras
+• Scanners
+• Musical Keyboards
+
+The USB Controller coordinates data transfers between devices and the computer.
+
+------------------------------------------------------------
+USB HOST
+
+A USB Host controls communication with USB devices.
+
+It identifies connected devices and manages their data transfers.
+
+In conventional USB systems, one host controller can address up to 127 devices through USB hubs.
+
+Each connected device receives an address used for communication.
+
+------------------------------------------------------------
+USB BANDWIDTH ALLOCATION
+
+USB Bandwidth Allocation determines how communication capacity is distributed among connected devices.
+
+The textbook describes three priority levels:
+
+1. High Priority
+2. Medium Priority
+3. Low Priority
+
+The actual USB transfer mechanisms depend on the type of data being transferred.
+
+------------------------------------------------------------
+HIGH-PRIORITY USB TRANSFERS
+
+High-priority transfers support time-sensitive data.
+
+Examples:
+• Audio
+• Video
+
+Characteristics:
+• Require predictable timing
+• Delays may affect performance
+• Continuous data delivery is important
+
+------------------------------------------------------------
+MEDIUM-PRIORITY USB TRANSFERS
+
+Medium-priority transfers support devices that require responsive communication.
+
+Examples:
+• Keyboards
+• Joysticks
+
+Characteristics:
+• Transfer relatively small amounts of data
+• Require timely responses
+• Can tolerate some delay
+
+------------------------------------------------------------
+LOW-PRIORITY USB TRANSFERS
+
+The textbook associates lower-priority transfers with bulk data movement.
+
+Examples:
+• Printers
+• Scanners
+• File Transfers
+
+Characteristics:
+• Large amounts of data may be transferred
+• Transfer speed can vary
+• Correct delivery is more important than strict timing
+
+------------------------------------------------------------
+IMPORTANT DEVICE CHARACTERISTICS
+
+Two major characteristics distinguish peripheral devices:
+
+1. Speed
+2. Degree of Sharability
+
+SPEED
+
+How quickly a device transfers or accesses data.
+
+SHARABILITY
+
+How easily multiple processes can use the same device.
+
+------------------------------------------------------------
+STORAGE MEDIA
+
+Storage Media are physical materials or devices used to store computer data.
+
+The textbook divides storage media into two major categories:
+
+1. Sequential Access Storage Media
+2. Direct Access Storage Devices
+
+------------------------------------------------------------
+SEQUENTIAL ACCESS STORAGE
+
+Sequential Access Storage stores records one after another.
+
+To retrieve a particular record, the system may need to pass through earlier records.
+
+Example:
+• Magnetic Tape
+
+Characteristics:
+• Data is stored sequentially.
+• Access depends on record position.
+• Searching for distant records can be slow.
+• Suitable for sequential processing and backups.
+
+------------------------------------------------------------
+DIRECT ACCESS STORAGE
+
+Direct Access Storage allows the system to access a particular storage location without reading every preceding record.
+
+Examples:
+• Magnetic Disks
+• Optical Discs
+• Flash Memory
+
+Characteristics:
+• Supports direct access to data
+• Suitable for random access
+• Generally faster for retrieving individual records than magnetic tape
+
+------------------------------------------------------------
+SEQUENTIAL VS DIRECT ACCESS
+
+SEQUENTIAL ACCESS
+
+• Records are accessed in sequence.
+• Access time depends heavily on position.
+• Suitable for sequential workloads.
+• Example: Magnetic Tape
+
+DIRECT ACCESS
+
+• Specific locations can be accessed directly.
+• Does not require reading all earlier records.
+• Suitable for random access.
+• Example: Hard Disk
+
+------------------------------------------------------------
+MAGNETIC TAPE
+
+Magnetic Tape is a sequential storage medium that records data magnetically.
+
+Records are stored one after another along the tape.
+
+Characteristics:
+• Sequential access
+• Large storage capacity
+• Low cost per unit of stored data in suitable applications
+• Slow random access
+• Commonly used for backup and archival storage
+
+------------------------------------------------------------
+HOW MAGNETIC TAPE WORKS
+
+Magnetic tape passes beneath a read/write head.
+
+The head reads or writes magnetic information.
+
+To locate a record, the tape moves until the required position is reached.
+
+Example:
+
+Records:
+
+A → B → C → D → E
+
+To access Record E from the beginning, the tape must move past the earlier records.
+
+------------------------------------------------------------
+MAGNETIC TAPE TRACKS
+
+Traditional magnetic tapes can contain multiple parallel tracks.
+
+The textbook describes a nine-track magnetic tape.
+
+• Eight tracks store data.
+• One track stores parity information.
+
+The parity track helps detect certain data errors.
+
+------------------------------------------------------------
+PARITY BIT
+
+A Parity Bit is an additional bit used for error detection.
+
+It helps determine whether transmitted or stored data may contain an error.
+
+Two common types:
+
+1. Even Parity
+2. Odd Parity
+
+Parity checking can detect certain errors but cannot detect every possible error.
+
+------------------------------------------------------------
+TAPE DENSITY
+
+Tape Density describes how much data is stored along a given length of magnetic tape.
+
+The textbook uses:
+
+1600 bytes per inch
+
+A higher recording density allows more data to fit into the same length of tape.
+
+------------------------------------------------------------
+TAPE DENSITY EXAMPLE
+
+Assume:
+
+Tape Density = 1600 bytes per inch
+
+Record Size = 160 bytes
+
+Number of records per inch:
+
+1600 / 160 = 10 records
+
+Therefore:
+
+One inch of tape can theoretically hold 10 records without considering gaps.
+
+------------------------------------------------------------
+INTERRECORD GAP (IRG)
+
+An Interrecord Gap is a space between individually recorded records on magnetic tape.
+
+It allows the tape mechanism room to stop and start between records.
+
+The textbook uses:
+
+IRG = 0.5 inch
+
+These gaps consume storage space.
+
+------------------------------------------------------------
+INTERRECORD GAP EXAMPLE
+
+Assume:
+
+Number of Records = 10
+
+Size of Each Record = 0.1 inch
+
+Gap Between Records = 0.5 inch
+
+Total Data Length:
+
+10 * 0.1 = 1 inch
+
+Number of Gaps:
+
+10 - 1 = 9 gaps
+
+Total Gap Length:
+
+9 * 0.5 = 4.5 inches
+
+Total Tape Used:
+
+1 + 4.5 = 5.5 inches
+
+Therefore:
+
+10 records require 5.5 inches of tape.
+
+------------------------------------------------------------
+PROBLEM WITH INTERRECORD GAPS
+
+Interrecord gaps waste tape space.
+
+In the previous example:
+
+Actual Data = 1 inch
+
+Gap Space = 4.5 inches
+
+Total Space = 5.5 inches
+
+Most of the tape is used for gaps rather than data.
+
+Blocking can reduce this waste.
+
+------------------------------------------------------------
+BLOCKING
+
+Blocking is the process of grouping multiple logical records into one physical block before storing them.
+
+Instead of separating every record with a gap, several records are stored together.
+
+Example:
+
+Records:
+
+A, B, C, D, E
+
+Block:
+
+[A B C D E]
+
+This reduces the number of gaps required.
+
+------------------------------------------------------------
+LOGICAL RECORD VS PHYSICAL RECORD
+
+LOGICAL RECORD
+
+A unit of data recognized by an application.
+
+Example:
+One student's record.
+
+PHYSICAL RECORD
+
+A unit of data transferred during one physical I/O operation.
+
+A physical record may contain several logical records.
+
+------------------------------------------------------------
+INTERBLOCK GAP (IBG)
+
+An Interblock Gap is a space between blocks of records on magnetic tape.
+
+Instead of inserting a gap between every logical record, gaps separate larger blocks.
+
+This reduces wasted tape space.
+
+------------------------------------------------------------
+BLOCKING EXAMPLE
+
+Assume:
+
+10 records
+
+Each record = 0.1 inch
+
+Total Data Length:
+
+10 * 0.1 = 1 inch
+
+Interblock Gap:
+
+0.5 inch
+
+Total Tape Used:
+
+1 + 0.5 = 1.5 inches
+
+The textbook's illustrated blocked arrangement uses 1.5 inches.
+
+Without blocking:
+
+5.5 inches
+
+With blocking:
+
+1.5 inches
+
+Space Saved:
+
+5.5 - 1.5 = 4 inches
+
+------------------------------------------------------------
+ADVANTAGES OF BLOCKING
+
+Blocking has two major advantages.
+
+1. Fewer I/O Operations
+
+One READ operation can transfer several logical records.
+
+2. Reduced Tape Waste
+
+Fewer gaps are required between records.
+
+This improves storage efficiency.
+
+------------------------------------------------------------
+DISADVANTAGES OF BLOCKING
+
+Blocking has two disadvantages.
+
+1. Additional Overhead
+
+Software must manage blocking, deblocking, and recordkeeping.
+
+2. Buffer Requirements
+
+An entire block may need to be loaded into memory even when only one record is required.
+
+This can waste buffer space.
+
+------------------------------------------------------------
+DEBLOCKING
+
+Deblocking is the process of separating a physical block into its individual logical records.
+
+Example:
+
+Stored Block:
+
+[A B C D]
+
+After Deblocking:
+
+Record A
+Record B
+Record C
+Record D
+
+Deblocking is necessary when applications need individual records.
+
+------------------------------------------------------------
+BUFFER IN BLOCKING
+
+A Buffer is a temporary memory area used during data transfer.
+
+When a block is read from tape, it is transferred into a buffer.
+
+The buffer must have enough space to hold the block being transferred.
+
+Example:
+
+Block Size = 4000 bytes
+
+Required Buffer Capacity:
+
+At least 4000 bytes
+
+------------------------------------------------------------
+TRANSFER RATE
+
+Transfer Rate measures how much data a device can transfer per second.
+
+For magnetic tape:
+
+Transfer Rate = Density * Transport Speed
+
+Where:
+
+Density = Bytes per inch
+
+Transport Speed = Inches per second
+
+Result:
+
+Bytes per second
+
+------------------------------------------------------------
+TRANSFER RATE EXAMPLE
+
+Given:
+
+Density = 1600 bytes/inch
+
+Transport Speed = 200 inches/second
+
+Formula:
+
+Transfer Rate = Density * Transport Speed
+
+Calculation:
+
+1600 * 200 = 320,000 bytes/second
+
+Answer:
+
+Transfer Rate = 320,000 bytes/second
+
+------------------------------------------------------------
+TRANSPORT SPEED
+
+Transport Speed is the speed at which magnetic tape moves past the read/write head.
+
+It is measured in:
+
+Inches per Second (ips)
+
+Example:
+
+Transport Speed = 200 ips
+
+This means the tape moves 200 inches in one second.
+
+------------------------------------------------------------
+MAGNETIC TAPE ACCESS TIME
+
+Access Time is the time required to locate and retrieve data.
+
+For magnetic tape, access time depends heavily on the record's position.
+
+A record near the beginning is generally accessed faster than one near the end.
+
+------------------------------------------------------------
+MAGNETIC TAPE ACCESS TIME EXAMPLE
+
+Given:
+
+Tape Length = 2400 feet
+
+Transport Speed = 200 inches/second
+
+Convert feet to inches:
+
+2400 * 12 = 28,800 inches
+
+Time:
+
+28,800 / 200 = 144 seconds
+
+Convert to minutes:
+
+144 / 60 = 2.4 minutes
+
+The textbook rounds this to approximately 2.5 minutes.
+
+------------------------------------------------------------
+MAXIMUM ACCESS TIME
+
+Maximum Access Time is the time needed to reach the farthest record from the starting position.
+
+For the textbook's example:
+
+Maximum Access Time ≈ 2.5 minutes
+
+This assumes the tape must travel almost its entire length.
+
+------------------------------------------------------------
+AVERAGE ACCESS TIME
+
+Average Access Time is the expected time needed to locate a record.
+
+For the textbook's simplified tape example:
+
+Average Access Time = Maximum Access Time / 2
+
+Calculation:
+
+2.5 / 2 = 1.25 minutes
+
+Answer:
+
+Average Access Time ≈ 1.25 minutes
+
+------------------------------------------------------------
+SEQUENTIAL ACCESS TIME
+
+Sequential Access Time is the time required to access the next record in sequence.
+
+The textbook gives:
+
+Sequential Access Time = 0.003 seconds
+
+Convert to milliseconds:
+
+0.003 * 1000 = 3 ms
+
+Answer:
+
+3 milliseconds
+
+------------------------------------------------------------
+MAGNETIC TAPE ACCESS TIME SUMMARY
+
+For the textbook's example:
+
+Maximum Access Time:
+2.5 minutes
+
+Average Access Time:
+1.25 minutes
+
+Sequential Access Time:
+3 milliseconds
+
+These are illustrative values for the specified tape system, not universal tape access times.
+
+------------------------------------------------------------
+WHEN MAGNETIC TAPE IS USEFUL
+
+Magnetic tape is suitable for workloads that access large amounts of data sequentially.
+
+Examples:
+• System Backups
+• Archival Storage
+• Long-Term Data Retention
+• Large Sequential Data Processing
+
+It is less suitable for frequent random access.
+
+------------------------------------------------------------
+DIRECT ACCESS STORAGE DEVICES (DASD)
+
+DASD stands for Direct Access Storage Device.
+
+A DASD allows data to be read or written at a specific storage location.
+
+The textbook identifies three categories:
+
+1. Magnetic Disks
+2. Optical Discs
+3. Flash Memory
+
+------------------------------------------------------------
+MAGNETIC DISKS
+
+Magnetic Disks store data using magnetic recording surfaces.
+
+Examples:
+• Hard Disk Drives
+• Traditional Magnetic Disk Systems
+
+Data is organized into tracks and sectors.
+
+Two traditional magnetic disk configurations are:
+
+1. Fixed-Head Disks
+2. Movable-Head Disks
+
+------------------------------------------------------------
+FIXED-HEAD MAGNETIC DISK
+
+A Fixed-Head Magnetic Disk has read/write heads permanently positioned over individual tracks.
+
+The heads do not need to move between tracks.
+
+Characteristics:
+• Very fast track access
+• No mechanical seek movement between tracks
+• Requires many read/write heads
+• Expensive to manufacture
+• Less storage-efficient than movable-head designs
+
+------------------------------------------------------------
+ADVANTAGES OF FIXED-HEAD DISKS
+
+• Fast access to tracks
+• No head movement between tracks
+• Reduced mechanical positioning delays
+• Suitable for specialized high-speed applications
+
+------------------------------------------------------------
+DISADVANTAGES OF FIXED-HEAD DISKS
+
+• High manufacturing cost
+• Requires many read/write heads
+• More complex hardware
+• Lower storage density in traditional designs
+
+------------------------------------------------------------
+MOVABLE-HEAD MAGNETIC DISK
+
+A Movable-Head Magnetic Disk uses read/write heads that move across disk surfaces.
+
+A hard disk drive is a common example.
+
+Characteristics:
+• Uses rotating magnetic platters
+• Read/write heads move between tracks
+• Stores data in tracks and sectors
+• Supports direct access
+• Provides high storage capacity
+
+------------------------------------------------------------
+DISK PLATTER
+
+A Platter is a circular disk coated with magnetic material.
+
+It stores data on its recording surfaces.
+
+A hard disk may contain:
+• One platter
+• Multiple platters
+
+Multiple platters can be stacked together.
+
+------------------------------------------------------------
+DISK PACK
+
+A Disk Pack is a collection of magnetic platters mounted on a common spindle.
+
+Characteristics:
+• Multiple platters
+• Multiple recording surfaces
+• Read/write heads
+• Common rotating spindle
+
+The platters rotate together.
+
+------------------------------------------------------------
+READ/WRITE HEAD
+
+A Read/Write Head is a component used to read data from or write data to a storage surface.
+
+READ OPERATION
+
+Retrieves stored data.
+
+WRITE OPERATION
+
+Records data onto the storage medium.
+
+In a hard disk, the head operates extremely close to the rotating platter surface.
+
+------------------------------------------------------------
+DISK TRACK
+
+A Track is a circular path on a magnetic disk where data is stored.
+
+Tracks are arranged as concentric circles.
+
+In the textbook's traditional disk model:
+
+Track 0 = Outermost Track
+
+Higher-numbered tracks are closer to the center.
+
+------------------------------------------------------------
+DISK SECTOR
+
+A Sector is a subdivision of a disk track.
+
+It represents a unit of addressable storage.
+
+A track contains multiple sectors.
+
+Data is stored and retrieved through these sectors.
+
+------------------------------------------------------------
+DISK CYLINDER
+
+A Cylinder is a collection of tracks located at the same radial position on different recording surfaces.
+
+Example:
+
+Track 10 on Surface 1
+
+Track 10 on Surface 2
+
+Track 10 on Surface 3
+
+Together, these tracks form Cylinder 10.
+
+------------------------------------------------------------
+WHY CYLINDERS ARE IMPORTANT
+
+In traditional disk packs, the read/write heads move together.
+
+When the heads are positioned at a particular track number, they can access corresponding tracks on different surfaces.
+
+This reduces the need for repeated head movement.
+
+------------------------------------------------------------
+DISK ADDRESSING
+
+Traditional magnetic disk addressing uses three pieces of information:
+
+1. Cylinder Number
+2. Head or Surface Number
+3. Sector Number
+
+This is called CHS Addressing.
+
+CHS = Cylinder, Head, Sector
+
+------------------------------------------------------------
+CYLINDER NUMBER
+
+The Cylinder Number identifies the radial track position.
+
+It tells the disk mechanism where the read/write heads should be positioned.
+
+Example:
+
+Cylinder = 20
+
+The heads move to the track position corresponding to Cylinder 20.
+
+------------------------------------------------------------
+HEAD OR SURFACE NUMBER
+
+The Head Number identifies the recording surface to access.
+
+Example:
+
+Cylinder = 20
+
+Head = 2
+
+The system selects the appropriate head for Surface 2 at Cylinder 20.
+
+------------------------------------------------------------
+SECTOR NUMBER
+
+The Sector Number identifies the required sector on the selected track.
+
+Example:
+
+Cylinder = 20
+
+Head = 2
+
+Sector = 5
+
+The system locates Sector 5 on the selected surface and cylinder.
+
+------------------------------------------------------------
+CHS ADDRESSING EXAMPLE
+
+Given:
+
+Cylinder = 12
+
+Head = 1
+
+Sector = 8
+
+The disk system:
+
+1. Positions the heads at Cylinder 12.
+2. Selects Head 1.
+3. Waits for Sector 8 to rotate into position.
+4. Reads or writes the requested data.
+
+Modern storage systems commonly use Logical Block Addressing instead of exposing physical CHS locations.
+
+------------------------------------------------------------
+OPTICAL DISC STORAGE
+
+Optical Disc Storage uses laser technology to read and sometimes write data.
+
+Examples:
+• Compact Disc (CD)
+• Digital Versatile Disc (DVD)
+• Blu-ray Disc
+
+Optical discs store information along tracks that are read using laser light.
+
+------------------------------------------------------------
+MAGNETIC DISK VS OPTICAL DISC
+
+MAGNETIC DISK
+
+• Uses magnetic recording.
+• Typically contains concentric tracks.
+• Uses magnetic read/write heads.
+• Commonly found in hard disk drives.
+
+OPTICAL DISC
+
+• Uses laser technology.
+• Typically contains a spiral data track.
+• Uses optical reading mechanisms.
+• Examples include CDs, DVDs, and Blu-ray discs.
+
+------------------------------------------------------------
+CONSTANT ANGULAR VELOCITY (CAV)
+
+Constant Angular Velocity means a disk rotates at a constant number of revolutions per minute.
+
+The rotational speed remains constant.
+
+Traditional hard disk drives use CAV.
+
+Example:
+
+A disk rotates at 7200 RPM.
+
+The rotational speed remains approximately 7200 revolutions per minute.
+
+------------------------------------------------------------
+CONSTANT LINEAR VELOCITY (CLV)
+
+Constant Linear Velocity means the rotational speed changes to maintain a relatively constant linear speed of the track passing the read head.
+
+The disc spins:
+• Faster near the center
+• Slower near the outer edge
+
+Traditional optical disc systems commonly use CLV.
+
+------------------------------------------------------------
+CAV VS CLV
+
+CONSTANT ANGULAR VELOCITY
+
+• Constant rotational speed
+• Measured in RPM
+• Common in magnetic hard disks
+• Linear speed varies with distance from the center
+
+CONSTANT LINEAR VELOCITY
+
+• Rotational speed changes
+• Maintains approximately constant linear speed
+• Used in traditional optical disc systems
+• Spins faster near the center
+
+------------------------------------------------------------
+OPTICAL DISC PERFORMANCE
+
+Three important performance characteristics are:
+
+1. Data Transfer Rate
+2. Average Access Time
+3. Cache Size
+
+Each affects how quickly data can be retrieved.
+
+------------------------------------------------------------
+DATA TRANSFER RATE
+
+Data Transfer Rate measures how much data can be transferred per second.
+
+It is commonly measured in:
+
+• Bytes per second
+• Megabytes per second
+• Gigabytes per second
+
+A higher transfer rate allows more data to be transferred in less time.
+
+------------------------------------------------------------
+SUSTAINED DATA TRANSFER RATE
+
+Sustained Data Transfer Rate is the rate at which data can be transferred continuously.
+
+It is important for:
+• Video Playback
+• Audio Playback
+• Large File Transfers
+• Sequential Data Reading
+
+A sufficient sustained transfer rate helps prevent interruptions during continuous playback.
+
+------------------------------------------------------------
+AVERAGE ACCESS TIME
+
+Average Access Time measures the average time required to locate and begin accessing requested data.
+
+It is commonly measured in milliseconds.
+
+A lower access time means faster access.
+
+It is especially important when retrieving data from different locations.
+
+------------------------------------------------------------
+CACHE SIZE
+
+Cache Size is the amount of temporary storage available for frequently or recently accessed data.
+
+A cache stores data so that it can be retrieved quickly without repeatedly accessing the slower storage medium.
+
+Benefits:
+• Faster repeated access
+• Reduced device operations
+• Improved perceived performance
+
+------------------------------------------------------------
+READ-AHEAD CACHE
+
+Read-Ahead Cache is a technique that loads data before it is explicitly requested.
+
+The system predicts which data may be needed next.
+
+Example:
+
+A user is reading an electronic book.
+
+While the current page is displayed, the system loads upcoming data into the cache.
+
+This can reduce waiting time.
+
+------------------------------------------------------------
+TYPES OF OPTICAL DISCS
+
+Three common optical disc technologies are:
+
+1. CD
+2. DVD
+3. Blu-ray
+
+They differ in:
+• Storage Capacity
+• Laser Technology
+• Data Density
+• Recording Methods
+• Supported Formats
+
+------------------------------------------------------------
+COMPACT DISC (CD)
+
+CD stands for Compact Disc.
+
+It is an optical storage medium used for audio and digital data.
+
+Characteristics:
+• Uses laser technology
+• Stores data along a spiral track
+• Commonly uses an infrared laser
+• Lower capacity than DVDs and Blu-ray discs
+
+------------------------------------------------------------
+DIGITAL VERSATILE DISC (DVD)
+
+DVD stands for Digital Versatile Disc.
+
+DVDs provide greater storage capacity than CDs.
+
+Characteristics:
+• Uses red laser technology
+• Stores data more densely than CDs
+• Supports multiple recording layers
+• Commonly used for video and data storage
+
+------------------------------------------------------------
+BLU-RAY DISC
+
+Blu-ray is an optical storage technology designed for high-capacity data storage.
+
+It uses a blue-violet laser.
+
+Characteristics:
+• Higher data density
+• Smaller recording features
+• Supports multiple layers
+• Suitable for high-definition video
+• Larger storage capacity than standard CDs and DVDs
+
+------------------------------------------------------------
+LASER TECHNOLOGY
+
+Optical discs use lasers to read or record data.
+
+Different disc technologies use different laser wavelengths.
+
+Examples:
+
+CD:
+Approximately 780 nm infrared laser
+
+DVD:
+Approximately 650 nm red laser
+
+Blu-ray:
+Approximately 405 nm blue-violet laser
+
+Shorter wavelengths help support smaller recording features and higher data density.
+
+------------------------------------------------------------
+PITS AND LANDS
+
+Pits and Lands are physical features used to encode information on pressed optical discs.
+
+PIT
+
+A small indentation in the recording surface.
+
+LAND
+
+A relatively flat area between pits.
+
+The optical drive detects changes in reflected light to recover encoded data.
+
+Note:
+
+Pits and lands do not universally correspond directly to individual binary 0s and 1s.
+
+------------------------------------------------------------
+HOW OPTICAL DISCS ARE READ
+
+Steps:
+
+1. A laser beam is directed toward the disc.
+2. Light interacts with the recording surface.
+3. Reflected light reaches a photodetector.
+4. The photodetector converts light variations into electrical signals.
+5. The drive decodes the signals into digital data.
+
+------------------------------------------------------------
+PHOTODETECTOR
+
+A Photodetector is a component that detects light and converts it into an electrical signal.
+
+In an optical disc drive, it detects variations in reflected laser light.
+
+These variations are used to recover stored information.
+
+------------------------------------------------------------
+CD-R
+
+CD-R stands for Compact Disc Recordable.
+
+It allows data to be recorded onto the disc.
+
+Characteristics:
+• Data can be recorded.
+• Recorded information is not normally erasable.
+• Uses a recording layer that changes when exposed to a writing laser.
+• Suitable for permanent recording of files.
+
+------------------------------------------------------------
+CD-RW
+
+CD-RW stands for Compact Disc Rewritable.
+
+It allows data to be written, erased, and rewritten.
+
+Characteristics:
+• Reusable recording medium
+• Uses phase-change technology
+• Supports multiple recording cycles
+• More flexible than CD-R
+
+------------------------------------------------------------
+CD-R VS CD-RW
+
+CD-R
+
+• Recordable
+• Not normally erasable
+• Suitable for permanent recording
+• Uses a write-once recording layer
+
+CD-RW
+
+• Rewritable
+• Data can be erased
+• Supports repeated recording
+• Uses phase-change technology
+
+------------------------------------------------------------
+PHASE-CHANGE TECHNOLOGY
+
+Phase-Change Technology is used in rewritable optical discs.
+
+It changes the physical state of a recording material using laser energy.
+
+Two important states:
+
+1. Amorphous
+2. Crystalline
+
+These states have different optical properties.
+
+------------------------------------------------------------
+AMORPHOUS STATE
+
+The Amorphous State is a less-ordered arrangement of atoms in the recording material.
+
+Characteristics:
+• Lower reflectivity in the described recording system
+• Created using controlled laser heating and cooling
+• Used to represent recorded information
+
+------------------------------------------------------------
+CRYSTALLINE STATE
+
+The Crystalline State has a more ordered atomic structure.
+
+Characteristics:
+• Higher reflectivity in the described recording system
+• Can be restored using controlled heating
+• Allows data to be rewritten
+
+------------------------------------------------------------
+HOW CD-RW RECORDING WORKS
+
+Steps:
+
+1. The drive directs laser energy onto the recording layer.
+2. The material changes between amorphous and crystalline states.
+3. The states produce different reflectivity levels.
+4. The drive detects these differences when reading.
+5. Controlled heating allows the recorded pattern to be changed.
+
+------------------------------------------------------------
+DVD STORAGE CAPACITY
+
+DVDs store more data than CDs because they use smaller recording features and tighter track spacing.
+
+Typical capacities:
+
+Single-Layer DVD:
+Approximately 4.7 GB
+
+Dual-Layer DVD:
+Approximately 8.5 GB
+
+Dual-layer discs store information in two recording layers.
+
+------------------------------------------------------------
+BLU-RAY TECHNOLOGY
+
+Blu-ray uses a blue-violet laser with a wavelength of approximately 405 nm.
+
+The shorter wavelength supports smaller recording features.
+
+This allows more data to fit on the disc.
+
+Blu-ray technology also supports multiple recording layers.
+
+------------------------------------------------------------
+BLU-RAY STORAGE CAPACITY
+
+Common Blu-ray capacities:
+
+Single-Layer Blu-ray:
+25 GB
+
+Dual-Layer Blu-ray:
+50 GB
+
+Higher-capacity Blu-ray formats also exist.
+
+------------------------------------------------------------
+BLU-RAY FORMATS
+
+Three common Blu-ray formats are:
+
+1. BD-ROM
+2. BD-R
+3. BD-RE
+
+------------------------------------------------------------
+BD-ROM
+
+BD-ROM stands for Blu-ray Disc Read-Only Memory.
+
+Characteristics:
+• Data is prerecorded.
+• Intended for reading.
+• Cannot normally be rewritten by the user.
+
+Examples:
+• Commercial Movies
+• Games
+• Published Software
+
+------------------------------------------------------------
+BD-R
+
+BD-R stands for Blu-ray Disc Recordable.
+
+Characteristics:
+• Allows data recording
+• Designed for write-once use
+• Recorded data is not normally erasable
+
+------------------------------------------------------------
+BD-RE
+
+BD-RE stands for Blu-ray Disc Rewritable.
+
+Characteristics:
+• Allows data recording
+• Supports erasing data
+• Supports rewriting
+• Suitable for reusable storage
+
+------------------------------------------------------------
+CD VS DVD VS BLU-RAY
+
+CD
+
+• Laser: Approximately 780 nm
+• Typical Capacity: 700 MB
+• Lower storage density
+
+DVD
+
+• Laser: Approximately 650 nm
+• Typical Capacity: 4.7 GB
+• Dual-Layer Capacity: 8.5 GB
+
+BLU-RAY
+
+• Laser: Approximately 405 nm
+• Typical Capacity: 25 GB
+• Dual-Layer Capacity: 50 GB
+
+------------------------------------------------------------
+ADVANTAGES OF OPTICAL STORAGE
+
+• Portable storage medium
+• Suitable for distributing software and media
+• Available in read-only and recordable formats
+• Does not require continuous electrical power to retain data
+• Useful for offline storage and distribution
+
+------------------------------------------------------------
+DISADVANTAGES OF OPTICAL STORAGE
+
+• Slower access than many modern solid-state devices
+• Limited capacity compared with large hard drives
+• Discs may be scratched or damaged
+• Requires a compatible optical drive
+• Some formats cannot be rewritten
+
