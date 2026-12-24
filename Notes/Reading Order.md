@@ -13,7 +13,8 @@
 - Paging Mechanics
 - Segmented Memory Allocation
 - Virtual Memory
-- *Process Management
+- 
+- Process Management
 - Process Control Block
 - Process Scheduling Algorithm
 - Multiple Queue & Interrupt
@@ -29,6 +30,7 @@
 - Concurrent Programming
 - Threads & Concurrent Programming
 - Concurrent Programming Languages
+- 
 - Device Management
 - DASD
 - Flash Memory
@@ -36,3 +38,4 @@
 - Device Communication
 - Seek Strategy
 - RAID
+- File Management
