@@ -1,25 +1,18 @@
 I/O SUBSYSTEM
 
-I/O stands for Input/Output.
-
 The I/O Subsystem is the part of the computer system responsible for coordinating communication between the CPU, memory, and peripheral devices.
-
 It manages how data enters and leaves the computer.
 
 ------------------------------------------------------------
 COMPONENTS OF THE I/O SUBSYSTEM
 
 The textbook describes three main components:
-
 1. I/O Channels
 2. Control Units
 3. I/O Devices
 
 These components work together to process I/O requests.
-
-Relationship:
-
-CPU → I/O Channel → Control Unit → I/O Device
+Relationship: CPU → I/O Channel → Control Unit → I/O Device
 
 ------------------------------------------------------------
 TAXICAB EXAMPLE OF I/O SUBSYSTEM
@@ -32,39 +25,29 @@ The company contains:
 • Vehicles
 
 Each performs a different function.
-
 The Dispatcher organizes requests.
-
 The Mechanics prepare and manage vehicles.
-
 The Vehicles provide transportation.
 
 ------------------------------------------------------------
 TAXICAB AND I/O SUBSYSTEM RELATIONSHIP
 
 DISPATCHER
-
 Represents the I/O Channel.
-
 It receives and organizes requests.
 
 MECHANIC
-
 Represents the Control Unit.
-
 It manages the equipment needed to complete requests.
 
 VEHICLE
-
 Represents the I/O Device.
-
 It performs the requested operation.
 
 ------------------------------------------------------------
 I/O CHANNEL
 
 An I/O Channel is a specialized processing unit that manages data transfers between the computer and I/O control units.
-
 In the textbook's channel-based architecture, it receives I/O requests and coordinates their execution.
 
 Responsibilities:
@@ -78,11 +61,9 @@ Responsibilities:
 WHY I/O CHANNELS ARE IMPORTANT
 
 The CPU operates much faster than many peripheral devices.
-
 Without specialized I/O management, the CPU could waste time waiting for slow devices.
 
 I/O Channels allow I/O operations to proceed while the CPU performs other work.
-
 This improves system efficiency.
 
 ------------------------------------------------------------
@@ -91,7 +72,6 @@ CONCURRENT CPU AND I/O OPERATIONS
 Concurrent CPU and I/O Operations allow processing and device activity to overlap.
 
 Example:
-
 1. CPU requests data from disk.
 2. I/O Channel manages the disk operation.
 3. CPU executes another process.
@@ -117,7 +97,6 @@ Channel programs may contain one or several instructions.
 I/O CONTROL UNIT
 
 An I/O Control Unit is a hardware component that manages communication with peripheral devices.
-
 It receives commands from an I/O channel or system interface.
 
 Responsibilities:
@@ -180,22 +159,17 @@ The operating system generally communicates with the controller through a device
 DEVICE DRIVER
 
 A Device Driver is software that allows the operating system to communicate with hardware devices.
-
 It translates operating system requests into commands understood by the device controller.
 
 Example:
-
 Operating System requests a disk read.
-
 Device Driver prepares the command.
-
 Disk Controller performs the requested operation.
 
 ------------------------------------------------------------
 INFORMATION IN AN I/O COMMAND
 
 In the textbook's channel-based system, an I/O request includes:
-
 1. I/O Command
 2. Channel Number
 3. Physical Record Address
@@ -209,15 +183,9 @@ I/O COMMAND
 An I/O Command specifies the operation that a device must perform.
 
 Examples:
-
-READ
-Retrieve data.
-
-WRITE
-Store data.
-
-REWIND
-Move magnetic tape back toward its beginning.
+READ: Retrieve data.
+WRITE: Store data.
+REWIND: Move magnetic tape back toward its beginning.
 
 ------------------------------------------------------------
 CHANNEL NUMBER
@@ -225,11 +193,8 @@ CHANNEL NUMBER
 The Channel Number identifies the I/O channel responsible for handling a request.
 
 Example:
-
 Channel 1 manages disk requests.
-
 Channel 2 manages tape requests.
-
 The channel number helps route the command.
 
 ------------------------------------------------------------
@@ -238,9 +203,7 @@ PHYSICAL RECORD ADDRESS
 The Physical Record Address identifies the storage location involved in the I/O operation.
 
 Example:
-
 A process requests a record stored on disk.
-
 The address identifies where the requested data is located.
 
 ------------------------------------------------------------
@@ -248,13 +211,9 @@ MEMORY BUFFER ADDRESS
 
 The Memory Buffer Address identifies the location in main memory used during data transfer.
 
-READ OPERATION
+READ OPERATION: Data moves from the device into the memory buffer.
 
-Data moves from the device into the memory buffer.
-
-WRITE OPERATION
-
-Data moves from the memory buffer to the device.
+WRITE OPERATION: Data moves from the memory buffer to the device.
 
 ------------------------------------------------------------
 I/O SUBSYSTEM HIERARCHY
@@ -270,7 +229,6 @@ Control Unit
 I/O Device
 
 One channel may manage multiple control units.
-
 One control unit may manage multiple devices.
 
 ------------------------------------------------------------
@@ -279,7 +237,6 @@ MULTIPLE CONTROL UNITS
 An I/O Channel may communicate with several control units.
 
 Example:
-
 Channel 1 manages:
 • Control Unit A
 • Control Unit B
@@ -293,7 +250,6 @@ MULTIPLE I/O DEVICES
 One control unit may manage several similar devices.
 
 Example:
-
 Disk Control Unit manages:
 • Disk 1
 • Disk 2
@@ -307,9 +263,7 @@ I/O PATH
 An I/O Path is the communication route used to transfer commands and data between the CPU and a device.
 
 Example:
-
 CPU → Channel 1 → Control Unit 1 → Disk 1
-
 The required components must be available for the operation to proceed.
 
 ------------------------------------------------------------
@@ -318,14 +272,8 @@ MULTIPLE I/O PATHS
 Multiple I/O Paths provide alternative routes to access a device.
 
 Example:
-
-Path 1:
-
-CPU → Channel 1 → Control Unit 2 → Tape 2
-
-Path 2:
-
-CPU → Channel 2 → Control Unit 3 → Tape 2
+Path 1: CPU → Channel 1 → Control Unit 2 → Tape 2
+Path 2: CPU → Channel 2 → Control Unit 3 → Tape 2
 
 Both paths can provide access to the same device if the system supports the connections.
 
@@ -342,13 +290,10 @@ ADVANTAGES OF MULTIPLE I/O PATHS
 I/O PATH FAILURE EXAMPLE
 
 Assume:
-
 Tape 2 can be accessed through Control Unit 2 and Control Unit 3.
-
 Control Unit 2 fails.
 
 The system may still access Tape 2 through Control Unit 3.
-
 This prevents one controller failure from necessarily making the device unavailable.
 
 ------------------------------------------------------------
@@ -370,20 +315,17 @@ Channel 2 connects to:
 • Control Unit 4
 
 The dashed connections represent additional paths.
-
 These paths improve flexibility and reliability.
 
 ------------------------------------------------------------
 FIGURE 7.13 FAILURE EXAMPLE
 
 In the diagram:
-
 Tape 2 normally connects through Control Unit 2.
 
 An additional connection allows Tape 2 to be accessed through Control Unit 3.
 
 If Control Unit 2 fails:
-
 1. The original path becomes unavailable.
 2. The system selects an alternative path.
 3. Channel 2 communicates with Control Unit 3.
