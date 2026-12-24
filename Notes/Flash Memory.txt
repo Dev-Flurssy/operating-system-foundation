@@ -1,7 +1,6 @@
 FLASH MEMORY STORAGE
 
 Flash Memory is a type of nonvolatile storage that uses electronic memory cells to store data.
-
 It belongs to the family of Electrically Erasable Programmable Read-Only Memory (EEPROM).
 
 Nonvolatile means that data remains stored even when the power is turned off.
@@ -44,15 +43,12 @@ Historically, flash memory was also used to store computer startup instructions.
 EEPROM
 
 EEPROM stands for Electrically Erasable Programmable Read-Only Memory.
-
 It is a type of nonvolatile memory that can be erased and reprogrammed electrically.
 
 Flash memory is a form of EEPROM.
 
 Main Difference:
-
 Conventional EEPROM can often erase smaller units of data.
-
 Flash memory generally erases data in larger blocks.
 
 ------------------------------------------------------------
@@ -94,11 +90,9 @@ RAM
 HOW FLASH MEMORY WORKS
 
 Flash memory stores information using electrical charges in memory cells.
-
 Traditional flash memory uses floating-gate transistors.
 
 Steps:
-
 1. An electrical voltage is applied.
 2. Electrons are moved into or out of a charge-storage region.
 3. The stored charge changes the transistor's electrical behavior.
@@ -109,7 +103,6 @@ Steps:
 FLOATING-GATE TRANSISTOR
 
 A Floating-Gate Transistor is a transistor that can trap electrical charge in an insulated region.
-
 The trapped charge represents stored information.
 
 Characteristics:
@@ -122,7 +115,6 @@ Characteristics:
 FOWLER-NORDHEIM TUNNELING
 
 Fowler-Nordheim Tunneling is a quantum mechanical effect in which electrons pass through a thin insulating barrier under a strong electric field.
-
 It can be used to move electrical charge during flash memory programming or erasing.
 
 This allows flash memory cells to change their stored information.
@@ -131,7 +123,6 @@ This allows flash memory cells to change their stored information.
 WHY IT IS CALLED FLASH MEMORY
 
 Flash memory gets its name from its ability to erase groups of memory cells electrically.
-
 Instead of erasing every bit individually, flash memory typically erases an entire block.
 
 This makes erasing efficient but introduces limitations.
@@ -141,13 +132,8 @@ FLASH MEMORY LIMITATIONS
 
 Flash memory has two important limitations.
 
-1. Block Erasure
-
-Data generally must be erased in blocks rather than one bit at a time.
-
-2. Limited Endurance
-
-Repeated programming and erasing gradually wear out memory cells.
+1. Block Erasure: Data generally must be erased in blocks rather than one bit at a time.
+2. Limited Endurance: Repeated programming and erasing gradually wear out memory cells.
 
 Eventually, cells may become unreliable.
 
@@ -155,13 +141,9 @@ Eventually, cells may become unreliable.
 FLASH MEMORY ENDURANCE
 
 Flash Memory Endurance refers to the number of program/erase cycles a memory cell can withstand reliably.
-
-The textbook gives an illustrative range of:
-
-10,000 to 1,000,000 erase cycles.
+The textbook gives an illustrative range of: 10,000 to 1,000,000 erase cycles.
 
 Actual endurance depends on the flash technology.
-
 Repeated erasing can gradually reduce reliability.
 
 ------------------------------------------------------------
@@ -190,7 +172,6 @@ MAGNETIC DISK DRIVE ACCESS TIME
 Disk Access Time is the total time required to locate and transfer requested data from a magnetic disk.
 
 It may involve three components:
-
 1. Seek Time
 2. Search Time
 3. Transfer Time
@@ -201,39 +182,29 @@ The components depend on the type of disk drive.
 SEEK TIME
 
 Seek Time is the time required to move the read/write head to the correct track.
-
 It applies to movable-head disk drives.
 
 Example:
-
 The head is currently on Track 5.
-
 The requested record is on Track 20.
-
 The head must move from Track 5 to Track 20.
-
 The time required for this movement is Seek Time.
 
 ------------------------------------------------------------
 SEARCH TIME
 
 Search Time is the time required for the rotating disk to bring the requested sector under the read/write head.
-
 It is also called Rotational Delay or Rotational Latency.
 
 Example:
-
 The head is already positioned over the correct track.
-
 However, the requested sector has not yet rotated beneath the head.
-
 The drive must wait for the sector to arrive.
 
 ------------------------------------------------------------
 TRANSFER TIME
 
 Transfer Time is the time required to transfer data between the disk and the computer.
-
 It begins when the requested data is ready to be read or written.
 
 Transfer time depends on:
@@ -265,15 +236,12 @@ TRANSFER TIME
 FIXED-HEAD DISK DRIVE
 
 A Fixed-Head Disk Drive has read/write heads permanently positioned over individual tracks.
-
 The heads do not move between tracks.
 
 Therefore:
-
 Seek Time = 0
 
 Its access time consists mainly of:
-
 • Search Time
 • Transfer Time
 
@@ -281,26 +249,18 @@ Its access time consists mainly of:
 FIXED-HEAD ACCESS TIME FORMULA
 
 Formula:
-
 Access Time = Search Time + Transfer Time
 
 Where:
-
 Search Time = Rotational Delay
-
 Transfer Time = Time required to transfer data
 
 Example:
-
 Search Time = 8.4 ms
-
 Transfer Time = 0.094 ms
-
 Access Time = 8.4 + 0.094
 
-Answer:
-
-Access Time = 8.494 ms
+Answer: Access Time = 8.494 ms
 
 ------------------------------------------------------------
 ROTATIONAL DELAY
@@ -308,7 +268,6 @@ ROTATIONAL DELAY
 Rotational Delay is the time spent waiting for the requested sector to rotate under the read/write head.
 
 Three possible cases:
-
 1. Best Case
 2. Average Case
 3. Worst Case
@@ -317,17 +276,13 @@ Three possible cases:
 BEST-CASE ROTATIONAL DELAY
 
 The Best Case occurs when the requested sector is already positioned under the read/write head.
-
 No waiting is required.
 
 Formula:
-
 Best Rotational Delay = 0
 
 Example:
-
 Requested sector is immediately available.
-
 Rotational Delay = 0 ms
 
 ------------------------------------------------------------
@@ -336,172 +291,120 @@ AVERAGE ROTATIONAL DELAY
 Average Rotational Delay is approximately half the time required for one complete disk rotation.
 
 Formula:
-
 Average Rotational Delay = Rotation Time / 2
 
 Example:
-
 Rotation Time = 16.8 ms
-
 Average Delay = 16.8 / 2
 
-Answer:
-
-Average Delay = 8.4 ms
+Answer: Average Delay = 8.4 ms
 
 ------------------------------------------------------------
 WORST-CASE ROTATIONAL DELAY
 
 The Worst Case occurs when the requested sector has just passed the read/write head.
-
 The disk must complete almost one full rotation before the sector returns.
 
 Formula:
-
 Maximum Rotational Delay ≈ Rotation Time
 
 Example:
-
 Rotation Time = 16.8 ms
-
 Maximum Delay ≈ 16.8 ms
 
 ------------------------------------------------------------
 FIXED-HEAD ACCESS TIME EXAMPLE
 
 Given:
-
 Rotation Time = 16.8 ms
-
 Transfer Rate = 0.00094 ms/byte
-
 Record Size = 100 bytes
 
 STEP 1: Calculate Average Rotational Delay.
-
 16.8 / 2 = 8.4 ms
 
 STEP 2: Calculate Transfer Time.
-
 0.00094 * 100 = 0.094 ms
 
 STEP 3: Calculate Access Time.
-
 8.4 + 0.094 = 8.494 ms
 
-Answer:
-
-Average Access Time = 8.494 ms
+Answer: Average Access Time = 8.494 ms
 
 ------------------------------------------------------------
 FIXED-HEAD MAXIMUM ACCESS TIME
 
 Given:
-
 Maximum Rotational Delay = 16.8 ms
-
 Transfer Time = 0.094 ms
 
 Formula:
-
 Maximum Access Time = Maximum Delay + Transfer Time
 
 Calculation:
-
 16.8 + 0.094 = 16.894 ms
 
-Answer:
-
-Maximum Access Time = 16.894 ms
+Answer: Maximum Access Time = 16.894 ms
 
 ------------------------------------------------------------
 BLOCKING IN FIXED-HEAD DISKS
 
 Blocking combines multiple logical records into one physical block.
-
 Unlike magnetic tape, disk blocking is not primarily used to eliminate interrecord gaps.
 
 Instead, it reduces repeated access operations.
-
 One access can transfer several records.
 
 ------------------------------------------------------------
 READING RECORDS INDIVIDUALLY
 
 Given:
-
 Number of Records = 10
-
 Average Search Time = 8.4 ms
-
 Transfer Time per Record = 0.094 ms
 
 Formula:
-
 Total Time = Number of Records * Access Time
 
 Calculation:
-
 Access Time = 8.4 + 0.094
-
 Access Time = 8.494 ms
-
 Total Time = 10 * 8.494
 
-Answer:
-
-Total Time = 84.94 ms
+Answer: Total Time = 84.94 ms
 
 ------------------------------------------------------------
 READING RECORDS AS ONE BLOCK
 
 Given:
-
 Number of Records = 10
-
 Search Time = 8.4 ms
-
 Transfer Time per Record = 0.094 ms
 
 Formula:
-
 Total Time = Search Time + Total Transfer Time
 
 STEP 1: Calculate Total Transfer Time.
-
 0.094 * 10 = 0.94 ms
 
 STEP 2: Calculate Total Access Time.
-
 8.4 + 0.94 = 9.34 ms
 
-Answer:
-
-Total Time = 9.34 ms
+Answer: Total Time = 9.34 ms
 
 ------------------------------------------------------------
 TIME SAVED BY BLOCKING
 
-Without Blocking:
-
-84.94 ms
-
-With Blocking:
-
-9.34 ms
+Without Blocking: 84.94 ms
+With Blocking: 9.34 ms
 
 Formula:
-
 Time Saved = Individual Access Time - Block Access Time
 
 Calculation:
-
 84.94 - 9.34 = 75.60 ms
 
-Answer:
-
-Blocking saves 75.60 ms.
-
+Answer: Blocking saves 75.60 ms.
 This assumes the records are stored together and can be transferred in one access.
 
 ------------------------------------------------------------
@@ -518,11 +421,9 @@ However, blocking also requires buffer space and software processing.
 MOVABLE-HEAD DISK DRIVE
 
 A Movable-Head Disk Drive uses read/write heads that move between tracks.
-
 A traditional hard disk drive is an example.
 
 Its access time contains three components:
-
 1. Seek Time
 2. Search Time
 3. Transfer Time
@@ -531,87 +432,61 @@ Its access time contains three components:
 MOVABLE-HEAD ACCESS TIME FORMULA
 
 Formula:
-
 Access Time = Seek Time + Search Time + Transfer Time
 
 Where:
-
 Seek Time = Head movement time
-
 Search Time = Rotational delay
-
 Transfer Time = Data transfer time
 
 ------------------------------------------------------------
 MOVABLE-HEAD AVERAGE ACCESS TIME
 
 Given:
-
 Average Seek Time = 25 ms
-
 Average Search Time = 8.4 ms
-
 Transfer Time = 0.094 ms
 
 Formula:
-
 Access Time = Seek + Search + Transfer
 
 Calculation:
-
 25 + 8.4 + 0.094 = 33.494 ms
 
-Answer:
-
-Average Access Time = 33.494 ms
+Answer: Average Access Time = 33.494 ms
 
 ------------------------------------------------------------
 MOVABLE-HEAD MAXIMUM ACCESS TIME
 
 Given:
-
 Maximum Seek Time = 50 ms
-
 Maximum Search Time = 16.8 ms
-
 Transfer Time = 0.094 ms
 
 Formula:
-
 Maximum Access Time = Seek + Search + Transfer
 
 Calculation:
-
 50 + 16.8 + 0.094 = 66.894 ms
 
-Answer:
-
-Maximum Access Time = 66.894 ms
+Answer: Maximum Access Time = 66.894 ms
 
 ------------------------------------------------------------
 MOVABLE-HEAD INDIVIDUAL RECORD ACCESS
 
 Given:
-
 Number of Records = 10
-
 Seek Time = 25 ms
-
 Search Time = 8.4 ms
-
 Transfer Time = 0.094 ms
 
 STEP 1: Calculate One Record.
-
 25 + 8.4 + 0.094 = 33.494 ms
 
 STEP 2: Calculate Ten Records.
-
 10 * 33.494 = 334.94 ms
 
-Answer:
-
-Total Access Time = 334.94 ms
+Answer: Total Access Time = 334.94 ms
 
 ------------------------------------------------------------
 MOVABLE-HEAD BLOCK ACCESS
@@ -619,47 +494,34 @@ MOVABLE-HEAD BLOCK ACCESS
 Assume 10 records are stored together in one block.
 
 Given:
-
 Seek Time = 25 ms
-
 Search Time = 8.4 ms
-
 Transfer Time per Record = 0.094 ms
 
 STEP 1: Calculate Total Transfer Time.
-
 0.094 * 10 = 0.94 ms
 
 STEP 2: Calculate Total Access Time.
-
 25 + 8.4 + 0.94 = 34.34 ms
 
-Answer:
-
-Total Access Time = 34.34 ms
+Answer: Total Access Time = 34.34 ms
 
 ------------------------------------------------------------
 TIME SAVED BY BLOCKING IN MOVABLE-HEAD DISKS
 
 Without Blocking:
-
 334.94 ms
 
 With Blocking:
-
 34.34 ms
 
 Formula:
-
 Time Saved = Individual Access - Block Access
 
 Calculation:
-
 334.94 - 34.34 = 300.60 ms
 
-Answer:
-
-Blocking saves 300.60 ms.
+Answer: Blocking saves 300.60 ms.
 
 ------------------------------------------------------------
 FIXED-HEAD VS MOVABLE-HEAD DISKS
@@ -686,15 +548,11 @@ DISK ACCESS TIME COMPARISON
 Using the textbook's example:
 
 FIXED-HEAD DISK
-
 Average Access Time:
-
 8.494 ms
 
 MOVABLE-HEAD DISK
-
 Average Access Time:
-
 33.494 ms
 
 The movable-head disk takes longer because it includes seek time.
