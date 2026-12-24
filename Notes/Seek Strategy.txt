@@ -1,11 +1,9 @@
 DEVICE HANDLER SEEK STRATEGIES
 
 Seek Strategies determine the order in which disk requests are serviced.
-
 Their main purpose is to reduce unnecessary read/write head movement.
 
 Common algorithms:
-
 1. FCFS
 2. SSTF
 3. SCAN
@@ -29,7 +27,6 @@ They should also provide reasonable fairness among requests.
 FIRST COME, FIRST SERVED (FCFS)
 
 FCFS processes disk requests in the order they arrive.
-
 The oldest request is serviced first.
 
 Characteristics:
@@ -42,44 +39,28 @@ Characteristics:
 FCFS WORKED EXAMPLE
 
 Given:
-
 Initial Head Position = 15
 
-Request Queue:
-
-4, 40, 11, 35, 7, 14
-
+Request Queue: 4, 40, 11, 35, 7, 14
 Movement Time = 1 ms per track
 
-FCFS Order:
-
-15 → 4 → 40 → 11 → 35 → 7 → 14
+FCFS Order: 15 → 4 → 40 → 11 → 35 → 7 → 14
 
 Calculate each movement:
-
 15 to 4 = 11
-
 4 to 40 = 36
-
 40 to 11 = 29
-
 11 to 35 = 24
-
 35 to 7 = 28
-
 7 to 14 = 7
 
 Total Movement:
-
 11 + 36 + 29 + 24 + 28 + 7 = 135 tracks
 
 Total Seek Time:
-
 135 * 1 = 135 ms
 
-Answer:
-
-135 ms
+Answer: 135 ms
 
 ------------------------------------------------------------
 DISADVANTAGES OF FCFS
@@ -93,7 +74,6 @@ DISADVANTAGES OF FCFS
 SHORTEST SEEK TIME FIRST (SSTF)
 
 SSTF selects the pending request closest to the current head position.
-
 The goal is to minimize the distance traveled for the next request.
 
 Characteristics:
@@ -106,64 +86,34 @@ Characteristics:
 SSTF WORKED EXAMPLE
 
 Given:
-
 Initial Head Position = 15
-
-Requests:
-
-4, 40, 11, 35, 7, 14
+Requests: 4, 40, 11, 35, 7, 14
 
 Select the nearest request each time.
+STEP 1: 15 → 14 = 1
+STEP 2: 14 → 11 = 3
+STEP 3: 11 → 7 = 4
+STEP 4: 7 → 4 = 3
+STEP 5: 4 → 35 = 31
+STEP 6: 35 → 40 = 5
 
-STEP 1
-
-15 → 14 = 1
-
-STEP 2
-
-14 → 11 = 3
-
-STEP 3
-
-11 → 7 = 4
-
-STEP 4
-
-7 → 4 = 3
-
-STEP 5
-
-4 → 35 = 31
-
-STEP 6
-
-35 → 40 = 5
-
-Total Movement:
-
-1 + 3 + 4 + 3 + 31 + 5 = 47 tracks
+Total Movement: 1 + 3 + 4 + 3 + 31 + 5 = 47 tracks
 
 Total Seek Time:
-
 47 * 1 = 47 ms
 
-Answer:
-
-47 ms
+Answer: 47 ms
 
 ------------------------------------------------------------
 FCFS VS SSTF
 
 FCFS:
-
 Total Seek Time = 135 ms
 
 SSTF:
-
 Total Seek Time = 47 ms
 
 Time Saved:
-
 135 - 47 = 88 ms
 
 SSTF reduces head movement significantly in this example.
@@ -172,26 +122,19 @@ SSTF reduces head movement significantly in this example.
 DISADVANTAGES OF SSTF
 
 SSTF may cause Starvation.
-
 Requests near the current head position are favored.
-
 Requests far away may wait for a long time.
 
 Example:
-
 The head is near Track 20.
-
 New requests keep arriving near Track 20.
-
 A request at Track 49 may be repeatedly postponed.
 
 ------------------------------------------------------------
 SCAN ALGORITHM
 
 SCAN moves the disk head in one direction, servicing requests along the way.
-
 When it reaches the end of the disk, it reverses direction.
-
 This is similar to an elevator moving between floors.
 
 Characteristics:
@@ -204,44 +147,26 @@ Characteristics:
 LOOK ALGORITHM
 
 LOOK is a variation of SCAN.
-
-Instead of moving all the way to the physical end of the disk, LOOK reverses direction at the last pending request in that direction.
+Instead of moving all the way to the physical end of the disk, 
+LOOK reverses direction at the last pending request in that direction.
 
 Example:
-
 Initial Position = 15
-
-Requests:
-
-4, 40, 11, 35, 7, 14
-
+Requests: 4, 40, 11, 35, 7, 14
 Assume the head initially moves toward higher tracks.
 
-LOOK Order:
-
-15 → 35 → 40 → 14 → 11 → 7 → 4
+LOOK Order: 15 → 35 → 40 → 14 → 11 → 7 → 4
 
 Movement:
-
 15 to 35 = 20
-
 35 to 40 = 5
-
 40 to 14 = 26
-
 14 to 11 = 3
-
 11 to 7 = 4
-
 7 to 4 = 3
 
-Total:
-
-20 + 5 + 26 + 3 + 4 + 3 = 61 tracks
-
-Answer:
-
-61 ms
+Total: 20 + 5 + 26 + 3 + 4 + 3 = 61 tracks
+Answer: 61 ms
 
 ------------------------------------------------------------
 SCAN VS LOOK
@@ -262,9 +187,7 @@ LOOK
 N-STEP SCAN
 
 N-Step SCAN divides pending requests into groups.
-
 Each group is processed using a SCAN-like sweep.
-
 New requests arriving during the current sweep are placed into another group.
 
 Advantages:
@@ -276,9 +199,7 @@ Advantages:
 C-SCAN
 
 C-SCAN stands for Circular SCAN.
-
 The disk head services requests in one direction.
-
 When it reaches the end, it returns to the opposite end and begins another sweep.
 
 Characteristics:
@@ -291,9 +212,7 @@ Characteristics:
 C-LOOK
 
 C-LOOK is an optimized version of C-SCAN.
-
 The head moves only as far as the last requested track in its current direction.
-
 It then returns to the first requested track at the opposite end.
 
 Characteristics:
@@ -376,18 +295,10 @@ CHOOSING A SEEK STRATEGY
 The best seek strategy depends on the system workload.
 
 General textbook recommendations:
-
-FCFS:
-Works well with light loads.
-
-SSTF:
-Works well with moderate loads but may cause starvation.
-
-SCAN:
-Works well with light to moderate loads.
-
-C-SCAN:
-Works well with moderate to heavy loads.
+FCFS: Works well with light loads.
+SSTF: Works well with moderate loads but may cause starvation.
+SCAN: Works well with light to moderate loads.
+C-SCAN: Works well with moderate to heavy loads.
 
 The best choice depends on performance and fairness requirements.
 
@@ -395,9 +306,7 @@ The best choice depends on performance and fairness requirements.
 ROTATIONAL ORDERING
 
 Rotational Ordering is a disk scheduling technique that reduces rotational delay.
-
 It arranges requests so that sectors can be accessed efficiently as the disk rotates.
-
 Unlike seek scheduling, which focuses on track movement, rotational ordering focuses on sector positions.
 
 ------------------------------------------------------------
@@ -419,19 +328,13 @@ ROTATIONAL ORDERING
 ROTATIONAL ORDERING EXAMPLE
 
 The textbook describes a disk with:
-
 Tracks = 0 to 4
-
 Sectors = 0 to 4
 
 Seek Time = 5 ms per adjacent track
-
 Transfer Time = 1 ms per sector
 
-Initial Position:
-
-Track 0, Sector 0
-
+Initial Position: Track 0, Sector 0
 Eight requests must be processed.
 
 ------------------------------------------------------------
@@ -440,24 +343,17 @@ ROTATIONAL ORDERING BEFORE OPTIMIZATION
 Requests are processed in arrival order.
 
 The textbook gives:
-
 Total Seek Time = 15 ms
-
 Total Search Time = 13 ms
-
 Total Transfer Time = 8 ms
 
 Formula:
-
 Total Time = Seek + Search + Transfer
 
 Calculation:
-
 15 + 13 + 8 = 36 ms
 
-Answer:
-
-Total Time = 36 ms
+Answer: Total Time = 36 ms
 
 ------------------------------------------------------------
 ROTATIONAL ORDERING AFTER OPTIMIZATION
@@ -465,47 +361,32 @@ ROTATIONAL ORDERING AFTER OPTIMIZATION
 The requests are reordered to reduce rotational delay.
 
 The textbook gives:
-
 Total Seek Time = 15 ms
-
 Total Search Time = 5 ms
-
 Total Transfer Time = 8 ms
 
 Calculation:
-
 15 + 5 + 8 = 28 ms
 
-Answer:
-
-Total Time = 28 ms
+Answer: Total Time = 28 ms
 
 ------------------------------------------------------------
 TIME SAVED BY ROTATIONAL ORDERING
 
-Before Optimization:
+Before Optimization: 36 ms
 
-36 ms
-
-After Optimization:
-
-28 ms
+After Optimization: 28 ms
 
 Formula:
-
 Time Saved = Original Time - Optimized Time
 
 Calculation:
-
 36 - 28 = 8 ms
 
 Percentage Reduction:
-
 (8 / 36) * 100 = 22.22%
 
-Answer:
-
-Rotational ordering reduces the total time by approximately 22.22%.
+Answer: Rotational ordering reduces the total time by approximately 22.22%.
 
 ------------------------------------------------------------
 ADVANTAGES OF ROTATIONAL ORDERING
