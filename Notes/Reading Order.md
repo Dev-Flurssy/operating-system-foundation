@@ -32,3 +32,5 @@
 - Device Management
 - DASD
 - Flash Memory
+- IO Subsystem
+- Device Communication
