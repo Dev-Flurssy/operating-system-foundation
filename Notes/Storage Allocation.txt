@@ -202,7 +202,6 @@ Ending Address = 18
 
 FILE 2
 Starting Address = 3
-
 Storage Sequence: 3 → 6 → 11
 Ending Address = 11
 
@@ -225,11 +224,8 @@ FIGURE 8.11: DIRECTORY-LEVEL LINKING
 
 Figure 8.11 uses the same file locations as Figure 8.10.
 
-FILE 1
-2 → 8 → 20 → 18
-
-FILE 2
-3 → 6 → 11
+FILE 1: 2 → 8 → 20 → 18
+FILE 2: 3 → 6 → 11
 
 The directory contains the addresses and links connecting the file extents.
 A null pointer indicates the end of the file.
@@ -595,7 +591,6 @@ Figure 8.13 compares two record structures.
 DIRECT ACCESS
 
 Direct Access allows a program to retrieve a particular record without reading every preceding record.
-
 The system calculates or looks up the required location.
 
 Direct access is especially simple with fixed-length records.
@@ -604,15 +599,11 @@ Direct access is especially simple with fixed-length records.
 DIRECT ACCESS WITH FIXED-LENGTH RECORDS
 
 Formula:
-
 CBA = (RN - 1) * RL
 
 Where:
-
 CBA = Starting Byte Address
-
 RN = Record Number
-
 RL = Record Length
 
 This assumes record numbering begins at 1 and the first record begins at Byte 0.
@@ -621,57 +612,41 @@ This assumes record numbering begins at 1 and the first record begins at Byte 0.
 DIRECT ACCESS WORKED EXAMPLE
 
 Given:
-
 Record Number = 11
-
 Record Length = 25 bytes
 
 Formula:
-
 CBA = (RN - 1) * RL
 
 STEP 1:
-
 RN - 1 = 11 - 1 = 10
 
 STEP 2:
-
 10 * 25 = 250
 
-Answer:
-
-CBA = 250 bytes
-
+Answer: CBA = 250 bytes
 Record 11 begins at Byte 250.
 
 ------------------------------------------------------------
 WHY WE SUBTRACT 1
 
 Formula:
-
 CBA = (RN - 1) * RL
-
 We subtract 1 because the first record begins at Byte 0.
 
 Example:
-
 Record Length = 10 bytes
 
 Record 1:
-
 (1 - 1) * 10 = 0
 
 Record 2:
-
 (2 - 1) * 10 = 10
 
 Record 3:
-
 (3 - 1) * 10 = 20
 
-Therefore, the starting addresses are:
-
-0, 10, 20, 30, ...
+Therefore, the starting addresses are: 0, 10, 20, 30, ...
 
 ------------------------------------------------------------
 DIRECT ACCESS WITH VARIABLE-LENGTH RECORDS
@@ -679,15 +654,11 @@ DIRECT ACCESS WITH VARIABLE-LENGTH RECORDS
 Direct access is more difficult when records have different lengths.
 
 Example:
-
 Record 1 = 10 bytes
-
 Record 2 = 25 bytes
-
 Record 3 = 15 bytes
 
 The system cannot calculate Record 3's location using one constant record length.
-
 It must examine earlier record lengths or use an index.
 
 ------------------------------------------------------------
@@ -696,13 +667,10 @@ SEMI-SEQUENTIAL ACCESS
 Semi-Sequential Access uses the last known record position to reduce unnecessary searching.
 
 Example:
-
 The File Manager recently accessed Record 10.
-
 The next request is for Record 12.
 
 Instead of starting at Record 1, the system may continue searching from Record 10.
-
 This can reduce search time.
 
 ------------------------------------------------------------
@@ -711,17 +679,12 @@ RECORD ADDRESS TABLE
 A Record Address Table stores record numbers and their corresponding byte addresses.
 
 Example:
-
 Record 1 → Byte 0
-
 Record 2 → Byte 20
-
 Record 3 → Byte 45
-
 Record 4 → Byte 70
 
 To access Record 3:
-
 1. Search the table.
 2. Find Record 3.
 3. Retrieve Byte Address 45.
@@ -731,7 +694,6 @@ To access Record 3:
 INDEXED SEQUENTIAL ACCESS
 
 Indexed Sequential Access supports both sequential and direct-style record retrieval.
-
 It uses an index to locate the block containing a requested record.
 
 Steps:
@@ -775,50 +737,3 @@ INDEXED SEQUENTIAL ACCESS
 • Suitable for mixed workloads.
 
 ------------------------------------------------------------
-
-KEY EXAM POINTS
-
-• Noncontiguous Storage allows files to occupy separate disk locations.
-• Extents are groups of allocated storage blocks.
-• Pointers connect file blocks or extents.
-• Storage-Level Linking stores pointers with data blocks.
-• Directory-Level Linking stores links in metadata.
-• Null Pointers indicate the end of a linked sequence.
-• Noncontiguous Storage reduces external fragmentation.
-• Simple linked allocation makes direct access difficult.
-• Indexed Storage uses an index block.
-• Index Blocks contain addresses of file data blocks.
-• Indexed Storage supports direct and sequential access.
-• Multilevel Indexing supports large files.
-• CBA stands for Current Byte Address.
-• RL stands for Record Length.
-• RN stands for Record Number.
-• Sequential Fixed-Length Formula: CBA = CBA + RL.
-• Sequential Variable-Length Formula: CBA = CBA + N + RL.
-• Direct Fixed-Length Formula: CBA = (RN - 1) * RL.
-• Variable-Length Records are harder to access directly without an index.
-• Indexed Sequential Access uses an index to locate records.
-• The Basic File System coordinates file requests.
-• Access Control Verification checks permissions.
-• The Logical File System handles logical record locations.
-• The Physical File System locates physical storage blocks.
-• The Device Interface Module communicates with storage devices.
-• The Device Manager controls hardware operations.
-• Access Control protects files from unauthorized operations.
-• R means Read.
-• W means Write.
-• E means Execute.
-• D means Delete.
-• An Access Control Matrix represents permissions by user and file.
-• ACL stands for Access Control List.
-• ACLs show who can access a resource.
-• Capability Lists show accessible resources for users or processes.
-• File Sharing allows multiple users to access common files.
-• Data Compression reduces storage requirements.
-• Lossless Compression preserves all original information.
-• Lossy Compression permanently removes some information.
-• Repeated Character Compression replaces repeated characters with shorter codes.
-• Repeated Term Compression replaces common terms with shorter codes.
-• Front-End Compression reuses common prefixes.
-• JPEG commonly uses lossy image compression.
-• MPEG includes standards for digital audio and video encoding.
