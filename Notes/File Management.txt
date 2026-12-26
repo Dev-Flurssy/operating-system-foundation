@@ -365,7 +365,6 @@ ADVANTAGES OF DEVICE INDEPENDENCE
 HOW A DISK READ OPERATION WORKS
 
 In the textbook's traditional magnetic disk model:
-
 1. Locate the required cylinder or track.
 2. Move the read/write head into position.
 3. Wait for the required sector to rotate beneath the head.
