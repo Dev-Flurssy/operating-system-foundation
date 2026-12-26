@@ -254,14 +254,10 @@ Data Volatility refers to how frequently records are added, deleted, or modified
 
 HIGH VOLATILITY; Records change frequently.
 
-LOW VOLATILITY
-
-Records rarely change.
+LOW VOLATILITY: Records rarely change.
 
 Example:
-
 A live inventory file may have high volatility.
-
 An archived historical file may have low volatility.
 
 ------------------------------------------------------------
@@ -270,30 +266,22 @@ FILE ACTIVITY
 File Activity refers to the percentage of records processed during a particular operation or run.
 
 Example:
-
 Total Records = 1000
-
 Records Processed = 200
 
 Formula:
-
 File Activity = (Records Processed / Total Records) * 100
 
 Calculation:
-
 (200 / 1000) * 100 = 20%
 
-Answer:
-
-File Activity = 20%
+Answer: File Activity = 20%
 
 ------------------------------------------------------------
 FILE SIZE
 
 File Size is the amount of data contained in a file.
-
 Large files may require more efficient indexing and storage methods.
-
 Small files may be easier to manage using simpler structures.
 
 ------------------------------------------------------------
@@ -302,9 +290,7 @@ RESPONSE TIME
 Response Time is the time between requesting an operation and receiving its result.
 
 Example:
-
 A user searches for a customer record.
-
 The system returns the result after 2 seconds.
 
 Response Time = 2 seconds
@@ -313,13 +299,10 @@ Response Time = 2 seconds
 SEQUENTIAL FILE ORGANIZATION
 
 Sequential File Organization stores records in a logical sequence.
-
 Records are commonly processed one after another.
 
 Example:
-
 Record 1 → Record 2 → Record 3 → Record 4
-
 To find a record using a linear search, the system checks records in sequence.
 
 ------------------------------------------------------------
@@ -346,7 +329,6 @@ A Sorted Sequential File stores records in order according to a key field.
 Example:
 
 Student IDs:
-
 1001
 1002
 1003
@@ -362,15 +344,11 @@ A Key Field is a field used to identify or organize records.
 Example:
 
 Student Record:
-
 Student ID = 1001
-
 Name = Bisola
-
 Department = AI
 
 Student ID can be used as the key field.
-
 A unique key identifies one record.
 
 ------------------------------------------------------------
@@ -379,15 +357,10 @@ SEQUENTIAL SEARCH
 Sequential Search checks records one after another until the required record is found.
 
 Example:
-
-Records:
-
-10, 20, 30, 40, 50
-
+Records: 10, 20, 30, 40, 50
 Search for 40.
 
 Steps:
-
 1. Check 10.
 2. Check 20.
 3. Check 30.
@@ -398,7 +371,6 @@ Steps:
 DIRECT FILE ORGANIZATION
 
 Direct File Organization allows records to be accessed without searching sequentially from the beginning.
-
 It is also called Random File Organization in the textbook.
 
 Records are located using calculated addresses or other direct-access mechanisms.
@@ -424,19 +396,15 @@ DISADVANTAGES OF DIRECT ORGANIZATION
 HASHING
 
 Hashing is a technique that transforms a key into a value used to locate stored information.
-
 A Hash Function calculates a hash value from the key.
 
 Example:
-
 Student ID = 1234
 
 Hash Function:
-
 h(key) = key % 10
 
 Calculation:
-
 1234 % 10 = 4
 
 The record is assigned to Bucket 4.
@@ -447,21 +415,15 @@ HASH FUNCTION
 A Hash Function converts a key into a hash value.
 
 Example:
-
 h(key) = key % 10
 
 Where:
-
 key = Record Identifier
-
 % = Remainder Operator
 
 Example:
-
 key = 27
-
 27 % 10 = 7
-
 Hash Value = 7
 
 ------------------------------------------------------------
@@ -472,19 +434,14 @@ A Hash Collision occurs when two different keys produce the same hash value.
 Example:
 
 Hash Function:
-
 h(key) = key % 10
 
 Key 1 = 27
-
 27 % 10 = 7
-
 Key 2 = 37
-
 37 % 10 = 7
 
 Both keys map to Bucket 7.
-
 This is a Collision.
 
 ------------------------------------------------------------
@@ -505,13 +462,10 @@ OVERFLOW AREA
 An Overflow Area is additional storage used when records cannot be placed in their intended location.
 
 Example:
-
 Bucket 7 already contains a record.
-
 Another record maps to Bucket 7.
 
 The additional record is stored in an overflow area.
-
 The system maintains information needed to retrieve it.
 
 ------------------------------------------------------------
@@ -549,9 +503,7 @@ The textbook describes ISAM as an example.
 ISAM
 
 ISAM stands for Indexed Sequential Access Method.
-
 It organizes records sequentially while maintaining an index.
-
 The index helps locate the block containing a requested record.
 
 ------------------------------------------------------------
@@ -570,7 +522,6 @@ The index acts as a guide to the stored data.
 HOW INDEXED SEQUENTIAL ACCESS WORKS
 
 Steps:
-
 1. A user requests a record.
 2. The system searches the index.
 3. The index identifies the appropriate data block.
@@ -582,8 +533,7 @@ INDEXED SEQUENTIAL EXAMPLE
 
 Suppose records are organized into blocks.
 
-Block 1:
-1001, 1002, 1003
+Block 1:1001, 1002, 1003
 
 Block 2:
 1004, 1005, 1006
