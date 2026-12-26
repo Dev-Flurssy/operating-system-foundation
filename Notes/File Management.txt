@@ -1,4 +1,3 @@
-------------------------------------------------------------
 FILE MANAGEMENT
 
 File Management is the process of organizing, storing, accessing, and protecting files in a computer system.
@@ -17,7 +16,6 @@ The File Manager works with the Device Manager to store and retrieve files.
 FILE MANAGER
 
 The File Manager is the part of the operating system responsible for managing files and their storage resources.
-
 It is also called the File Management System.
 
 Responsibilities:
@@ -39,21 +37,10 @@ The efficiency of File Management depends on four major factors.
 3. Record Structure
 4. File Access Control
 
-FILE ORGANIZATION
-
-Determines how records are arranged.
-
-FILE STORAGE
-
-Determines how files are physically stored.
-
-RECORD STRUCTURE
-
-Determines how data is arranged inside records.
-
-FILE ACCESS CONTROL
-
-Determines who can access files and what operations they can perform.
+FILE ORGANIZATION: Determines how records are arranged.
+FILE STORAGE: Determines how files are physically stored.
+RECORD STRUCTURE: Determines how data is arranged inside records.
+FILE ACCESS CONTROL: Determines who can access files and what operations they can perform.
 
 ------------------------------------------------------------
 RESPONSIBILITIES OF THE FILE MANAGER
@@ -71,13 +58,10 @@ These tasks ensure that files are stored and accessed efficiently.
 TRACKING FILE LOCATIONS
 
 The File Manager keeps track of where files are stored.
-
 It uses directories and file information to identify storage locations.
 
 Example:
-
 A file named Student.txt is stored in a folder called Documents.
-
 The File Manager maintains information needed to locate the file.
 
 ------------------------------------------------------------
@@ -172,7 +156,6 @@ RECORD
 A Record is a collection of related fields.
 
 Example:
-
 Student Record:
 
 Name = Bisola
@@ -181,48 +164,33 @@ Department = Artificial Intelligence
 Student ID = 1001
 
 Each item is a field.
-
 Together, they form one record.
 
 ------------------------------------------------------------
 FILE, RECORD, AND FIELD RELATIONSHIP
 
 A File contains records.
-
 A Record contains fields.
 
-Relationship:
-
-File → Record → Field
+Relationship: File → Record → Field
 
 Example:
-
 STUDENT FILE
 
-Record 1:
-Name, Age, Student ID
-
-Record 2:
-Name, Age, Student ID
-
-Record 3:
-Name, Age, Student ID
+Record 1: Name, Age, Student ID
+Record 2: Name, Age, Student ID
+Record 3: Name, Age, Student ID
 
 ------------------------------------------------------------
 DATABASE
 
 A Database is an organized collection of related data.
-
 A database may contain multiple related tables or files.
-
 Unlike a simple flat file, a database can maintain relationships between different collections of data.
 
 Example:
-
 Student Table
-
 Course Table
-
 Enrollment Table
 
 These tables can be connected using common identifiers.
@@ -245,18 +213,14 @@ Characteristics:
 ------------------------------------------------------------
 PROGRAM FILE VS DATA FILE
 
-PROGRAM FILE
-
-Contains instructions that a computer can execute or interpret.
+PROGRAM FILE: Contains instructions that a computer can execute or interpret.
 
 Examples:
 • Python Files
 • Executable Files
 • Java Files
 
-DATA FILE
-
-Contains information used by applications.
+DATA FILE: Contains information used by applications.
 
 Examples:
 • Student Records
@@ -269,7 +233,6 @@ Both are managed as files by the operating system.
 DIRECTORY
 
 A Directory is a special file-system structure used to organize files and other directories.
-
 It contains entries describing files.
 
 Directory information may include:
@@ -302,7 +265,6 @@ CREATE COMMAND
 CREATE is used to create a new file.
 
 Example:
-
 A user creates a document named Notes.txt.
 
 The File Manager:
@@ -328,9 +290,7 @@ READ COMMAND
 READ retrieves data from a file.
 
 Example:
-
 A program requests information from Student.txt.
-
 The File Manager works with the storage system to retrieve the requested data.
 
 ------------------------------------------------------------
@@ -339,9 +299,7 @@ WRITE COMMAND
 WRITE stores or modifies data in a file.
 
 Example:
-
 A user changes information in Student.txt.
-
 The File Manager coordinates the storage of the updated information.
 
 ------------------------------------------------------------
@@ -360,12 +318,8 @@ RENAME COMMAND
 RENAME changes the name of a file.
 
 Example:
-
-Old Name:
-Notes.txt
-
-New Name:
-OperatingSystems.txt
+Old Name: Notes.txt
+New Name: OperatingSystems.txt
 
 The file's name changes without necessarily changing its contents.
 
@@ -375,12 +329,8 @@ COPY COMMAND
 COPY creates another copy of a file.
 
 Example:
-
-Original:
-Notes.txt
-
-Copy:
-NotesBackup.txt
+Original: Notes.txt
+Copy: NotesBackup.txt
 
 The File Manager creates the new file and stores the copied information.
 
@@ -390,7 +340,6 @@ DEVICE INDEPENDENCE
 Device Independence means users can access files without knowing the detailed hardware instructions required by the storage device.
 
 Example:
-
 A user opens Notes.txt.
 
 The user does not need to know:
@@ -446,7 +395,6 @@ A Multifile Volume contains multiple files.
 Example:
 
 Volume C:
-
 • Notes.txt
 • Student.csv
 • Project.py
@@ -458,22 +406,18 @@ All files are stored within the same volume.
 MULTIVOLUME FILE
 
 A Multivolume File is a file whose data is stored across more than one storage volume.
-
 This may be necessary when a file is too large for one volume.
 
 Example:
-
 A large backup is divided across multiple storage volumes.
 
 ------------------------------------------------------------
 VOLUME DESCRIPTOR
 
 A Volume Descriptor contains important information about a storage volume.
-
 It helps the operating system identify and manage the volume.
 
 The textbook identifies five important fields:
-
 1. Creation Date
 2. Pointer to Directory Area
 3. Pointer to File Area
@@ -485,31 +429,16 @@ FIGURE 8.3: VOLUME DESCRIPTOR
 
 The figure shows information stored in a volume descriptor.
 
-CREATION DATE
-
-Indicates when the volume was created.
-
-POINTER TO DIRECTORY AREA
-
-Identifies where directory information begins.
-
-POINTER TO FILE AREA
-
-Identifies where file storage begins.
-
-FILE SYSTEM CODE
-
-Identifies the file-system format.
-
-VOLUME NAME
-
-Stores the name assigned to the volume.
+CREATION DATE: Indicates when the volume was created.
+POINTER TO DIRECTORY AREA: Identifies where directory information begins.
+POINTER TO FILE AREA: Identifies where file storage begins.
+FILE SYSTEM CODE: Identifies the file-system format.
+VOLUME NAME: Stores the name assigned to the volume.
 
 ------------------------------------------------------------
 MASTER FILE DIRECTORY (MFD)
 
 The Master File Directory is the main directory structure described in the textbook.
-
 It contains information about files and directories stored on a volume.
 
 It may contain:
@@ -545,7 +474,6 @@ DISADVANTAGES OF SINGLE-LEVEL DIRECTORIES
 SUBDIRECTORY
 
 A Subdirectory is a directory located inside another directory.
-
 It is also commonly called a Folder.
 
 Example:
@@ -579,23 +507,18 @@ The structure contains:
 • Files
 
 Directories form branches.
-
 Files appear as leaves in the textbook's simplified model.
 
 ------------------------------------------------------------
 ROOT DIRECTORY
 
 The Root Directory is the top-level directory in a file-system hierarchy.
-
 All other directories and files are organized beneath it.
 
 Examples:
 
-Windows:
-C:\
-
-Linux:
-/ 
+Windows: C:\
+Linux: / 
 
 ------------------------------------------------------------
 PARENT DIRECTORY
@@ -608,7 +531,6 @@ Documents
     School
 
 Documents is the parent directory.
-
 School is the subdirectory.
 
 ------------------------------------------------------------
@@ -617,7 +539,6 @@ FIGURE 8.4: DIRECTORY TREE STRUCTURE
 The figure shows a Master File Directory containing several user directories.
 
 MFD contains:
-
 • User 1
 • User 2
 • User 3
@@ -627,7 +548,6 @@ MFD contains:
 Each user may have personal files and subdirectories.
 
 Example:
-
 User 1 contains:
 • Games
 • Prog1
@@ -641,7 +561,6 @@ Games contains:
 FIGURE 8.4: USER 3 DIRECTORY
 
 User 3 contains:
-
 • Project
 • Accounting
 • Article
@@ -684,7 +603,6 @@ Typical information includes:
 • Record Size
 
 Note:
-
 In modern operating systems, "file descriptor" can also mean an integer handle used by a process to access an open file.
 
 ------------------------------------------------------------
@@ -693,11 +611,8 @@ FILENAME
 A Filename is the name used to identify a file within a directory.
 
 Example:
-
 StudentRecords.txt
-
 Filenames must be unique within the same directory.
-
 Different directories may contain files with the same name.
 
 ------------------------------------------------------------
@@ -706,15 +621,10 @@ FILE TYPE
 File Type identifies the kind of information stored in a file or how it should be interpreted.
 
 Examples:
-
 .txt = Text File
-
 .py = Python File
-
 .pdf = PDF Document
-
 .jpg = Image File
-
 .mp3 = Audio File
 
 ------------------------------------------------------------
@@ -729,14 +639,12 @@ Common units:
 • Gigabytes
 
 Example:
-
 File Size = 500 KB
 
 ------------------------------------------------------------
 FILE LOCATION
 
 File Location identifies where a file's data is stored.
-
 The file system maintains information needed to locate the file's storage blocks.
 
 Users normally do not need to know these physical locations.
@@ -784,26 +692,19 @@ RELATIVE FILENAME
 A Relative Filename is the name of a file without its complete directory path.
 
 Example:
-
 inventory_cost.doc
-
 It identifies the file within the relevant directory.
 
 ------------------------------------------------------------
 FILE EXTENSION
 
 A File Extension is a suffix added to a filename, usually after a period.
-
 It commonly indicates the file type.
 
 Examples:
-
 Notes.txt
-
 Report.docx
-
 Project.py
-
 Music.mp3
 
 ------------------------------------------------------------
@@ -812,7 +713,6 @@ COMPLETE FILENAME
 A Complete Filename includes the full path identifying a file's location.
 
 Example:
-
 C:\IMFST\FLYNN\INVENTORY_COST.DOC
 
 It identifies:
@@ -828,25 +728,14 @@ WINDOWS FILE PATH
 Windows commonly uses a backward slash to separate directory names.
 
 Example:
-
 C:\Users\Bisola\Documents\Notes.txt
 
 Components:
-
-C:
-Drive
-
-Users:
-Directory
-
-Bisola:
-Subdirectory
-
-Documents:
-Subdirectory
-
-Notes.txt:
-Filename
+C: Drive
+Users: Directory
+Bisola: Subdirectory
+Documents: Subdirectory
+Notes.txt: Filename
 
 ------------------------------------------------------------
 LINUX FILE PATH
@@ -854,25 +743,14 @@ LINUX FILE PATH
 Linux commonly uses a forward slash to separate directories.
 
 Example:
-
 /home/bisola/documents/notes.txt
 
 Components:
-
-/:
-Root Directory
-
-home:
-Directory
-
-bisola:
-Subdirectory
-
-documents:
-Subdirectory
-
-notes.txt:
-Filename
+/: Root Directory
+home: Directory
+bisola: Subdirectory
+documents: Subdirectory
+notes.txt: Filename
 
 ------------------------------------------------------------
 WINDOWS VS LINUX FILE PATHS
@@ -902,45 +780,31 @@ It commonly stores:
 • Application Settings
 
 Example:
-
 /home/bisola
 
 ------------------------------------------------------------
 CURRENT DIRECTORY
 
 The Current Directory is the directory from which relative file paths are interpreted.
-
 It is also called the Working Directory.
 
 Example:
-
-Current Directory:
-
-C:\Users\Bisola\Documents
-
-A program requests:
-
-Notes.txt
+Current Directory: C:\Users\Bisola\Documents
+A program requests: Notes.txt
 
 The system interprets the path relative to the current directory.
 
 ------------------------------------------------------------
 ABSOLUTE VS RELATIVE PATH
 
-ABSOLUTE PATH
-
-Specifies the complete location from the root of the file system.
+ABSOLUTE PATH: Specifies the complete location from the root of the file system.
 
 Example:
-
 C:\Users\Bisola\Documents\Notes.txt
 
-RELATIVE PATH
-
-Specifies a location relative to the current directory.
+RELATIVE PATH: Specifies a location relative to the current directory.
 
 Example:
-
 Documents\Notes.txt
 
 ------------------------------------------------------------
