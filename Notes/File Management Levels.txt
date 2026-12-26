@@ -442,37 +442,29 @@ GROUP ACCESS
 GROUP represents users who belong to a particular group.
 
 Example:
-
 A university creates a group called AI_STUDENTS.
-
 Members may be allowed to read shared lecture notes.
 
 ------------------------------------------------------------
 WORLD ACCESS
 
 WORLD refers to users outside the specifically named users or groups.
-
 It is often called Others.
 
 Example:
-
 A public document may allow WORLD read access.
 
 ------------------------------------------------------------
 CAPABILITY LIST
 
 A Capability List organizes access information by user or process.
-
 It identifies the resources that the user can access and the permitted operations.
 
 Example:
 
 User 1:
-
 File A = RWED
-
 File B = R---
-
 File C = R-E-
 
 ------------------------------------------------------------
@@ -539,11 +531,9 @@ Access control and synchronization help protect shared files.
 DATA COMPRESSION
 
 Data Compression reduces the amount of storage space required to represent information.
-
 Compression uses algorithms to encode data more efficiently.
 
 Two main types:
-
 1. Lossless Compression
 2. Lossy Compression
 
@@ -551,7 +541,6 @@ Two main types:
 LOSSLESS COMPRESSION
 
 Lossless Compression reduces file size without permanently removing information.
-
 The original data can be reconstructed exactly.
 
 Examples:
@@ -569,7 +558,6 @@ Suitable for:
 LOSSY COMPRESSION
 
 Lossy Compression reduces file size by permanently removing some information.
-
 The original file cannot be reconstructed exactly.
 
 Examples:
@@ -603,7 +591,6 @@ LOSSY
 TEXT COMPRESSION
 
 Text Compression reduces the storage required for text information.
-
 The textbook describes three methods.
 
 1. Repeated Character Compression
@@ -616,18 +603,9 @@ REPEATED CHARACTER COMPRESSION
 Repeated Character Compression replaces long sequences of repeated characters with shorter representations.
 
 Example:
-
-Original:
-
-ADAMS followed by 10 blank spaces
-
-Compressed:
-
-ADAMSb10
-
-Where:
-
-b10 represents ten blank spaces.
+Original: ADAMS followed by 10 blank spaces
+Compressed: ADAMSb10
+Where: b10 represents ten blank spaces.
 
 ------------------------------------------------------------
 REPEATED ZERO COMPRESSION
@@ -635,18 +613,9 @@ REPEATED ZERO COMPRESSION
 Repeated zeros can be represented using a special symbol and count.
 
 Example:
-
-Original:
-
-300000000
-
-Compressed:
-
-3#8
-
-Meaning:
-
-3 followed by eight zeros.
+Original: 300000000
+Compressed: 3#8
+Meaning: 3 followed by eight zeros.
 
 ------------------------------------------------------------
 REPEATED TERM COMPRESSION
@@ -656,21 +625,18 @@ Repeated Term Compression replaces frequently used words with shorter codes.
 Example:
 
 Common database terms:
-
 Student
 Course
 Teacher
 Department
 
 Each term may be assigned a shorter code.
-
 The decompression system uses a dictionary to restore the original terms.
 
 ------------------------------------------------------------
 FRONT-END COMPRESSION
 
 Front-End Compression stores the common beginning of consecutive strings only once.
-
 It is useful when records are sorted alphabetically.
 
 Each new entry stores:
@@ -680,52 +646,33 @@ Each new entry stores:
 ------------------------------------------------------------
 FRONT-END COMPRESSION EXAMPLE
 
-Original:
-
+Original: 
 Smith, Betty
-
 Smith, Donald
-
 Smith, Gino
 
 Compressed:
-
 Smith, Betty
-
 7Donald
-
 7Gino
 
 Explanation:
-
 "Smith, " contains seven characters.
-
 The second entry reuses those seven characters and adds "Donald".
-
 The third entry reuses the same seven-character prefix and adds "Gino".
 
 ------------------------------------------------------------
 FRONT-END COMPRESSION WORKED EXAMPLE
 
-Previous Entry:
+Previous Entry: Smithberger, John
 
-Smithberger, John
+New Entry: Smithbren, Ali
 
-New Entry:
+Common Prefix: Smithb
 
-Smithbren, Ali
+Number of Shared Characters: 6
 
-Common Prefix:
-
-Smithb
-
-Number of Shared Characters:
-
-6
-
-Remaining Characters:
-
-ren, Ali
+Remaining Characters: ren, Ali
 
 Compressed Entry:
 
