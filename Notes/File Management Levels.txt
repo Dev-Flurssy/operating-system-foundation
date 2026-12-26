@@ -98,7 +98,6 @@ Responsibilities:
 FILE READ OPERATION
 
 Example Command:
-
 READ RECORD 7 FROM FILE CLASSES INTO STUDENT
 
 Meaning:
@@ -139,13 +138,12 @@ Answer: CBA = 300 bytes
 PHYSICAL BLOCK NUMBER
 
 The Physical Block Number identifies the block containing the requested data.
+
 For a file beginning at a block boundary:
 Relative Block Number = floor(CBA / Block Size)
 
 Where:
-
 floor means to keep only the whole-number part.
-
 The relative block number is then mapped to the actual physical storage location.
 
 ------------------------------------------------------------
@@ -231,7 +229,6 @@ The system checks whether the user is allowed to perform the requested operation
 Example:
 A user requests WRITE access.
 The file allows only READ access.
-
 The system rejects the WRITE request.
 
 ------------------------------------------------------------
