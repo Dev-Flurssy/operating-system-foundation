@@ -251,9 +251,7 @@ Four important factors are:
 DATA VOLATILITY
 
 Data Volatility refers to how frequently records are added, deleted, or modified.
-
 HIGH VOLATILITY; Records change frequently.
-
 LOW VOLATILITY: Records rarely change.
 
 Example:
@@ -533,24 +531,16 @@ INDEXED SEQUENTIAL EXAMPLE
 
 Suppose records are organized into blocks.
 
-Block 1:1001, 1002, 1003
-
-Block 2:
-1004, 1005, 1006
-
-Block 3:
-1007, 1008, 1009
+Block 1: 1001, 1002, 1003
+Block 2: 1004, 1005, 1006
+Block 3: 1007, 1008, 1009
 
 Index:
-
 1003 → Block 1
-
 1006 → Block 2
-
 1009 → Block 3
 
 To find Record 1005:
-
 1. Search the index.
 2. Identify Block 2.
 3. Access Block 2.
@@ -560,7 +550,6 @@ To find Record 1005:
 INDEXED SEQUENTIAL OVERFLOW
 
 Indexed Sequential Files may use overflow areas for newly inserted records.
-
 These areas allow records to be added without immediately reorganizing the entire file.
 
 However, excessive overflow records can slow retrieval.
