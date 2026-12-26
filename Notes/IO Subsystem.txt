@@ -212,7 +212,6 @@ MEMORY BUFFER ADDRESS
 The Memory Buffer Address identifies the location in main memory used during data transfer.
 
 READ OPERATION: Data moves from the device into the memory buffer.
-
 WRITE OPERATION: Data moves from the memory buffer to the device.
 
 ------------------------------------------------------------
