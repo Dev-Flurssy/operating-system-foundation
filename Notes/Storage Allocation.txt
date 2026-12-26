@@ -1,11 +1,9 @@
 PHYSICAL STORAGE ALLOCATION
 
 Physical Storage Allocation determines where file data is placed on a storage device.
-
 The File Manager works with the Device Manager to allocate and retrieve storage blocks.
 
 The textbook introduces:
-
 1. Contiguous Storage
 2. Noncontiguous Storage
 3. Indexed Storage
@@ -18,7 +16,6 @@ Contiguous Storage stores a file in consecutive storage locations.
 Example:
 
 File A occupies:
-
 Block 1
 Block 2
 Block 3
@@ -50,15 +47,10 @@ FILE EXPANSION PROBLEM
 A file stored contiguously needs adjacent free space to grow.
 
 Example:
-
-File A:
-Blocks 1-4
-
-File B:
-Blocks 5-8
+File A: Blocks 1-4
+File B: Blocks 5-8
 
 File A needs two more blocks.
-
 However, File B occupies the next available positions.
 
 File A may need to be moved to a larger free area.
@@ -67,11 +59,9 @@ File A may need to be moved to a larger free area.
 FRAGMENTATION
 
 Fragmentation occurs when available storage space becomes divided into smaller pieces.
-
 External Fragmentation means free space exists but is separated into nonadjacent areas.
 
 Example:
-
 Free Block
 File A
 Free Block
@@ -86,14 +76,8 @@ COMPACTION
 Compaction is the process of moving stored data to combine scattered free space into larger contiguous areas.
 
 Example:
-
-Before:
-
-File A | Free | File B | Free | File C
-
-After:
-
-File A | File B | File C | Free | Free
+Before: File A | Free | File B | Free | File C
+After: File A | File B | File C | Free | Free
 
 Compaction can improve contiguous free-space availability.
 
@@ -110,7 +94,6 @@ DISADVANTAGES OF COMPACTION
 FREE SPACE MANAGEMENT
 
 Free Space Management tracks unused storage locations.
-
 The File Manager must know which blocks are available for new files or file expansion.
 
 Common techniques include:
@@ -119,35 +102,23 @@ Common techniques include:
 • Extent Tracking
 
 ------------------------------------------------------------
-
-
-------------------------------------------------------------
 NONCONTIGUOUS STORAGE
 
 Noncontiguous Storage is a file allocation method that allows a file to be stored in different locations on a disk.
-
 The file does not need to occupy consecutive storage blocks.
 
 If enough adjacent space is available, some records may be stored together.
-
 The remaining records can be stored in other available locations.
 
 ------------------------------------------------------------
 HOW NONCONTIGUOUS STORAGE WORKS
 
 Example:
-
 A file requires four storage blocks.
-
-Available disk locations:
-
-2, 8, 20, 18
+Available disk locations: 2, 8, 20, 18
 
 The File Manager stores the file in these locations.
-
-File 1:
-
-Block 2 → Block 8 → Block 20 → Block 18
+File 1: Block 2 → Block 8 → Block 20 → Block 18
 
 The blocks are connected using pointers or other location information.
 
@@ -155,17 +126,13 @@ The blocks are connected using pointers or other location information.
 EXTENT
 
 An Extent is a group of one or more storage blocks allocated to a file.
-
 Extents allow a file to occupy different areas of a disk.
 
 Example:
 
 File A contains:
-
 Extent 1 → Blocks 2-4
-
 Extent 2 → Blocks 10-12
-
 Extent 3 → Blocks 20-22
 
 The file occupies three separate storage areas.
@@ -174,15 +141,11 @@ The file occupies three separate storage areas.
 POINTER
 
 A Pointer stores information identifying another memory or storage location.
-
 In noncontiguous storage, pointers can connect different parts of a file.
 
 Example:
-
 Block 2 contains a pointer to Block 8.
-
 Block 8 contains a pointer to Block 20.
-
 Block 20 contains a pointer to Block 18.
 
 This allows the system to follow the file's storage sequence.
@@ -191,7 +154,6 @@ This allows the system to follow the file's storage sequence.
 TYPES OF NONCONTIGUOUS LINKING
 
 The textbook describes two linking methods.
-
 1. Storage-Level Linking
 2. Directory-Level Linking
 
@@ -201,28 +163,20 @@ Both methods connect file blocks stored in different locations.
 STORAGE-LEVEL LINKING
 
 Storage-Level Linking stores a pointer inside each allocated block or extent.
-
 Each block points to the next part of the file.
 
 Example:
 
-File 1:
-
-2 → 8 → 20 → 18
-
+File 1: 2 → 8 → 20 → 18
 Block 2 points to Block 8.
-
 Block 8 points to Block 20.
-
 Block 20 points to Block 18.
-
 Block 18 marks the end of the file.
 
 ------------------------------------------------------------
 DIRECTORY INFORMATION IN STORAGE-LEVEL LINKING
 
 The textbook's directory entry contains:
-
 • Filename
 • Starting Address
 • Ending Address
@@ -231,13 +185,9 @@ The textbook's directory entry contains:
 Example:
 
 File = File 1
-
 Starting Address = 2
-
 Ending Address = 18
-
 Additional Extents = 3
-
 Total Extents = 4
 
 ------------------------------------------------------------
@@ -246,23 +196,14 @@ FIGURE 8.10: STORAGE-LEVEL LINKING
 Figure 8.10 shows two files stored in nonadjacent disk locations.
 
 FILE 1
-
 Starting Address = 2
-
-Storage Sequence:
-
-2 → 8 → 20 → 18
-
+Storage Sequence: 2 → 8 → 20 → 18
 Ending Address = 18
 
 FILE 2
-
 Starting Address = 3
 
-Storage Sequence:
-
-3 → 6 → 11
-
+Storage Sequence: 3 → 6 → 11
 Ending Address = 11
 
 Each block contains a pointer to the next block in its file.
@@ -285,28 +226,22 @@ FIGURE 8.11: DIRECTORY-LEVEL LINKING
 Figure 8.11 uses the same file locations as Figure 8.10.
 
 FILE 1
-
 2 → 8 → 20 → 18
 
 FILE 2
-
 3 → 6 → 11
 
 The directory contains the addresses and links connecting the file extents.
-
 A null pointer indicates the end of the file.
 
 ------------------------------------------------------------
 NULL POINTER
 
 A Null Pointer indicates that no next location exists.
-
 In linked file allocation, it identifies the final block or extent.
 
 Example:
-
 2 → 8 → 20 → 18 → NULL
-
 Block 18 is the last block.
 
 ------------------------------------------------------------
@@ -350,13 +285,9 @@ WHY DIRECT ACCESS IS DIFFICULT
 In simple linked allocation, the location of a record cannot be calculated directly.
 
 Example:
-
-File 1:
-
-2 → 8 → 20 → 18
+File 1: 2 → 8 → 20 → 18
 
 To access the fourth block:
-
 1. Start at Block 2.
 2. Follow the pointer to Block 8.
 3. Follow the pointer to Block 20.
