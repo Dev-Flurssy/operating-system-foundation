@@ -318,7 +318,6 @@ NONCONTIGUOUS STORAGE
 INDEXED STORAGE
 
 Indexed Storage is a file allocation method that uses an index block to store the addresses of a file's data blocks.
-
 Instead of following pointers from one data block to another, the File Manager uses an index.
 
 This supports both sequential and direct access.
@@ -331,13 +330,9 @@ An Index Block is a storage block containing pointers to the data blocks belongi
 Example:
 
 File 1 Index:
-
 Entry 1 = Block 2
-
 Entry 2 = Block 8
-
 Entry 3 = Block 20
-
 Entry 4 = Block 18
 
 The index identifies the physical location of each file block.
@@ -346,7 +341,6 @@ The index identifies the physical location of each file block.
 HOW INDEXED STORAGE WORKS
 
 Steps:
-
 1. A file is created.
 2. An index block is allocated.
 3. Index entries are initially empty.
@@ -360,20 +354,12 @@ FIGURE 8.12: INDEXED STORAGE
 Figure 8.12 shows two files using index blocks.
 
 FILE 1
-
 Index Block Location = 12
-
-Data Block Addresses:
-
-2, 8, 20, 18
+Data Block Addresses: 2, 8, 20, 18
 
 FILE 2
-
 Index Block Location = 4
-
-Data Block Addresses:
-
-3, 6, 11
+Data Block Addresses: 3, 6, 11
 
 The index blocks contain pointers to the data blocks.
 
@@ -383,19 +369,14 @@ INDEXED STORAGE EXAMPLE
 Suppose File A contains four blocks.
 
 Index:
-
 Entry 1 → Block 5
-
 Entry 2 → Block 12
-
 Entry 3 → Block 8
-
 Entry 4 → Block 20
 
 A user requests the third block.
 
 Steps:
-
 1. Open File A's index.
 2. Find Entry 3.
 3. Read the address stored there.
@@ -425,11 +406,9 @@ DISADVANTAGES OF INDEXED STORAGE
 MULTILEVEL INDEXING
 
 Multilevel Indexing uses several levels of index blocks.
-
 It is useful when a file contains more blocks than one index can reference.
 
 Example:
-
 Level 1 Index
     ↓
 Level 2 Index
@@ -442,7 +421,6 @@ The File Manager follows the indexes until it reaches the requested data block.
 HOW MULTILEVEL INDEXING WORKS
 
 Steps:
-
 1. Locate the first-level index.
 2. Find the pointer to the appropriate lower-level index.
 3. Access the lower-level index.
@@ -488,7 +466,6 @@ FILE ACCESS METHODS
 File Access Methods determine how records are retrieved from a file.
 
 The textbook discusses:
-
 1. Sequential Access
 2. Direct Access
 3. Indexed Sequential Access
@@ -501,39 +478,30 @@ SEQUENTIAL ACCESS
 Sequential Access retrieves records in order.
 
 Example:
-
 Record 1 → Record 2 → Record 3 → Record 4
-
 To reach Record 4 using a sequential read, the system processes the preceding records.
-
 Sequential access can be used with fixed-length or variable-length records.
 
 ------------------------------------------------------------
 CURRENT BYTE ADDRESS (CBA)
 
 CBA stands for Current Byte Address.
-
 It represents a byte position used by the File Manager when accessing records.
 
 The CBA is updated as records are processed.
-
 It helps identify where the next record begins.
 
 ------------------------------------------------------------
 RECORD LENGTH (RL)
 
 RL stands for Record Length.
-
 It represents the number of bytes occupied by a record.
 
 Example:
-
 Record Length = 25 bytes
-
 RL = 25
 
 For fixed-length records, RL remains constant.
-
 For variable-length records, RL can change.
 
 ------------------------------------------------------------
@@ -542,40 +510,30 @@ SEQUENTIAL ACCESS WITH FIXED-LENGTH RECORDS
 Fixed-length records occupy the same number of bytes.
 
 Formula:
-
 CBA = CBA + RL
 
 Where:
-
 CBA = Current Byte Address
-
 RL = Record Length
-
 The formula moves the current position forward by one record.
 
 ------------------------------------------------------------
 FIXED-LENGTH SEQUENTIAL ACCESS EXAMPLE
 
 Given:
-
 Initial CBA = 0
-
 Record Length = 25 bytes
 
 Formula:
-
 CBA = CBA + RL
 
 After Record 1:
-
 CBA = 0 + 25 = 25
 
 After Record 2:
-
 CBA = 25 + 25 = 50
 
 After Record 3:
-
 CBA = 50 + 25 = 75
 
 The CBA identifies the next record's starting position.
@@ -586,45 +544,33 @@ SEQUENTIAL ACCESS WITH VARIABLE-LENGTH RECORDS
 Variable-length records do not all occupy the same number of bytes.
 
 The File Manager must account for:
-
 1. Record Length
 2. Bytes used to store the Record Length
 
 Formula:
-
 CBA = CBA + N + RL
 
 Where:
-
 CBA = Current Byte Address
-
 N = Bytes used to store the record length
-
 RL = Actual Record Length
 
 ------------------------------------------------------------
 VARIABLE-LENGTH SEQUENTIAL ACCESS EXAMPLE
 
 Given:
-
 Initial CBA = 0
-
 Record Length = 20 bytes
-
 Length Field Size = 2 bytes
 
 Formula:
-
 CBA = CBA + N + RL
 
 Calculation:
-
 CBA = 0 + 2 + 20
 
 Answer:
-
 CBA = 22
-
 The next record begins at Byte 22.
 
 ------------------------------------------------------------
