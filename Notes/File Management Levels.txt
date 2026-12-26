@@ -15,7 +15,6 @@ Each module performs a specific function.
 FILE MANAGEMENT HIERARCHY
 
 The textbook's simplified hierarchy is:
-
 Basic File System
         ↓
 Access Control Verification
@@ -47,9 +46,7 @@ Responsibilities:
 ACCESS CONTROL VERIFICATION MODULE
 
 The Access Control Verification Module checks whether a user or process has permission to access a file.
-
 It determines whether operations such as reading, writing, or executing are allowed.
-
 If permission is denied, the operation is rejected.
 
 ------------------------------------------------------------
@@ -105,64 +102,44 @@ Example Command:
 READ RECORD 7 FROM FILE CLASSES INTO STUDENT
 
 Meaning:
-
 CLASSES = File containing the records
-
 7 = Requested Record Number
-
 STUDENT = Memory location where the record will be stored
-
 The file is assumed to have already been opened.
 
 ------------------------------------------------------------
 STEPS IN FILE READ OPERATION
 
 1. Basic File System receives the READ request.
-
 2. Access Control Module checks permissions.
-
 3. Logical File System calculates the record's byte address.
-
 4. Physical File System determines the storage block.
-
 5. Device Interface Module identifies the device location.
-
 6. Device Manager performs the I/O operation.
-
 7. Data is transferred into memory.
-
 8. The operation reports completion.
 
 ------------------------------------------------------------
 LOGICAL BYTE ADDRESS CALCULATION
 
 For fixed-length records:
-
 CBA = (RN - 1) * RL
 
 Example:
-
 Record Number = 7
-
 Record Length = 50 bytes
 
 Calculation:
-
 CBA = (7 - 1) * 50
-
 CBA = 6 * 50
 
-Answer:
-
-CBA = 300 bytes
+Answer: CBA = 300 bytes
 
 ------------------------------------------------------------
 PHYSICAL BLOCK NUMBER
 
 The Physical Block Number identifies the block containing the requested data.
-
 For a file beginning at a block boundary:
-
 Relative Block Number = floor(CBA / Block Size)
 
 Where:
@@ -175,21 +152,16 @@ The relative block number is then mapped to the actual physical storage location
 BLOCK NUMBER EXAMPLE
 
 Given:
-
 CBA = 300 bytes
-
 Block Size = 128 bytes
 
 Formula:
-
 Relative Block Number = floor(CBA / Block Size)
 
 Calculation:
-
 300 / 128 = 2.34375
 
 Keep the whole-number part:
-
 Relative Block Number = 2
 
 The requested byte is in relative Block 2.
@@ -200,49 +172,35 @@ OFFSET
 An Offset is the position of data within a storage block.
 
 Formula:
-
 Offset = CBA % Block Size
 
 Where:
-
 % means remainder.
 
 Example:
-
 CBA = 300
-
 Block Size = 128
 
 Calculation:
-
 300 % 128 = 44
 
-Answer:
-
-Offset = 44 bytes
+Answer: Offset = 44 bytes
 
 ------------------------------------------------------------
 BLOCK NUMBER AND OFFSET EXAMPLE
 
 Given:
-
 CBA = 300 bytes
-
 Block Size = 128 bytes
 
 STEP 1: Calculate Block Number.
-
 300 / 128 = 2 remainder 44
-
 Relative Block Number = 2
 
 STEP 2: Calculate Offset.
-
 Offset = 44
 
-Answer:
-
-The requested data begins at Byte 44 inside relative Block 2.
+Answer: The requested data begins at Byte 44 inside relative Block 2.
 
 ------------------------------------------------------------
 FILE SYSTEM VERIFICATION
@@ -262,11 +220,7 @@ FILE EXISTENCE CHECK
 The system checks whether the requested file exists.
 
 Example:
-
-A user requests:
-
-OPEN Student.txt
-
+A user requests: OPEN Student.txt
 If the file does not exist, the system returns an error.
 
 ------------------------------------------------------------
@@ -275,9 +229,7 @@ ACCESS PERMISSION CHECK
 The system checks whether the user is allowed to perform the requested operation.
 
 Example:
-
 A user requests WRITE access.
-
 The file allows only READ access.
 
 The system rejects the WRITE request.
