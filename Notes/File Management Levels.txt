@@ -721,18 +721,3 @@ It is commonly associated with:
 Many MPEG-based formats use lossy compression.
 
 ------------------------------------------------------------
-FILE MANAGEMENT CONCLUSION
-
-The File Manager controls the creation, storage, access, modification, and deletion of files.
-
-It must support:
-• Different File Organizations
-• Different Storage Allocation Methods
-• Different Record Structures
-• Different Access Methods
-• File Protection
-• Data Compression
-
-Efficient file management requires cooperation between the File Manager and Device Manager.
-
-------------------------------------------------------------
