@@ -240,9 +240,7 @@ FILE BOUNDARY CHECK
 The system checks whether the requested record or byte position is valid.
 
 Example:
-
 A file contains 10 records.
-
 A user requests Record 15.
 
 The requested record is outside the file's valid range.
@@ -253,9 +251,7 @@ DEVICE AVAILABILITY CHECK
 The system verifies that the required storage device exists and can be accessed.
 
 Example:
-
 A file is stored on a removable USB drive.
-
 The USB drive has been disconnected.
 
 The requested operation cannot proceed normally.
@@ -276,11 +272,8 @@ FILE ACCESS RIGHTS
 The textbook describes four basic access rights.
 
 R = READ
-
 W = WRITE
-
 E = EXECUTE
-
 D = DELETE
 
 A user may receive one or several permissions.
@@ -291,9 +284,7 @@ READ ACCESS
 READ permission allows a user to retrieve file contents.
 
 Example:
-
 A student can open and read lecture notes.
-
 The student cannot necessarily modify the file.
 
 ------------------------------------------------------------
@@ -302,9 +293,7 @@ WRITE ACCESS
 WRITE permission allows a user to modify file contents.
 
 Example:
-
 A user can update a document.
-
 The exact operations permitted depend on the file system.
 
 ------------------------------------------------------------
@@ -313,23 +302,19 @@ EXECUTE ACCESS
 EXECUTE permission allows a user to run an executable file or program.
 
 Example:
-
 A user has permission to execute a script.
 
 ------------------------------------------------------------
 DELETE ACCESS
 
 DELETE permission allows a user to remove a file.
-
 The rules for deletion depend on the operating system and directory permissions.
 
 ------------------------------------------------------------
 ACCESS CONTROL MATRIX
 
 An Access Control Matrix represents permissions for users and files.
-
 Each row represents a file.
-
 Each column represents a user.
 
 Each intersection contains the permissions granted to that user for that file.
@@ -338,19 +323,13 @@ Each intersection contains the permissions granted to that user for that file.
 ACCESS CONTROL MATRIX EXAMPLE
 
 Suppose:
-
 User 1 has all permissions for File A.
-
 User 2 can only read File A.
-
 User 3 cannot access File A.
 
 Permissions:
-
 User 1 = RWED
-
 User 2 = R---
-
 User 3 = ----
 
 The matrix records these permissions.
@@ -359,42 +338,26 @@ The matrix records these permissions.
 BINARY ACCESS CODES
 
 Access permissions can be represented using binary digits.
-
 1 = Permission Allowed
-
 0 = Permission Denied
 
-Permission Order:
-
-R W E D
+Permission Order: R W E D
 
 Example:
-
 R-E-
 
-Binary:
-
-1 0 1 0
-
-Result:
-
-1010
+Binary: 1 0 1 0
+Result: 1010
 
 ------------------------------------------------------------
 ACCESS CODE EXAMPLES
 
 RWED = 1111
-
 R-E- = 1010
-
 R--- = 1000
-
 -W-- = 0100
-
 --E- = 0010
-
 ---D = 0001
-
 ---- = 0000
 
 ------------------------------------------------------------
@@ -417,17 +380,13 @@ DISADVANTAGES OF ACCESS CONTROL MATRIX
 ACCESS CONTROL LIST (ACL)
 
 An Access Control List stores permissions associated with a file or resource.
-
 It identifies which users or groups can access the file.
 
 Example:
 
 File A:
-
 User 1 = RWED
-
 User 2 = R-E-
-
 User 3 = R---
 
 Other Users = No Access
@@ -461,9 +420,7 @@ The textbook describes four access categories.
 SYSTEM ACCESS
 
 SYSTEM refers to privileged operating system accounts or administrators.
-
 These accounts may have extensive permissions required for system management.
-
 However, actual privileges depend on the operating system.
 
 ------------------------------------------------------------
