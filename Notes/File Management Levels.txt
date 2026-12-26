@@ -665,18 +665,12 @@ The third entry reuses the same seven-character prefix and adds "Gino".
 FRONT-END COMPRESSION WORKED EXAMPLE
 
 Previous Entry: Smithberger, John
-
 New Entry: Smithbren, Ali
-
 Common Prefix: Smithb
 
 Number of Shared Characters: 6
-
 Remaining Characters: ren, Ali
-
-Compressed Entry:
-
-6ren, Ali
+Compressed Entry: 6ren, Ali
 
 ------------------------------------------------------------
 ADVANTAGES OF TEXT COMPRESSION
@@ -701,18 +695,14 @@ COMPRESSION TRADE-OFF
 Compression reduces storage space but requires additional processing.
 
 Trade-off:
-
 Less Storage Space
-
 More Compression and Decompression Work
-
 The best compression method depends on the type of data and performance requirements.
 
 ------------------------------------------------------------
 JPEG
 
 JPEG is a commonly used image compression format.
-
 It typically uses lossy compression.
 
 Characteristics:
