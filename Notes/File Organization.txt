@@ -3,7 +3,6 @@ FILE ORGANIZATION
 File Organization describes how records are logically arranged within a file.
 
 The textbook identifies three main methods:
-
 1. Sequential Organization
 2. Direct Organization
 3. Indexed Sequential Organization
@@ -16,7 +15,6 @@ RECORD FORMAT
 Record Format describes the structure and size of records within a file.
 
 Two main types:
-
 1. Fixed-Length Records
 2. Variable-Length Records
 
@@ -30,7 +28,6 @@ FIXED-LENGTH RECORDS
 Fixed-Length Records have the same predefined size.
 
 Example:
-
 Every student record occupies 100 bytes.
 
 Characteristics:
@@ -51,27 +48,18 @@ ADVANTAGES OF FIXED-LENGTH RECORDS
 ------------------------------------------------------------
 DISADVANTAGES OF FIXED-LENGTH RECORDS
 
-1. Wasted Space
-
-Unused space remains when data is shorter than the allocated record size.
-
-2. Truncation
-
-Data may be cut off when it exceeds the allocated field size.
+1. Wasted Space: Unused space remains when data is shorter than the allocated record size.
+2. Truncation: Data may be cut off when it exceeds the allocated field size.
 
 ------------------------------------------------------------
 VARIABLE-LENGTH RECORDS
 
 Variable-Length Records can occupy different amounts of storage.
-
 Their size depends on the data stored.
 
 Example:
-
 Record 1 = 50 bytes
-
 Record 2 = 100 bytes
-
 Record 3 = 75 bytes
 
 Characteristics:
@@ -121,12 +109,8 @@ BLOCKED RECORDS
 Blocked Records are multiple logical records grouped into one physical storage block.
 
 Example:
-
-Block 1:
-R1, R2, R3, R4
-
-Block 2:
-R5, R6, R7, R8
+Block 1: R1, R2, R3, R4
+Block 2: R5, R6, R7, R8
 
 Blocking can reduce the number of physical I/O operations.
 
@@ -136,7 +120,6 @@ UNBLOCKED RECORDS
 Unblocked Records are stored without grouping multiple logical records into one larger application-level block.
 
 Example:
-
 R1 | R2 | R3 | R4
 
 Each record is handled separately in the textbook's model.
@@ -145,15 +128,10 @@ Each record is handled separately in the textbook's model.
 FIGURE 8.8: RECORD FORMATS
 
 The figure shows five record formats.
-
 (a) Unblocked Fixed-Length Records
-
 (b) Blocked Fixed-Length Records
-
 (c) Unblocked Variable-Length Records with Length Fields
-
 (d) Unblocked Variable-Length Records with Delimiters
-
 (e) Blocked Variable-Length Records
 
 ------------------------------------------------------------
@@ -162,11 +140,9 @@ FIGURE 8.8(a): UNBLOCKED FIXED-LENGTH
 Records have equal sizes.
 
 Example:
-
 R1 | R2 | R3 | R4 | R5
 
 Each record occupies the same amount of storage.
-
 No application-level grouping into larger blocks is shown.
 
 ------------------------------------------------------------
@@ -175,12 +151,8 @@ FIGURE 8.8(b): BLOCKED FIXED-LENGTH
 Multiple fixed-length records are grouped into blocks.
 
 Example:
-
-Block 1:
-R1, R2, R3, R4, R5
-
-Block 2:
-R6, R7, R8, R9, R10
+Block 1: R1, R2, R3, R4, R5
+Block 2: R6, R7, R8, R9, R10
 
 Block information may include:
 • Block Identifier
@@ -192,7 +164,6 @@ FIGURE 8.8(c): VARIABLE-LENGTH WITH LENGTH FIELD
 Each record is preceded by information indicating its length.
 
 Example:
-
 Length = 5
 Record = HELLO
 
@@ -207,13 +178,10 @@ FIGURE 8.8(d): VARIABLE-LENGTH WITH DELIMITER
 A Delimiter is a special character or sequence used to separate records.
 
 Example:
-
 HELLO#CAT#DOG#
 
 Here:
-
 # = Record Delimiter
-
 The system identifies the end of each record by detecting the delimiter.
 
 ------------------------------------------------------------
@@ -236,13 +204,10 @@ RECORD LENGTH FIELD
 A Record Length Field stores the size of a record.
 
 Example:
-
 Record Length = 8
-
 Record Data = COMPUTER
 
 The system reads the length first.
-
 It then knows how much data belongs to the record.
 
 ------------------------------------------------------------
@@ -257,7 +222,6 @@ Examples:
 • Special Marker
 
 Example:
-
 Apple,Orange,Banana
 
 The comma separates the data values.
@@ -268,7 +232,6 @@ PHYSICAL FILE ORGANIZATION
 Physical File Organization describes how records are arranged on a storage medium.
 
 The textbook identifies:
-
 1. Sequential Organization
 2. Direct Organization
 3. Indexed Sequential Organization
@@ -279,7 +242,6 @@ The best choice depends on how the file will be used.
 FACTORS AFFECTING FILE ORGANIZATION
 
 Four important factors are:
-
 1. Data Volatility
 2. File Activity
 3. File Size
@@ -290,9 +252,7 @@ DATA VOLATILITY
 
 Data Volatility refers to how frequently records are added, deleted, or modified.
 
-HIGH VOLATILITY
-
-Records change frequently.
+HIGH VOLATILITY; Records change frequently.
 
 LOW VOLATILITY
 
